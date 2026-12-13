@@ -40,13 +40,14 @@ const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',ye
 const S={
   school:{
     noun:'school',audience:'parents',
+    hidden:'Sport, events and school life stay tucked away behind menus, instead of front and centre where families would see them.',
     nav:['About us','Admissions','Parents','News','Contact'],
     hero:n=>[`A warm welcome to ${n}.`,'A happy, ambitious school at the heart of our community. Find everything you need, from term dates to admissions, in a couple of taps.'],
     ctas:['Book a visit','Parent information'],
-    tiles:[['Term dates','This year and next'],['Admissions','Join our school'],['Letters home','Latest from the office'],['Lunch menus','This week\'s choices'],['Clubs','Before and after school'],['Contact us','Get in touch']],
-    news:[['Sports day','Dates, times and what to bring'],['Spring concert','Tickets and rehearsal times'],['Open morning','Visit us and meet the team']],
+    tiles:[['Watch our film','Life at school'],['Admissions','Join our school'],['Sport','Fixtures and results'],['Term dates','This year and next'],['Gallery','Photos and video'],['Contact us','Get in touch']],
+    news:[['Match report','Highlights from the weekend\'s fixtures'],['Spring concert','Tickets and rehearsal times'],['Open morning','Visit us and meet the team']],
     neg:['Parents keep phoning or emailing the office for information that should be easy to find online.','Prospective families compare you with nearby schools whose websites look current and welcoming.','On a phone, important information such as term dates and letters is fiddly to find and read.','The website no longer reflects the quality of teaching and care inside the school.'],
-    pos:['Parents find term dates, letters and menus in a couple of taps, on any phone.','Prospective families get a confident, welcoming first impression before they ever visit.','Fewer routine calls and emails for the office team.','A website staff are proud to share, which shows the school as it really is today.']
+    pos:['Sport, events and school life come alive with video, galleries and match highlights that families love to share.','Prospective families get an exciting, confident first impression before they ever visit.','Parents find term dates, fixtures and letters in a couple of taps, on any phone.','A website staff, pupils and alumni are proud to share.']
   },
   charity:{
     noun:'charity',audience:'supporters',
@@ -138,6 +139,8 @@ function darkenFor(hex){let c=hexToRgb(hex);let i=0;while((1.05)/(lum(c)+.05)<4.
         imgs:imgs.length,noAlt:imgs.filter(i=>!(i.getAttribute('alt')||'').trim()).length,
         latestYear:years.length?Math.max(...years):null,
         tel:!!q('a[href^="tel:"]'),mail:!!q('a[href^="mailto:"]'),form:!!q('form input[type="email"],form textarea'),
+        video:document.querySelectorAll('video,iframe[src*="youtube"],iframe[src*="vimeo"],iframe[data-src*="youtube"],iframe[data-src*="vimeo"]').length,
+        youtube:!!q('a[href*="youtube.com"],a[href*="youtu.be"]'),
         social:!!q('a[href*="facebook.com"],a[href*="instagram.com"],a[href*="twitter.com"],a[href*="x.com/"],a[href*="linkedin.com"]'),
         colour:theme||(best?`rgb(${best[0]})`:null)
       };
@@ -203,19 +206,21 @@ function darkenFor(hex){let c=hexToRgb(hex);let i=0;while((1.05)/(lum(c)+.05)<4.
     if(info.imgs)f(info.noAlt===0,'Images have text descriptions for screen readers and Google.',`${info.noAlt} of ${info.imgs} images have no text description, which hurts accessibility and search.`);
     if(info.latestYear)f(info.latestYear>=year-1,`The footer is up to date (© ${info.latestYear}).`,`The footer still says © ${info.latestYear}, which makes the whole site look out of date.`);
     f(info.tel||info.mail||info.form,'Visitors can get in touch directly from the website.','There\'s no tap-to-call, email link or contact form on the homepage.');
+    f(info.video>0,'Uses video on the homepage to bring the place to life.',info.youtube?'You have a YouTube channel, but there\'s no video on the homepage. Visitors never see it.':'There\'s no video on the homepage, so visitors can\'t get a real feel for the place.');
     f(info.og,'Shows a proper preview when shared on social media or WhatsApp.','Has no social sharing preview, so links shared on WhatsApp or social media look plain.');
     if(loadMs>4000)f(false,'','The homepage took '+(loadMs/1000).toFixed(1)+' seconds to load in my test. Visitors often leave after about three.');
     else if(loadMs>=300)f(true,`The homepage loaded in ${(loadMs/1000).toFixed(1)} seconds in my test.`,'');
+    const auto=F.slice(),autoGood=auto.filter(x=>x.ok).length;
     for(const g of args.good)F.push({ok:true,text:g});
     for(const b of args.bad)F.push({ok:false,text:b});
     const good=F.filter(x=>x.ok),bad=F.filter(x=>!x.ok);
-    const score=Math.round(good.length/F.length*100);
-    const strong=score>=70;
+    const score=Math.round(autoGood/auto.length*100);
+    const strong=score>=60;
     const negList=strong?[
       'The issues on the previous page quietly chip away at the first impression your website makes.',
       `Other ${S.noun}s keep refreshing their websites, so standing still slowly means falling behind.`,
       'Visitors on phones and slower connections feel the rough edges most, and some leave before they find what they came for.',
-      `Your website shows less of what makes your ${S.noun} special than it could.`]:S.neg;
+      S.hidden||`Your website shows less of what makes your ${S.noun} special than it could.`]:S.neg;
     const negTitle=strong?'Good slowly becomes dated':'The website keeps costing you';
     const negSub=strong?'The foundations are solid, but small issues add up and expectations keep rising.':'The problems on the previous page don\'t fix themselves, and expectations keep rising.';
     const intro=strong?`Your website already has good foundations. The question is whether it keeps up with what ${S.audience} expect over the next year.`:`Your website is often the first impression ${S.audience} get of your ${S.noun}. Over the next year, it can quietly hold you back, or work for you every day.`;
@@ -245,6 +250,7 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
 .art.photo i{display:none}.art.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35))}.art span{z-index:1}
 .art i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
 .art i:nth-child(1){width:380px;height:380px;right:-90px;top:-110px}.art i:nth-child(2){width:220px;height:220px;left:40px;bottom:-60px;background:rgba(255,255,255,.22)}.art i:nth-child(3){width:90px;height:90px;left:52%;top:42%;background:#fff}
+.play{position:absolute;left:50%;top:50%;width:86px;height:86px;margin:-43px 0 0 -43px;border-radius:50%;background:rgba(255,255,255,.92);z-index:1;box-shadow:0 10px 30px rgba(0,0,0,.25)}.play:after{content:"";position:absolute;left:34px;top:26px;border-left:26px solid var(--b);border-top:17px solid transparent;border-bottom:17px solid transparent}
 .art span{position:absolute;left:28px;bottom:26px;background:#fff;border-radius:16px;padding:14px 18px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
 .tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;padding:0 56px 40px}
 .tiles div{border:1px solid #e6e8ee;border-radius:18px;padding:18px}.tiles b{display:block;font-size:16px}.tiles small{color:#6a7080;font-size:13px}
@@ -257,7 +263,7 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
 .c a{padding:12px 18px;font-size:15px}.tiles{grid-template-columns:1fr 1fr;padding:0 20px 28px;gap:10px}.tiles div{padding:14px}}
 </style></head><body>
 <header><div class="brand">${mark}${esc(args.name)}</div><nav>${S.nav.map(x=>`<span>${esc(x)}</span>`).join('')}<b>${esc(S.ctas[0])}</b></nav></header>
-<section class="hero"><div><h1>${esc(h1)}</h1><p>${esc(lede)}</p><div class="c"><a>${esc(S.ctas[0])}</a><a>${esc(S.ctas[1])}</a></div></div><div class="art${photo?' photo':''}"${photo?` style="background-image:url(${photo})"`:''}><i></i><i></i><i></i><span>${esc(S.tiles[0][0])} · ${esc(S.tiles[0][1])}</span></div></section>
+<section class="hero"><div><h1>${esc(h1)}</h1><p>${esc(lede)}</p><div class="c"><a>${esc(S.ctas[0])}</a><a>${esc(S.ctas[1])}</a></div></div><div class="art${photo?' photo':''}"${photo?` style="background-image:url(${photo})"`:''}><i></i><i></i><i></i>${sector==='school'||sector==='brand'?'<b class="play"></b>':''}<span>${esc(S.tiles[0][0])} · ${esc(S.tiles[0][1])}</span></div></section>
 <section class="tiles">${S.tiles.map(([t,s])=>`<div><b>${esc(t)}</b><small>${esc(s)}</small></div>`).join('')}</section>
 <section class="news"${photo?` style="--ph:url(${photo})"`:''}><h2>Latest news</h2><div class="nl">${S.news.map(([t,s])=>`<div><p><b>${esc(t)}</b>${esc(s)}</p></div>`).join('')}</div></section>
 </body></html>`;
@@ -355,7 +361,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     <div class="frame"><div class="bar"><i></i><i></i><i></i><span>${esc(displayUrl)}</span></div><img src="${jpg(deskShot)}" alt=""></div>
     <div class="phone"><img src="${jpg(phoneShot)}" alt=""></div>
   </div>
-  <div class="score"><div><b>${good.length}/${F.length}</b></div><div style="flex:1"><div style="font-weight:600;margin-bottom:1.5mm">Website health checks passed</div><div class="track"><i style="width:${score}%"></i></div></div></div>
+  <div class="score"><div><b>${autoGood}/${auto.length}</b></div><div style="flex:1"><div style="font-weight:600;margin-bottom:1.5mm">Website health checks passed</div><div class="track"><i style="width:${score}%"></i></div></div></div>
   <div class="cols">
     <div><h3>What's working</h3><ul>${li(good,'g')||'<li class="n">Nothing stood out in the automated checks.</li>'}</ul></div>
     <div><h3>What's holding it back</h3><ul>${li(bad,'b')||'<li class="n">No major problems found in the automated checks.</li>'}</ul></div>
@@ -412,6 +418,6 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     fs.mkdirSync(path.dirname(out),{recursive:true});
     await pp.pdf({path:out,format:'A4',printBackground:true,preferCSSPageSize:true});
     console.log(`Proposal saved: ${out}`);
-    console.log(`Checks passed: ${good.length}/${F.length}  ·  Brand colour: ${colour}  ·  Logo found: ${!!logo}  ·  Photo found: ${!!photo}`);
+    console.log(`Checks passed: ${autoGood}/${auto.length}  ·  Brand colour: ${colour}  ·  Logo found: ${!!logo}  ·  Photo found: ${!!photo}`);
   }finally{await browser.close()}
 })().catch(e=>{console.error('Failed:',e.message);process.exit(1)});
