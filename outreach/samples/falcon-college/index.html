@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Falcon College · Website concept by World Wide Websity</title>
+<title>Falcon College · An Oasis of Excellence · Concept by World Wide Websity</title>
 <meta name="description" content="A website concept prepared for Falcon College by World Wide Websity. Not the official Falcon College website.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,6 +38,7 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdro
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 20px Fraunces,serif;color:var(--navy)}
 .brand img{height:52px;width:auto}
+.brand span small{display:block;font:italic 400 13px Fraunces,serif;color:var(--soft);letter-spacing:.02em;margin-top:1px}
 nav{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15px}
 nav a{text-decoration:none;color:var(--ink)}
 nav a:hover{color:var(--navy)}
@@ -171,6 +172,16 @@ body.shield .shieldnote{display:flex}
 .safe{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:-8px 0 24px;max-width:70ch}
 .safe svg{flex:none;margin-top:2px}
 @media print{.wm img,.slides img,.sport .bg{visibility:hidden}.wm{background:var(--sand)}}
+
+/* motto */
+.motto-band{background:var(--navy-d);color:#fff;text-align:center;padding:clamp(72px,10vw,128px) 0;position:relative;overflow:hidden}
+.motto-band:before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 28% 70%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 46% 14%,#fff7 50%,transparent),radial-gradient(1px 1px at 63% 58%,#fff6 50%,transparent),radial-gradient(2px 2px at 78% 26%,#d4a73acc 50%,transparent),radial-gradient(1px 1px at 88% 76%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 6% 84%,#fff5 50%,transparent),radial-gradient(1px 1px at 36% 40%,#fff5 50%,transparent),radial-gradient(1px 1px at 94% 48%,#fff6 50%,transparent);animation:twinkle 6s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.55}to{opacity:1}}
+.motto-band .wrap{position:relative}
+.motto-band .star{width:34px;height:34px;color:var(--gold);margin:0 auto 22px}
+.motto-band h2{font-style:italic;font-size:clamp(44px,7.5vw,104px);color:#fff}
+.motto-band .tr{font:500 clamp(14px,1.3vw,16px) Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:18px}
+.motto-band p.lead{color:#c7d3e6;margin:28px auto 0;max-width:56ch}
 </style>
 </head>
 <body>
@@ -179,7 +190,7 @@ body.shield .shieldnote{display:flex}
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Falcon College home"><img src="img/logo.svg" alt="Falcon College crest" width="120" height="52"><span>Falcon College</span></a>
+    <a class="brand" href="#top" aria-label="Falcon College home"><img src="img/logo.svg" alt="Falcon College crest" width="120" height="52"><span>Falcon College<small>Sic itur ad astra</small></span></a>
     <nav aria-label="Main">
       <a href="#life">Life at Falcon</a>
       <a href="#sport">Sport</a>
@@ -199,9 +210,9 @@ body.shield .shieldnote{display:flex}
     <img src="img/falcon-campus.webp" alt="Falcon College campus buildings" loading="lazy">
   </div>
   <div class="wrap">
-    <span class="eyebrow">An independent school in Zimbabwe</span>
-    <h1>An oasis of excellence in the Blue Hills.</h1>
-    <p>A leading co-educational, full boarding school near Esigodini, bringing out the exceptional in every student, in the classroom, on the field and beyond.</p>
+    <span class="eyebrow"><em>Sic itur ad astra</em> · Reach for the stars</span>
+    <h1>An oasis of excellence.</h1>
+    <p>Nestled at the foot of the Blue Hills near Esigodini, a leading co-educational, full boarding school bringing out the exceptional in every student, in the classroom, on the field and beyond.</p>
     <div class="ctas">
       <a class="btn gold" href="#apply">Apply now</a>
       <a class="btn line" href="#life">Discover Falcon</a>
@@ -221,6 +232,14 @@ body.shield .shieldnote{display:flex}
   </div>
 </section>
 
+<section class="motto-band" aria-labelledby="motto-title">
+  <div class="wrap reveal">
+    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9H23l-6.8 4.9 2.6 8-6.8-4.9-6.8 4.9 2.6-8L1 9.4h8.4z"/></svg>
+    <h2 id="motto-title" lang="la">Sic itur ad astra</h2>
+    <div class="tr">Reach for the stars</div>
+    <p class="lead">Our motto shapes everything we do. Falcon College strives to discover and develop the strengths of every student, and encourages each one to reach for the stars, in the classroom, on the field and beyond.</p>
+  </div>
+</section>
 <section id="life" aria-labelledby="life-title">
   <div class="wrap">
     <div class="head reveal">
@@ -236,7 +255,7 @@ body.shield .shieldnote{display:flex}
   <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
     <div class="head reveal" style="margin-bottom:0">
-      <h2 id="sport-title">A prominent school for sport.</h2>
+      <h2 id="sport-title">Reaching for the stars, on every field.</h2>
       <p class="lead">Every pupil plays a major sport and samples others, guided by experienced tutors and coaches. Falcon is proud to be home to provincial and national representatives across a wide range of sports.</p>
     </div>
     <div class="sgrid">
@@ -290,7 +309,7 @@ body.shield .shieldnote{display:flex}
 
 <section class="apply" id="apply" aria-labelledby="apply-title">
   <div class="wrap reveal">
-    <div class="motto">Sic itur ad astra · Reach for the stars</div>
+    <div class="motto"><span lang="la">Sic itur ad astra</span> · Reach for the stars</div>
     <h2 id="apply-title">Begin your Falcon journey.</h2>
     <p>Explore Falcon College and see how we shape educated, ethical citizens ready to embrace life's challenges.</p>
     <div class="ctas"><a class="btn gold" href="https://falconcollege.com">Apply now</a><a class="btn line" href="#contact">Book a visit</a></div>
@@ -302,7 +321,7 @@ body.shield .shieldnote{display:flex}
 <footer id="contact">
   <div class="wrap">
     <div class="cols">
-      <div><h4>Falcon College</h4><p>Esigodini, Zimbabwe</p><p style="margin-top:10px"><a href="tel:+2638677004668">+263 8677 004 668</a><br><a href="mailto:admissions@falconcollege.com">admissions@falconcollege.com</a></p></div>
+      <div><h4>Falcon College</h4><p><em>An oasis of excellence.</em><br><span lang="la">Sic itur ad astra</span> · Reach for the stars</p><p style="margin-top:10px">Esigodini, Zimbabwe</p><p style="margin-top:10px"><a href="tel:+2638677004668">+263 8677 004 668</a><br><a href="mailto:admissions@falconcollege.com">admissions@falconcollege.com</a></p></div>
       <div><h4>Quick links</h4><ul><li><a href="#apply">Admissions</a></li><li><a href="#life">Term dates</a></li><li><a href="#sport">Sport</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@falconcollegezw996">YouTube</a></li><li><a href="https://www.instagram.com/falcon_college/">Instagram</a></li><li><a href="https://www.facebook.com/falconcollege">Facebook</a></li></ul></div>
     </div>
