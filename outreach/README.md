@@ -27,6 +27,7 @@ The PDF is saved in `outreach/proposals/`.
 | `--colour "#7a1f2b"` | Overrides the brand colour if the detected one is wrong. |
 | `--good "..."` / `--bad "..."` | Adds your own observations (repeatable), e.g. `--bad "Ofsted report is three years old"`. |
 | `--display-url` | Changes the web address shown in the PDF. |
+| `--sample-url` | Link to a hosted sample website. Adds a "View the interactive sample website" button to the cover, the concept page and the call to action. |
 
 ## Before you send one
 
@@ -35,3 +36,24 @@ The PDF is saved in `outreach/proposals/`.
 - Proposals for real organisations stay out of git (see `.gitignore`). Only the fictional demo is committed.
 
 The demo (`proposals/demo-larkspur-hill.pdf`) uses a made-up school, *Larkspur Hill Primary School*, from `demo/larkspur-hill-old.html`.
+
+## Sample websites
+
+`samples/<name>/` holds a clickable concept site for one prospect, e.g. `samples/falcon-college/`. Each one:
+
+- has an orange banner saying it is a concept by World Wide Websity, not the official site
+- is set to `noindex, nofollow`, so Google won't list it
+- credits the organisation for its content and photos in the footer
+
+To get a link:
+
+1. Go to app.netlify.com/drop and drag the `samples/falcon-college` folder onto the page. Netlify gives you a URL like `https://something.netlify.app`.
+2. In Netlify, rename the site under Site configuration → Change site name, e.g. `falcon-college-concept`.
+3. Rebuild the PDF with that link:
+
+```bash
+node outreach/make-proposal.js --url https://www.falconcollege.com --name "Falcon College" --sector school \
+  --sample-url "https://falcon-college-concept.netlify.app" --out outreach/proposals/falcon-college.pdf
+```
+
+Use the link only for the pitch. If they say no, delete the Netlify site, because it uses their name and photos.

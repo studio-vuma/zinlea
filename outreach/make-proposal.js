@@ -12,6 +12,7 @@
     --out          Output PDF path (default: outreach/proposals/<name>.pdf)
     --display-url  Address to print in the PDF instead of --url
     --colour       Brand colour for the concept, e.g. "#7a1f2b" (default: detected from their site)
+    --sample-url   Link to a hosted sample website; adds "View the sample website" buttons
     --contact      Your contact line for the last page, e.g. "hello@worldwidewebsity.com · 07123 456789"
     --good "..."   Extra thing that's working (repeatable)
     --bad "..."    Extra thing that's holding them back (repeatable)
@@ -273,6 +274,8 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
     const conceptPhone=await cm.screenshot({type:'jpeg',quality:85});
 
     /* proposal */
+    const sample=args['sample-url']?esc(args['sample-url']):null;
+    const sampleBtn=sample?`<a class="sbtn" href="${sample}">View the interactive sample website →</a><div class="surl">${sample}</div>`:'';
     const contact=args.contact?esc(args.contact):'Simply reply to the email this proposal came with.';
     const li=(xs,cls)=>xs.map(x=>`<li class="${cls}">${esc(x.text||x)}</li>`).join('');
     const proposal=`<!DOCTYPE html><html><head><meta charset="utf-8">
@@ -339,6 +342,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
 .pk .amt{font:800 28pt Syne,sans-serif;margin:2mm 0}.pk li{font-size:9pt;margin-bottom:1.6mm}.pk .pro li{color:#fff}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:2mm 0 6mm}
 .steps div{background:#f1f2fb;border-radius:3mm;padding:4mm}.steps b{display:block;font:700 11pt Syne,sans-serif;margin-bottom:1mm}.steps span{font-size:8.5pt;color:#4a4f6b}
+.sbtn{display:inline-block;background:#ff6b35;color:#14070a;font-weight:600;font-size:11pt;padding:3mm 6mm;border-radius:10mm;text-decoration:none;margin-top:5mm}.surl{font-size:8pt;color:#6a6f88;margin-top:1.5mm;word-break:break-all}.cover .surl{color:#c9ceff}
 .cta{background:#ff6b35;color:#14070a;border-radius:4mm;padding:6mm 7mm}.cta h3{font-size:16pt}
 </style></head><body>
 
@@ -346,6 +350,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
   <div class="top" style="color:#c9ceff"><div class="logo"><i></i>World Wide Websity</div><span>Website proposal</span></div>
   <h1>A fresh website for ${esc(args.name)}</h1>
   <p class="lead">A short look at your website today, where it could take you, and a first concept of what it could look like.</p>
+  ${sampleBtn}
   <div class="meta"><span>Prepared for ${esc(args.name)}</span><span>${today}</span></div>
   <div class="pair" style="margin-top:14mm">
     <figure><img src="${jpg(deskShot)}" alt=""><figcaption>Today</figcaption></figure>
@@ -394,6 +399,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     <div class="phone"><img src="${jpg(conceptPhone)}" alt=""></div>
   </div>
   <p class="note">This is an early concept to show the direction, not a finished design. Your final website is shaped with you, using your own photos, wording and content.</p>
+  ${sample?`<div style="margin-top:4mm">${sampleBtn}</div>`:''}
   <div class="foot"><span>World Wide Websity · Affordable web design</span><span>${esc(args.name)}</span></div>
 </section>
 
@@ -408,7 +414,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
   <p style="font-size:9.5pt;color:#4a4f6b;margin:-2mm 0 6mm">Extras such as Stripe payments, booking systems, extra pages or logo design can be added and are quoted clearly before any work starts.</p>
   <h3>How it works</h3>
   <div class="steps"><div><b>Chat</b><span>A short call about your ${S.noun} and what you need.</span></div><div><b>Design</b><span>I design your homepage; you give feedback.</span></div><div><b>Build</b><span>Fast, accessible and right on every screen.</span></div><div><b>Launch</b><span>On your domain, handed over to you.</span></div></div>
-  <div class="cta"><h3>Shall we talk?</h3><p style="margin-top:2mm">I'd love to show you the concept properly and hear what you need. ${contact}</p></div>
+  <div class="cta"><h3>Shall we talk?</h3><p style="margin-top:2mm">I'd love to show you the concept properly and hear what you need. ${contact}</p>${sample?`<p style="margin-top:2mm">See the sample website: <a href="${sample}" style="color:#14070a;font-weight:600">${sample}</a></p>`:''}</div>
   <div class="foot"><span>World Wide Websity · Independent web design, London</span><span>Prices valid for 30 days from ${today}</span></div>
 </section>
 </body></html>`;
