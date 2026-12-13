@@ -143,6 +143,31 @@ function darkenFor(hex){let c=hexToRgb(hex);let i=0;while((1.05)/(lum(c)+.05)<4.
       };
     });
     // logo
+    let photo=null;
+    try{
+      await page.evaluate(()=>scrollTo(0,0));
+      const big=await page.evaluateHandle(()=>{
+        let best=null,area=0;
+        for(const el of document.querySelectorAll('img,video,section,div,header,figure')){
+          const r=el.getBoundingClientRect();if(r.top>900||r.bottom<0||r.width<500||r.height<250)continue;
+          const isImg=el.tagName==='IMG'||el.tagName==='VIDEO';
+          const bg=!isImg&&getComputedStyle(el).backgroundImage.includes('url(');
+          if(!isImg&&!bg)continue;
+          const a=Math.min(r.width,innerWidth)*Math.min(r.height,900);if(a>area){area=a;best=el}
+        }
+        return best;
+      });
+      const src=await big.evaluate(el=>{if(!el)return null;
+        if(el.tagName==='IMG')return el.currentSrc||el.src;
+        if(el.tagName==='VIDEO')return el.poster||null;
+        const m=getComputedStyle(el).backgroundImage.match(/url\(["']?([^"')]+)["']?\)/);return m?new URL(m[1],location.href).href:null});
+      if(src&&/^https?:/.test(src)){
+        const ip=await page.context().newPage();const r=await ip.goto(src,{timeout:20000});
+        const type=(r.headers()['content-type']||'').split(';')[0];
+        if(r.ok()&&/^image\/(jpeg|png|webp|gif)$/.test(type)){const buf=await r.body();if(buf.length>15000)photo=`data:${type};base64,${buf.toString('base64')}`}
+        await ip.close();
+      }
+    }catch(e){console.error('Photo not captured:',e.message.split('\n')[0])}
     let logo=null;
     try{
       const h=await page.$('header img[src*="logo" i],header img[alt*="logo" i],img[class*="logo" i],img[id*="logo" i],a[class*="logo" i] img,img[src*="logo" i],img[alt*="crest" i],img[src*="crest" i]');
@@ -185,6 +210,15 @@ function darkenFor(hex){let c=hexToRgb(hex);let i=0;while((1.05)/(lum(c)+.05)<4.
     for(const b of args.bad)F.push({ok:false,text:b});
     const good=F.filter(x=>x.ok),bad=F.filter(x=>!x.ok);
     const score=Math.round(good.length/F.length*100);
+    const strong=score>=70;
+    const negList=strong?[
+      'The issues on the previous page quietly chip away at the first impression your website makes.',
+      `Other ${S.noun}s keep refreshing their websites, so standing still slowly means falling behind.`,
+      'Visitors on phones and slower connections feel the rough edges most, and some leave before they find what they came for.',
+      `Your website shows less of what makes your ${S.noun} special than it could.`]:S.neg;
+    const negTitle=strong?'Good slowly becomes dated':'The website keeps costing you';
+    const negSub=strong?'The foundations are solid, but small issues add up and expectations keep rising.':'The problems on the previous page don\'t fix themselves, and expectations keep rising.';
+    const intro=strong?`Your website already has good foundations. The question is whether it keeps up with what ${S.audience} expect over the next year.`:`Your website is often the first impression ${S.audience} get of your ${S.noun}. Over the next year, it can quietly hold you back, or work for you every day.`;
 
     /* brand colour */
     let colour=args.colour||null;
@@ -207,7 +241,8 @@ nav{display:flex;gap:28px;font-weight:500;font-size:15px;color:#3b3f4a}nav b{bac
 h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
 .hero p{font-size:19px;color:#555b68;margin:22px 0 30px;max-width:30em}
 .c{display:flex;gap:12px}.c a{padding:14px 24px;border-radius:999px;font-weight:600;text-decoration:none}.c a:first-child{background:var(--b);color:#fff}.c a:last-child{border:2px solid #d7dae1;color:#15171c}
-.art{height:420px;border-radius:28px;background:var(--b);position:relative;overflow:hidden}
+.art{height:420px;border-radius:28px;background:var(--b);position:relative;overflow:hidden;background-size:cover;background-position:center}
+.art.photo i{display:none}.art.photo:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.35))}.art span{z-index:1}
 .art i{position:absolute;border-radius:50%;background:rgba(255,255,255,.14)}
 .art i:nth-child(1){width:380px;height:380px;right:-90px;top:-110px}.art i:nth-child(2){width:220px;height:220px;left:40px;bottom:-60px;background:rgba(255,255,255,.22)}.art i:nth-child(3){width:90px;height:90px;left:52%;top:42%;background:#fff}
 .art span{position:absolute;left:28px;bottom:26px;background:#fff;border-radius:16px;padding:14px 18px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.15)}
@@ -215,15 +250,16 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
 .tiles div{border:1px solid #e6e8ee;border-radius:18px;padding:18px}.tiles b{display:block;font-size:16px}.tiles small{color:#6a7080;font-size:13px}
 .tiles div:before{content:"";display:block;width:34px;height:34px;border-radius:10px;background:var(--b);opacity:.14;margin-bottom:14px}
 .news{background:#f6f7f9;padding:40px 56px}.news h2{font:34px 'DM Serif Display',serif;margin-bottom:18px}
-.nl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.nl div{background:#fff;border-radius:18px;overflow:hidden}.nl div:before{content:"";display:block;height:120px;background:var(--b);opacity:.85}.nl p{padding:16px 18px}.nl b{display:block}
+.nl{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.nl div{background:#fff;border-radius:18px;overflow:hidden}.nl div:before{content:"";display:block;height:120px;background:var(--b) var(--ph,none) center/cover;opacity:.9}
+.nl div:nth-child(2):before{background-position:left}.nl div:nth-child(3):before{background-position:right}.nl p{padding:16px 18px}.nl b{display:block}
 @media(max-width:600px){header{padding:16px 20px}nav{display:none}.brand{font-size:19px}.brand img{height:38px}
 .hero{grid-template-columns:1fr;padding:28px 20px;gap:24px}h1{font-size:38px}.hero p{font-size:16px;margin:14px 0 20px}.art{height:200px;order:-1}.art span{font-size:13px}
 .c a{padding:12px 18px;font-size:15px}.tiles{grid-template-columns:1fr 1fr;padding:0 20px 28px;gap:10px}.tiles div{padding:14px}}
 </style></head><body>
 <header><div class="brand">${mark}${esc(args.name)}</div><nav>${S.nav.map(x=>`<span>${esc(x)}</span>`).join('')}<b>${esc(S.ctas[0])}</b></nav></header>
-<section class="hero"><div><h1>${esc(h1)}</h1><p>${esc(lede)}</p><div class="c"><a>${esc(S.ctas[0])}</a><a>${esc(S.ctas[1])}</a></div></div><div class="art"><i></i><i></i><i></i><span>${esc(S.tiles[0][0])} · ${esc(S.tiles[0][1])}</span></div></section>
+<section class="hero"><div><h1>${esc(h1)}</h1><p>${esc(lede)}</p><div class="c"><a>${esc(S.ctas[0])}</a><a>${esc(S.ctas[1])}</a></div></div><div class="art${photo?' photo':''}"${photo?` style="background-image:url(${photo})"`:''}><i></i><i></i><i></i><span>${esc(S.tiles[0][0])} · ${esc(S.tiles[0][1])}</span></div></section>
 <section class="tiles">${S.tiles.map(([t,s])=>`<div><b>${esc(t)}</b><small>${esc(s)}</small></div>`).join('')}</section>
-<section class="news"><h2>Latest news</h2><div class="nl">${S.news.map(([t,s])=>`<div><p><b>${esc(t)}</b>${esc(s)}</p></div>`).join('')}</div></section>
+<section class="news"${photo?` style="--ph:url(${photo})"`:''}><h2>Latest news</h2><div class="nl">${S.news.map(([t,s])=>`<div><p><b>${esc(t)}</b>${esc(s)}</p></div>`).join('')}</div></section>
 </body></html>`;
     const cp=await ctx.newPage();await cp.setContent(concept,{waitUntil:'networkidle'});await cp.waitForTimeout(500);
     const conceptDesk=await cp.screenshot({type:'jpeg',quality:85});
@@ -330,12 +366,12 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
 <section class="pg">
   <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>2 · Two possible futures</span></div>
   <h2>Where this could go</h2>
-  <p class="lead">Your website is often the first impression ${S.audience} get of your ${S.noun}. Over the next year, it can quietly hold you back, or work for you every day.</p>
+  <p class="lead">${intro}</p>
   <div class="fut">
-    <div class="box neg"><div><span class="tag">If nothing changes</span><h3>The website keeps costing you</h3><p class="s">The problems on the previous page don't fix themselves, and expectations keep rising.</p></div><ul>${li(S.neg,'n')}</ul></div>
+    <div class="box neg"><div><span class="tag">If nothing changes</span><h3>${negTitle}</h3><p class="s">${negSub}</p></div><ul>${li(negList,'n')}</ul></div>
     <div class="box posb"><div><span class="tag">With a new website</span><h3>The website works for you</h3><p class="s">A modern, fast website that reflects the ${S.noun} you are today.</p></div><ul>${li(S.pos,'p')}</ul></div>
   </div>
-  <div class="box" style="margin-top:7mm;background:#fff3ee;border:.4mm solid #ffd2c2"><h3 style="font-size:14pt">The difference is one decision</h3><p style="font-size:10.5pt;color:#4a4f6b">A new website from £300 replaces every problem on page one with a website that works for your ${S.audience}, on every screen, from the day it launches.</p></div>
+  <div class="box" style="margin-top:7mm;background:#fff3ee;border:.4mm solid #ffd2c2"><h3 style="font-size:14pt">The difference is one decision</h3><p style="font-size:10.5pt;color:#4a4f6b">A new website from £300 ${strong?'fixes the issues on page one and lifts your first impression':'replaces every problem on page one with a website that works for your '+S.audience}, on every screen, from the day it launches.</p></div>
   <div class="foot"><span>World Wide Websity · Affordable web design</span><span>${esc(args.name)}</span></div>
 </section>
 
@@ -376,6 +412,6 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     fs.mkdirSync(path.dirname(out),{recursive:true});
     await pp.pdf({path:out,format:'A4',printBackground:true,preferCSSPageSize:true});
     console.log(`Proposal saved: ${out}`);
-    console.log(`Checks passed: ${good.length}/${F.length}  ·  Brand colour: ${colour}  ·  Logo found: ${!!logo}`);
+    console.log(`Checks passed: ${good.length}/${F.length}  ·  Brand colour: ${colour}  ·  Logo found: ${!!logo}  ·  Photo found: ${!!photo}`);
   }finally{await browser.close()}
 })().catch(e=>{console.error('Failed:',e.message);process.exit(1)});
