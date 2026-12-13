@@ -1,3 +1,5 @@
 node_modules/
 .netlify/
 .env
+outreach/proposals/*
+!outreach/proposals/demo-larkspur-hill.pdf
