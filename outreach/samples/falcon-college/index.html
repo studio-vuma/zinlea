@@ -156,6 +156,21 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
 .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.slides img.on{transform:none}}
+
+/* pupil photo protection */
+.wm{position:relative;overflow:hidden;isolation:isolate}
+.wm img,.slides img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
+.wm:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='10' y='95' transform='rotate(-24 130 75)' fill='%23fff' font-family='Georgia,serif' font-size='17' letter-spacing='3'%3EFALCON COLLEGE%3C/text%3E%3C/svg%3E")}
+.wm:after{content:"\00a9  Falcon College";position:absolute;top:12px;right:12px;z-index:3;pointer-events:none;padding:5px 11px;border-radius:999px;background:rgba(6,32,63,.55);color:#fff;font:600 11px Inter,sans-serif;letter-spacing:.05em}
+.ph{border-radius:24px;aspect-ratio:4/3}
+.ph img{width:100%;height:100%;object-fit:cover;border-radius:0!important;aspect-ratio:auto!important}
+.wm img,.slides img,.sport .bg{transition:filter .25s}
+body.shield .wm img,body.shield .slides img,body.shield .sport .bg{filter:blur(30px) saturate(.5)}
+.shieldnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:none;align-items:center;gap:10px;background:var(--navy-d);color:#fff;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:500;box-shadow:0 14px 40px rgba(0,0,0,.3);max-width:calc(100% - 32px);white-space:nowrap}
+body.shield .shieldnote{display:flex}
+.safe{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:-8px 0 24px;max-width:70ch}
+.safe svg{flex:none;margin-top:2px}
+@media print{.wm img,.slides img,.sport .bg{visibility:hidden}.wm{background:var(--sand)}}
 </style>
 </head>
 <body>
@@ -178,7 +193,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-
 
 <main id="top">
 <section class="hero" aria-label="Welcome">
-  <div class="slides" id="slides">
+  <div class="slides wm" id="slides" style="position:absolute;inset:0">
     <img class="on" src="img/falcon-rugby.webp" alt="Falcon College rugby player running with the ball">
     <img src="img/falcon-grounds.webp" alt="Students walking across the Falcon College grounds" loading="lazy">
     <img src="img/falcon-campus.webp" alt="Falcon College campus buildings" loading="lazy">
@@ -237,7 +252,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-
       </div>
       <div class="reveal">
         <div class="chips" id="chips" role="group" aria-label="Sports at Falcon"></div>
-        <div class="spot" id="spot"><img src="img/sports.webp" alt="Water polo at Falcon College"><p><b>Water Polo</b>One of 16 sports on offer, plus a fully equipped gym.</p></div>
+        <div class="spot wm" id="spot"><img src="img/sports.webp" alt="Water polo at Falcon College"><p><b>Water Polo</b>One of 16 sports on offer, plus a fully equipped gym.</p></div>
         <div class="media">
           <a href="https://www.youtube.com/@falconcollegezw996" target="_blank" rel="noopener">Match highlights<small>On YouTube</small></a>
           <a href="https://www.instagram.com/falcon_college/" target="_blank" rel="noopener">Team photos<small>On Instagram</small></a>
@@ -256,7 +271,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-
         <p class="lead" style="margin-top:20px">Over the last 70 years, Falcon College has grown from humble beginnings on the site of the old Bushtick gold mine, in the heart of the Matabeleland bush, to one of the leading independent secondary schools in Southern Africa.</p>
         <p class="lead">Bordered by the Quiet Waters Nature Reserve, 50 kilometres southeast of Bulawayo, Falcon marries enduring Christian values with a 21st-century education, small class sizes and a network that reaches far beyond the classroom.</p>
       </div>
-      <img class="reveal" src="img/about-falcon-college.webp" alt="Falcon College students walking together in uniform" loading="lazy">
+      <div class="ph wm reveal"><img src="img/about-falcon-college.webp" alt="Falcon College students walking together in uniform" loading="lazy"></div>
     </div>
     <div class="values" id="values"></div>
   </div>
@@ -268,6 +283,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-
       <h2 id="gal-title">Moments at Falcon</h2>
       <div class="arrows"><button type="button" id="prev" aria-label="Previous photos">←</button><button type="button" id="next" aria-label="Next photos">→</button></div>
     </div>
+    <p class="safe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Our pupils' safety comes first. Photos are watermarked, can't be saved from this page, and are hidden when the page is screenshotted, printed or left in the background. We never name pupils next to their photos.</span></p>
     <div class="gallery" id="gal" tabindex="0" aria-label="Photo gallery"></div>
   </div>
 </section>
@@ -282,6 +298,7 @@ footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-
 </section>
 </main>
 
+<div class="shieldnote" role="status" aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Photos hidden to protect our pupils</div>
 <footer id="contact">
   <div class="wrap">
     <div class="cols">
@@ -315,7 +332,7 @@ const life=[
 ];
 $('tabs').innerHTML=life.map((l,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" aria-controls="panel" data-i="${i}">${l.t}</button>`).join('');
 const show=i=>{const l=life[i];[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  $('panel').innerHTML=`<img src="img/${l.img}.webp" alt="${l.t} at Falcon College"><div><h3>${l.t}</h3><p>${l.d}</p><a href="#apply">Find out more</a></div>`};
+  $('panel').innerHTML=`<div class="ph wm"><img src="img/${l.img}.webp" alt="${l.t} at Falcon College"></div><div><h3>${l.t}</h3><p>${l.d}</p><a href="#apply">Find out more</a></div>`};
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
 show(0);
 
@@ -334,7 +351,7 @@ $('values').innerHTML=values.map(([b,s])=>`<div class="val reveal"><b>${b}</b><s
 
 /* gallery */
 const gal=[['falcon-students','Students'],['falcon-rugby-team','Rugby'],['boarding','Boarding houses'],['clubs-and-societies','Conservation club'],['falcon-college-values','Team spirit'],['academics','Learning'],['sports','Water polo'],['falcon-grounds','The grounds']];
-$('gal').innerHTML=gal.map(([f,c])=>`<figure><img src="img/${f}.webp" alt="${c} at Falcon College"><figcaption>${c}</figcaption></figure>`).join('');
+$('gal').innerHTML=gal.map(([f,c])=>`<figure class="wm"><img src="img/${f}.webp" alt="${c} at Falcon College"><figcaption>${c}</figcaption></figure>`).join('');
 const step=d=>{const g=$('gal');g.scrollBy({left:d*g.clientWidth*.8,behavior:reduce?'auto':'smooth'})};
 $('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
 $('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
@@ -345,6 +362,22 @@ const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textCont
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
   el.classList.add('in');if(el.dataset.n)count(el);el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(el)}),{threshold:.2});
 document.querySelectorAll('.reveal,[data-n]').forEach(el=>io.observe(el));
+/* pupil photo protection: deterrents, not a guarantee */
+const body=document.body;let t;
+const shield=(ms)=>{body.classList.add('shield');clearTimeout(t);if(ms)t=setTimeout(()=>body.classList.remove('shield'),ms)};
+const unshield=()=>{clearTimeout(t);body.classList.remove('shield')};
+const isPhoto=e=>e.target.closest&&e.target.closest('.wm,.slides,.sport');
+document.addEventListener('contextmenu',e=>{if(isPhoto(e))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey)||(e.key==='s'&&(e.metaKey&&e.shiftKey||e.ctrlKey&&e.shiftKey)))shield(3000);
+  if((e.ctrlKey||e.metaKey)&&e.key==='p'){shield(3000)}
+});
+document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){shield(3000);navigator.clipboard&&navigator.clipboard.writeText('').catch(()=>{})}});
+document.addEventListener('visibilitychange',()=>document.hidden?shield():unshield());
+addEventListener('blur',()=>shield());
+addEventListener('focus',unshield);
+addEventListener('beforeprint',()=>shield());addEventListener('afterprint',unshield);
 }
 </script>
 </body>

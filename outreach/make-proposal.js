@@ -48,7 +48,7 @@ const S={
     tiles:[['Watch our film','Life at school'],['Admissions','Join our school'],['Sport','Fixtures and results'],['Term dates','This year and next'],['Gallery','Photos and video'],['Contact us','Get in touch']],
     news:[['Match report','Highlights from the weekend\'s fixtures'],['Spring concert','Tickets and rehearsal times'],['Open morning','Visit us and meet the team']],
     neg:['Parents keep phoning or emailing the office for information that should be easy to find online.','Prospective families compare you with nearby schools whose websites look current and welcoming.','On a phone, important information such as term dates and letters is fiddly to find and read.','The website no longer reflects the quality of teaching and care inside the school.'],
-    pos:['Sport, events and school life come alive with video, galleries and match highlights that families love to share.','Prospective families get an exciting, confident first impression before they ever visit.','Parents find term dates, fixtures and letters in a couple of taps, on any phone.','A website staff, pupils and alumni are proud to share.']
+    pos:['Sport, events and school life come alive with video, galleries and match highlights that families love to share.','Prospective families get an exciting, confident first impression before they ever visit.','Parents find term dates, fixtures and letters in a couple of taps, on any phone.','Pupil photos are watermarked and protected from saving and screenshots, so you can show school life without putting children at risk.']
   },
   charity:{
     noun:'charity',audience:'supporters',

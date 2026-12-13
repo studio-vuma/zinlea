@@ -44,6 +44,7 @@ The demo (`proposals/demo-larkspur-hill.pdf`) uses a made-up school, *Larkspur H
 - has an orange banner saying it is a concept by World Wide Websity, not the official site
 - is set to `noindex, nofollow`, so Google won't list it
 - credits the organisation for its content and photos in the footer
+- protects pupil photos (school samples): watermarks, no right-click/drag saving, photos blur when the page is screenshotted (Print Screen / Cmd+Shift), printed or left in the background, and there are no names next to pupils. These measures put people off copying photos, but no website can fully stop someone photographing their screen, so the real safeguard is only using photos the school has consent for.
 
 To get a link:
 
