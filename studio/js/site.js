@@ -20,7 +20,7 @@ const sectors=[
   {t:'Small businesses',d:'Shops, cafés, salons and startups that need to look established from day one.',i:'<path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/>'},
   {t:'Schools & nurseries',d:'Clear, friendly websites parents can actually find things on, from term dates to admissions.',i:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>'},
   {t:'Charities & community',d:'Tell your story, show your impact and make it easy for people to get involved.',i:'<path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/>'},
-  {t:'Healthcare & clinics',d:'Calm, trustworthy websites for clinics and practitioners, like our work for Zinlea Health.',i:'<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/>'},
+  {t:'Healthcare & clinics',d:'Calm, trustworthy websites for clinics and practitioners, like my work for Zinlea Health.',i:'<path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="5"/>'},
   {t:'Consultancies & firms',d:'Authoritative websites for advisers, agencies and professional services, like ZSG.',i:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/>'},
   {t:'Product & luxury brands',d:'Beautiful showcases that let the product lead, like the VUMA collection.',i:'<path d="M7 3h10l-1 7a4 4 0 0 1-8 0z"/><path d="M12 14v6M8 21h8"/>'},
   {t:'Trades & local services',d:'Builders, cleaners, tutors and more. Get found locally and win more enquiries.',i:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>'},
@@ -28,10 +28,10 @@ const sectors=[
 ];
 
 const steps=[
-  {t:'Chat',d:'A short call about your business, your customers and the websites you like. We send a clear plan and timeline.',i:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'},
-  {t:'Design',d:'We design your homepage around your brand. You give feedback, we refine it until it feels right.',i:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/>'},
+  {t:'Chat',d:'A short call about your business, your customers and the websites you like. I send a clear plan and timeline.',i:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/>'},
+  {t:'Design',d:'I design your homepage around your brand. You give feedback, and I refine it until it feels right.',i:'<path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/>'},
   {t:'Build',d:'Your website is hand-coded to be fast, accessible and perfect on every phone, tablet and laptop.',i:'<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>'},
-  {t:'Launch',d:'We connect your domain, set up search basics and hand over a website you fully own.',i:'<path d="M5 13l4 4L19 7"/>'}
+  {t:'Launch',d:'I connect your domain, set up search basics and hand over a website you fully own.',i:'<path d="M5 13l4 4L19 7"/>'}
 ];
 
 const compare=[
@@ -40,7 +40,7 @@ const compare=[
   {l:'London agency',v:8000,t:'£8,000+'}
 ];
 
-const needs=['Essential (£300)','Professional (£550)','Not sure yet','Extras'];
+const needs=['Essential (£300)','Professional (£550)','Stripe payments','Other extras','Not sure yet'];
 
 const header=document.querySelector('header');
 /* mobile menu */
@@ -58,7 +58,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* marquee */
 if($('track')){
-  const words=['Affordable web design','Any business','Schools & charities','From £300','Mobile-first','Built to be found','You own it'];
+  const words=['Affordable web design','Any business','Schools & charities','From £300','Mobile-first','Built to be found','Stripe payments','You own it'];
   $('track').innerHTML=[...words,...words].map(w=>`<span>${w}</span>`).join('');
 }
 
@@ -143,9 +143,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 const form=$('form');
 if(form){
   const fields=[
-    {el:$('fName'),err:$('eName'),check:v=>v.trim().length>1||'Please tell us your name.'},
+    {el:$('fName'),err:$('eName'),check:v=>v.trim().length>1||'Please tell me your name.'},
     {el:$('fEmail'),err:$('eEmail'),check:v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim())||'Please enter a valid email address.'},
-    {el:$('fMsg'),err:$('eMsg'),check:v=>v.trim().length>=10||'A sentence or two about the project helps us reply properly.'}
+    {el:$('fMsg'),err:$('eMsg'),check:v=>v.trim().length>=10||'A sentence or two about the project helps me reply properly.'}
   ];
   const validate=f=>{const r=f.check(f.el.value);const ok=r===true;f.el.setAttribute('aria-invalid',!ok);f.err.textContent=ok?'':r;return ok};
   fields.forEach(f=>{f.el.addEventListener('blur',()=>f.el.value&&validate(f));f.el.addEventListener('input',()=>f.el.getAttribute('aria-invalid')==='true'&&validate(f))});
@@ -158,7 +158,7 @@ if(form){
     try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(form)).toString()});ok=r.ok}catch(_){}
     if(ok){
       const first=fields[0].el.value.trim().split(' ')[0].replace(/[&<>"']/g,'');
-      form.innerHTML=`<div class="sent"><h3>Thanks, ${first}!</h3><p>Your enquiry is in. We'll be in touch soon with next steps.</p></div>`;
+      form.innerHTML=`<div class="sent"><h3>Thanks, ${first}!</h3><p>Your enquiry is in. I'll be in touch soon with next steps.</p></div>`;
     }else{
       btn.disabled=false;btn.textContent='Send enquiry';
       fields[2].err.textContent='Sorry, that didn\'t send. Please try again in a moment.';

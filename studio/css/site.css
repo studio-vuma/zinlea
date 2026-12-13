@@ -275,3 +275,15 @@ footer .logo i::after{background:#080a1c}
 .fnav{display:flex;flex-wrap:wrap;gap:20px}
 .fnav a{color:#fff;text-decoration:none;opacity:.8}
 .fnav a:hover{opacity:1;text-decoration:underline}
+
+/* About */
+.about-card{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start;background:var(--bg-2);border-radius:32px;padding:clamp(28px,5vw,64px)}
+.about-mark{aspect-ratio:1;border-radius:50%;background:var(--orange);display:grid;place-items:center}
+.about-mark i{width:50%;aspect-ratio:1;border-radius:50%;background:var(--blue)}
+.about h2{margin-bottom:20px}
+.about .lead{max-width:62ch;margin-bottom:16px}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.facts li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.facts b{display:block;font:700 17px Syne,sans-serif;margin-bottom:4px}
+.facts span{color:var(--soft);font-size:14px}
+@media(max-width:860px){.about-card{grid-template-columns:minmax(0,1fr)}.about-mark{width:96px}.facts{grid-template-columns:minmax(0,1fr)}}
