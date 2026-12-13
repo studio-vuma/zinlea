@@ -35,7 +35,7 @@ const steps=[
 ];
 
 const compare=[
-  {l:'Site London',v:300,t:'From £300',us:1},
+  {l:'World Wide Websity',v:300,t:'From £300',us:1},
   {l:'UK freelancer',v:2250,t:'£1,500–£3,000'},
   {l:'London agency',v:8000,t:'£8,000+'}
 ];

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
-  Site London — outreach proposal generator
+  World Wide Websity — outreach proposal generator
 
   Usage:
     node outreach/make-proposal.js --url https://www.example-school.org.uk --name "Example Primary School" --sector school
@@ -12,7 +12,7 @@
     --out          Output PDF path (default: outreach/proposals/<name>.pdf)
     --display-url  Address to print in the PDF instead of --url
     --colour       Brand colour for the concept, e.g. "#7a1f2b" (default: detected from their site)
-    --contact      Your contact line for the last page, e.g. "hello@sitelondon.co.uk · 07123 456789"
+    --contact      Your contact line for the last page, e.g. "hello@worldwidewebsity.com · 07123 456789"
     --good "..."   Extra thing that's working (repeatable)
     --bad "..."    Extra thing that's holding them back (repeatable)
 */
@@ -301,7 +301,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
 </style></head><body>
 
 <section class="pg cover">
-  <div class="top" style="color:#c9ceff"><div class="logo"><i></i>Site London</div><span>Website proposal</span></div>
+  <div class="top" style="color:#c9ceff"><div class="logo"><i></i>World Wide Websity</div><span>Website proposal</span></div>
   <h1>A fresh website for ${esc(args.name)}</h1>
   <p class="lead">A short look at your website today, where it could take you, and a first concept of what it could look like.</p>
   <div class="meta"><span>Prepared for ${esc(args.name)}</span><span>${today}</span></div>
@@ -312,7 +312,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
 </section>
 
 <section class="pg">
-  <div class="top"><div class="logo"><i></i>Site London</div><span>1 · Where you are today</span></div>
+  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>1 · Where you are today</span></div>
   <h2>Your website today</h2>
   <p class="lead">I reviewed ${esc(displayUrl)} on a laptop and a phone, the way your ${S.audience} see it. Here's what I found.</p>
   <div class="shots">
@@ -324,11 +324,11 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     <div><h3>What's working</h3><ul>${li(good,'g')||'<li class="n">Nothing stood out in the automated checks.</li>'}</ul></div>
     <div><h3>What's holding it back</h3><ul>${li(bad,'b')||'<li class="n">No major problems found in the automated checks.</li>'}</ul></div>
   </div>
-  <div class="foot"><span>Checks run on ${today}.</span><span>Site London</span></div>
+  <div class="foot"><span>Checks run on ${today}.</span><span>World Wide Websity</span></div>
 </section>
 
 <section class="pg">
-  <div class="top"><div class="logo"><i></i>Site London</div><span>2 · Two possible futures</span></div>
+  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>2 · Two possible futures</span></div>
   <h2>Where this could go</h2>
   <p class="lead">Your website is often the first impression ${S.audience} get of your ${S.noun}. Over the next year, it can quietly hold you back, or work for you every day.</p>
   <div class="fut">
@@ -336,11 +336,11 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     <div class="box posb"><div><span class="tag">With a new website</span><h3>The website works for you</h3><p class="s">A modern, fast website that reflects the ${S.noun} you are today.</p></div><ul>${li(S.pos,'p')}</ul></div>
   </div>
   <div class="box" style="margin-top:7mm;background:#fff3ee;border:.4mm solid #ffd2c2"><h3 style="font-size:14pt">The difference is one decision</h3><p style="font-size:10.5pt;color:#4a4f6b">A new website from £300 replaces every problem on page one with a website that works for your ${S.audience}, on every screen, from the day it launches.</p></div>
-  <div class="foot"><span>Site London · Affordable web design</span><span>${esc(args.name)}</span></div>
+  <div class="foot"><span>World Wide Websity · Affordable web design</span><span>${esc(args.name)}</span></div>
 </section>
 
 <section class="pg">
-  <div class="top"><div class="logo"><i></i>Site London</div><span>3 · What it could look like</span></div>
+  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>3 · What it could look like</span></div>
   <h2>Before and after</h2>
   <p class="lead">A first concept in your colours, built around what your ${S.audience} come to your website for.</p>
   <div class="ba">
@@ -352,11 +352,11 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     <div class="phone"><img src="${jpg(conceptPhone)}" alt=""></div>
   </div>
   <p class="note">This is an early concept to show the direction, not a finished design. Your final website is shaped with you, using your own photos, wording and content.</p>
-  <div class="foot"><span>Site London · Affordable web design</span><span>${esc(args.name)}</span></div>
+  <div class="foot"><span>World Wide Websity · Affordable web design</span><span>${esc(args.name)}</span></div>
 </section>
 
 <section class="pg">
-  <div class="top"><div class="logo"><i></i>Site London</div><span>4 · Next steps</span></div>
+  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>4 · Next steps</span></div>
   <h2>Simple, fixed prices</h2>
   <p class="lead">No agency fees, no monthly charges to me, and you own your website outright.</p>
   <div class="pk">
@@ -367,7 +367,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
   <h3>How it works</h3>
   <div class="steps"><div><b>Chat</b><span>A short call about your ${S.noun} and what you need.</span></div><div><b>Design</b><span>I design your homepage; you give feedback.</span></div><div><b>Build</b><span>Fast, accessible and right on every screen.</span></div><div><b>Launch</b><span>On your domain, handed over to you.</span></div></div>
   <div class="cta"><h3>Shall we talk?</h3><p style="margin-top:2mm">I'd love to show you the concept properly and hear what you need. ${contact}</p></div>
-  <div class="foot"><span>Site London · Independent web design, London</span><span>Prices valid for 30 days from ${today}</span></div>
+  <div class="foot"><span>World Wide Websity · Independent web design, London</span><span>Prices valid for 30 days from ${today}</span></div>
 </section>
 </body></html>`;
     const pp=await ctx.newPage();

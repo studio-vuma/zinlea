@@ -54,7 +54,7 @@ header.open .menu span:last-child{transform:translateY(-4px) rotate(-45deg)}
   .nl a.l{padding:14px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:18px;opacity:1}
 }
 @media(max-width:420px){.logo{font-size:17px}.logo i{width:24px;height:24px}.logo i::after{inset:6px}nav .btn{padding:0 12px;font-size:14px}}
-@media(max-width:350px){nav .btn{display:none}}
+
 
 /* Hero */
 .hero{background:var(--blue);color:#fff;padding:clamp(40px,7vw,90px) 0 clamp(64px,9vw,110px);position:relative;overflow:hidden}
@@ -287,3 +287,8 @@ footer .logo i::after{background:#080a1c}
 .facts b{display:block;font:700 17px Syne,sans-serif;margin-bottom:4px}
 .facts span{color:var(--soft);font-size:14px}
 @media(max-width:860px){.about-card{grid-template-columns:minmax(0,1fr)}.about-mark{width:96px}.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* Long wordmark: stack onto two lines on small screens */
+.mcta{display:none}
+@media(max-width:600px){header .logo{font-size:16px}.hcta{display:none}.nl .mcta{display:flex;margin-top:16px}}
+@media(max-width:360px){header .logo{font-size:14px}header .logo i{width:22px;height:22px}}
