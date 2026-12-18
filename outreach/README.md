@@ -28,6 +28,11 @@ The PDF is saved in `outreach/proposals/`.
 | `--good "..."` / `--bad "..."` | Adds your own observations (repeatable), e.g. `--bad "Ofsted report is three years old"`. |
 | `--display-url` | Changes the web address shown in the PDF. |
 | `--sample-url` | Link to a hosted sample website. Adds a "View the interactive sample website" button to the cover, the concept page and the call to action. |
+| `--sample-file` | Path to a hand-built sample site, e.g. `samples/falcon-college/index.html`. Its screenshots replace the generated concept, so the PDF matches your demo. |
+| `--attached-video` | Adds "Watch the video attached to my email" to the cover, the concept page and the last page. |
+| `--quote "US$1,000"` | Replaces the £300/£550 packages with one custom price. Add `--feature "..."` (repeatable) to set what's included; schools get a sensible default list. |
+| `--price-match` | Adds an offer to match what they're paying now if they send proof. |
+| `--retainer` | Adds optional ongoing updates (photos, news, documents) on a monthly retainer. |
 
 ## School proposals: the social media page
 
@@ -69,3 +74,13 @@ node outreach/make-proposal.js --url https://www.falconcollege.com --name "Falco
 ```
 
 Use the link only for the pitch. If they say no, delete the Netlify site, because it uses their name and photos.
+
+## Example: the Falcon College pack
+
+```bash
+node outreach/make-proposal.js --url https://www.falconcollege.com --name "Falcon College" --sector school \
+  --sample-file outreach/samples/falcon-college/index.html --attached-video \
+  --quote "US\$1,000" --price-match --retainer --out outreach/proposals/falcon-college.pdf
+```
+
+The email to send with it is drafted in `outreach/emails/` (not committed).

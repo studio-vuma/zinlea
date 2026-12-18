@@ -14,6 +14,10 @@
     --colour       Brand colour for the concept, e.g. "#7a1f2b" (default: detected from their site)
     --sample-url   Link to a hosted sample website; adds "View the sample website" buttons
     --sample-file  Path to a hand-built sample site (index.html); its screenshots replace the generated concept
+    --quote "US$1,000"  One custom price instead of the £300/£550 packages
+    --feature "..."     A feature included in the quote (repeatable; schools have sensible defaults)
+    --price-match       Offer to match what they're paying now
+    --retainer          Offer ongoing uploads of photos, news and documents on a monthly retainer
     --attached-video  Use when you email a walkthrough video with the PDF; adds "Watch the video attached to my email"
     --contact      Your contact line for the last page, e.g. "hello@worldwidewebsity.com · 07123 456789"
     --good "..."   Extra thing that's working (repeatable)
@@ -23,12 +27,12 @@ const {chromium}=require('playwright');
 const fs=require('fs'),path=require('path');
 
 /* ---------- args ---------- */
-const args={good:[],bad:[]};
+const args={good:[],bad:[],feature:[]};
 const argv=process.argv.slice(2);
 for(let i=0;i<argv.length;i++){
   const k=argv[i].replace(/^--/,''),v=argv[i+1];
-  if(k==='good'||k==='bad'){args[k].push(v);i++}
-  else if(k==='attached-video'){args[k]=true}
+  if(k==='good'||k==='bad'||k==='feature'){args[k].push(v);i++}
+  else if(k==='attached-video'||k==='price-match'||k==='retainer'){args[k]=true}
   else{args[k]=v;i++}
 }
 if(!args.url||!args.name){console.error('Usage: node make-proposal.js --url <site> --name "<Organisation>" [--sector school|charity|business|brand]');process.exit(1)}
@@ -319,6 +323,38 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
   <div class="foot"><span>Figures are from the published surveys named above.</span><span>${esc(args.name)}</span></div>
 </section>`;
     }
+    /* pricing: packages, or one custom quote */
+    let pricing=`  <h2>Simple, fixed prices</h2>
+  <p class="lead">No agency fees, no monthly charges to me, and you own your website outright.</p>
+  <div class="pk">
+    <div><b>Essential website</b><div class="amt">£300</div><ul><li class="g">Up to 3 pages, custom designed</li><li class="g">Mobile-first and fast</li><li class="g">Contact form to your inbox</li><li class="g">Google search foundations</li><li class="g">Two rounds of revisions</li></ul></div>
+    <div class="pro"><b>Professional website</b><div class="amt">£550</div><ul><li class="p">Up to 6 pages</li><li class="p">Keyword research and SEO on every page</li><li class="p">Google Business Profile and analytics</li><li class="p">Help with your wording</li><li class="p">30 days of free tweaks after launch</li></ul></div>
+  </div>
+  <p style="font-size:9.5pt;color:#4a4f6b;margin:-2mm 0 6mm">Extras such as Stripe payments, booking systems, extra pages or logo design can be added and are quoted clearly before any work starts.</p>
+`;
+    if(args.quote){
+      const feats=args.feature.length?args.feature:sector==='school'?[
+        'A custom design built around your story, like the sample in the video',
+        'Video and film sections that show school life as it really is',
+        'Sport, clubs, boarding and admissions pages using your own photos',
+        'Pupil photo protection: blurred until chosen, no saving, hidden on screenshot',
+        'Fast on every phone, tablet and computer, and accessible to all',
+        'Admissions enquiry form straight to your inbox',
+        'Google search set-up and proper sharing previews for social media',
+        'Two rounds of revisions, and you own the website outright']:[
+        'A custom design built around your brand','Fast on every phone, tablet and computer','Contact form straight to your inbox','Google search set-up and sharing previews','Two rounds of revisions, and you own the website outright'];
+      const side=[];
+      if(args['price-match'])side.push(`<div class="box" style="background:#fff3ee;border:.4mm solid #ffd2c2"><h3>Price match</h3><p style="font-size:9.5pt;color:#4a4f6b">Already paying for your website, or holding another quote? Send me what you're being charged and I'll do my best to match it.</p></div>`);
+      if(args.retainer)side.push(`<div class="box" style="background:#f1f2fb"><h3>Ongoing updates</h3><p style="font-size:9.5pt;color:#4a4f6b">I can keep the website fresh for you: uploading photos, news, newsletters, fixtures and documents whenever you send them, for a small monthly retainer agreed together. Optional, and you can stop at any time.</p></div>`);
+      pricing=`<h2>One clear price</h2>
+  <p class="lead">${args['attached-video']?'Everything you saw in the video':'Everything in this proposal'}, designed and built for ${esc(args.name)}. No agency fees, and you own your website outright.</p>
+  <div class="quote${side.length?'':' solo'}">
+    <div class="pro"><b>${esc(args.name)} website</b><div class="amt">${esc(args.quote)}</div><div style="font-size:9pt;opacity:.8;margin:-1mm 0 3mm">One-off, fixed price</div><ul>${li(feats,'p')}</ul></div>
+    ${side.length?`<div class="side">${side.join('')}</div>`:''}
+  </div>
+  <p style="font-size:9.5pt;color:#4a4f6b;margin:0 0 5mm">Extras such as online payments, booking systems or extra pages can be added and are quoted clearly before any work starts.</p>
+`;
+    }
     const proposal=`<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -388,6 +424,9 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
 .stats>div{border-top:.6mm solid #2433d6;padding-top:3.5mm}
 .stats b{display:block;font:800 30pt/1 Syne,sans-serif;color:#2433d6;margin-bottom:2mm}
 .stats p{font-size:10pt;line-height:1.4}.stats small{display:block;margin-top:1.5mm;font-size:7.5pt;color:#8a8fa8}
+.quote{display:grid;grid-template-columns:1.25fr 1fr;gap:5mm;margin:4mm 0}.quote.solo{grid-template-columns:1fr}
+.quote .pro{background:#2433d6;color:#fff;border-radius:4mm;padding:5mm 6mm}.quote .pro li{color:#fff;font-size:9pt;margin-bottom:1.2mm}
+.quote .amt{font:800 30pt Syne,sans-serif;margin:2mm 0}.quote .side{display:grid;gap:5mm;align-content:start}.quote .side .box{padding:5mm}.quote .side h3{font-size:12pt}
 .cta{background:#ff6b35;color:#14070a;border-radius:4mm;padding:6mm 7mm}.cta h3{font-size:16pt}
 </style></head><body>
 
@@ -427,7 +466,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
     <div class="box neg"><div><span class="tag">If nothing changes</span><h3>${negTitle}</h3><p class="s">${negSub}</p></div><ul>${li(negList,'n')}</ul></div>
     <div class="box posb"><div><span class="tag">With a new website</span><h3>The website works for you</h3><p class="s">A modern, fast website that reflects the ${S.noun} you are today.</p></div><ul>${li(S.pos,'p')}</ul></div>
   </div>
-  <div class="box" style="margin-top:7mm;background:#fff3ee;border:.4mm solid #ffd2c2"><h3 style="font-size:14pt">The difference is one decision</h3><p style="font-size:10.5pt;color:#4a4f6b">A new website from £300 ${strong?'fixes the issues on page one and lifts your first impression':'replaces every problem on page one with a website that works for your '+S.audience}, on every screen, from the day it launches.</p></div>
+  <div class="box" style="margin-top:7mm;background:#fff3ee;border:.4mm solid #ffd2c2"><h3 style="font-size:14pt">The difference is one decision</h3><p style="font-size:10.5pt;color:#4a4f6b">A new website ${args.quote?'for '+esc(args.quote):'from £300'} ${strong?'fixes the issues on page one and lifts your first impression':'replaces every problem on page one with a website that works for your '+S.audience}, on every screen, from the day it launches.</p></div>
   <div class="foot"><span>World Wide Websity · Affordable web design</span><span>${esc(args.name)}</span></div>
 </section>
 
@@ -451,13 +490,7 @@ ${social}
 
 <section class="pg">
   <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>${social?5:4} · Next steps</span></div>
-  <h2>Simple, fixed prices</h2>
-  <p class="lead">No agency fees, no monthly charges to me, and you own your website outright.</p>
-  <div class="pk">
-    <div><b>Essential website</b><div class="amt">£300</div><ul><li class="g">Up to 3 pages, custom designed</li><li class="g">Mobile-first and fast</li><li class="g">Contact form to your inbox</li><li class="g">Google search foundations</li><li class="g">Two rounds of revisions</li></ul></div>
-    <div class="pro"><b>Professional website</b><div class="amt">£550</div><ul><li class="p">Up to 6 pages</li><li class="p">Keyword research and SEO on every page</li><li class="p">Google Business Profile and analytics</li><li class="p">Help with your wording</li><li class="p">30 days of free tweaks after launch</li></ul></div>
-  </div>
-  <p style="font-size:9.5pt;color:#4a4f6b;margin:-2mm 0 6mm">Extras such as Stripe payments, booking systems, extra pages or logo design can be added and are quoted clearly before any work starts.</p>
+${pricing}
   <h3>How it works</h3>
   <div class="steps"><div><b>Chat</b><span>A short call about your ${S.noun} and what you need.</span></div><div><b>Design</b><span>I design your homepage; you give feedback.</span></div><div><b>Build</b><span>Fast, accessible and right on every screen.</span></div><div><b>Launch</b><span>On your domain, handed over to you.</span></div></div>
   <div class="cta"><h3>Shall we talk?</h3><p style="margin-top:2mm">I'd love to show you the concept properly and hear what you need. ${contact}</p>${sample?`<p style="margin-top:2mm">See the sample website: <a href="${sample}" style="color:#14070a;font-weight:600">${sample}</a></p>`:args['attached-video']?`<p style="margin-top:2mm">The video attached to my email shows the sample website in action.</p>`:''}</div>
