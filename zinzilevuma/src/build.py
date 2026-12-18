@@ -439,8 +439,9 @@ def about():
     <div><span class="label">Background</span><h2>Training and experience.</h2></div>
     <div class="measure">
       <p>I hold a BA (Hons) in Luxury Brand Management from Regent's University London, and my professional background is in luxury brand management. My approach to clients has been shaped by years of looking after premium clients in London: understanding what they choose, what they return for and what they recommend. My background spans the United Kingdom and Southern Africa.</p>
+      <p>I am now in Mumbai for eight weeks, completing a Graduate Diamonds Diploma. Diamonds are one of the clearest examples of the question at the heart of my work: how value is created and recognised at origin, and who captures it along the way.</p>
       <dl class="facts">
-        <div><dt>Education</dt><dd>BA (Hons) Luxury Brand Management, Regent's University London</dd></div>
+        <div><dt>Education</dt><dd>BA (Hons) Luxury Brand Management, Regent's University London<br>Graduate Diamonds Diploma, Mumbai (in progress)</dd></div>
         <div><dt>Base</dt><dd>London, working internationally</dd></div>
         <div><dt>Focus</dt><dd>Luxury brand strategy, provenance and international markets, with particular depth in Africa</dd></div>
         <div><dt>Practice</dt><dd>Independent. Every engagement is led personally.</dd></div>
@@ -546,6 +547,7 @@ def enquire():
       <span class="label">Private enquiry</span>
       <h1 style="font-size:clamp(36px,4.6vw,58px)">Request a private consultation.</h1>
       <p class="lede">An initial conversation to explore your objectives, understand the nature of the strategic challenge and establish whether there is a basis for working together.</p>
+      <p class="away"><strong>Studying in Mumbai.</strong> For the next eight weeks I am in Mumbai completing a Graduate Diamonds Diploma. Enquiries are welcome throughout: I read and reply to every one personally, and calls during this time are by video.</p>
       <ul class="expect">
         <li>A conversation with me directly, not an assistant or a sales team</li>
         <li>By video call, or in person in London</li>

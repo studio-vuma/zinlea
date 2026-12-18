@@ -638,3 +638,8 @@ body { font-weight: 400; }
 .wordmark .n { text-transform: none; letter-spacing: .01em; font-size: 22px; font-weight: 400; }
 .hero h1 em, .page-hero h1 em { font-style: italic; }
 @media (max-width: 600px) { .hero h1, .page-hero h1 { font-size: 32px; letter-spacing: -.005em; } .wordmark .n { font-size: 20px; } }
+
+/* Temporary availability note */
+.away { margin-top: 28px; padding: 16px 20px; border: 1px solid var(--line); border-radius: 18px; background: var(--ivory-2); font-size: 15.5px; line-height: 1.6; }
+.away strong { font-weight: 600; }
+.measure > p + p { margin-top: 16px; }
