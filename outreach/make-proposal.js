@@ -13,6 +13,8 @@
     --display-url  Address to print in the PDF instead of --url
     --colour       Brand colour for the concept, e.g. "#7a1f2b" (default: detected from their site)
     --sample-url   Link to a hosted sample website; adds "View the sample website" buttons
+    --sample-file  Path to a hand-built sample site (index.html); its screenshots replace the generated concept
+    --attached-video  Use when you email a walkthrough video with the PDF; adds "Watch the video attached to my email"
     --contact      Your contact line for the last page, e.g. "hello@worldwidewebsity.com · 07123 456789"
     --good "..."   Extra thing that's working (repeatable)
     --bad "..."    Extra thing that's holding them back (repeatable)
@@ -26,6 +28,7 @@ const argv=process.argv.slice(2);
 for(let i=0;i<argv.length;i++){
   const k=argv[i].replace(/^--/,''),v=argv[i+1];
   if(k==='good'||k==='bad'){args[k].push(v);i++}
+  else if(k==='attached-video'){args[k]=true}
   else{args[k]=v;i++}
 }
 if(!args.url||!args.name){console.error('Usage: node make-proposal.js --url <site> --name "<Organisation>" [--sector school|charity|business|brand]');process.exit(1)}
@@ -270,13 +273,20 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
 <section class="news"${photo?` style="--ph:url(${photo})"`:''}><h2>Latest news</h2><div class="nl">${S.news.map(([t,s])=>`<div><p><b>${esc(t)}</b>${esc(s)}</p></div>`).join('')}</div></section>
 </body></html>`;
     const cp=await ctx.newPage();await cp.setContent(concept,{waitUntil:'networkidle'});await cp.waitForTimeout(500);
-    const conceptDesk=await cp.screenshot({type:'jpeg',quality:85});
+    let conceptDesk=await cp.screenshot({type:'jpeg',quality:85});
     const cm=await mctx.newPage();await cm.setContent(concept,{waitUntil:'networkidle'});await cm.waitForTimeout(500);
-    const conceptPhone=await cm.screenshot({type:'jpeg',quality:85});
+    let conceptPhone=await cm.screenshot({type:'jpeg',quality:85});
+    if(args['sample-file']){ // use the hand-built sample site instead of the generated concept
+      const sf='file://'+path.resolve(args['sample-file']);
+      const sp=await ctx.newPage();await sp.goto(sf);await sp.waitForTimeout(6000);
+      conceptDesk=await sp.screenshot({type:'jpeg',quality:85});
+      const sm=await mctx.newPage();await sm.goto(sf);await sm.waitForTimeout(6000);
+      conceptPhone=await sm.screenshot({type:'jpeg',quality:85});
+    }
 
     /* proposal */
     const sample=args['sample-url']?esc(args['sample-url']):null;
-    const sampleBtn=sample?`<a class="sbtn" href="${sample}">View the interactive sample website →</a><div class="surl">${sample}</div>`:'';
+    const sampleBtn=sample?`<a class="sbtn" href="${sample}">View the interactive sample website →</a><div class="surl">${sample}</div>`:args['attached-video']?`<div class="sbtn">▶&nbsp; Watch the video attached to my email</div><div class="surl">A short walkthrough of a sample website I've designed for you.</div>`:'';
     const contact=args.contact?esc(args.contact):'Simply reply to the email this proposal came with.';
     const li=(xs,cls)=>xs.map(x=>`<li class="${cls}">${esc(x.text||x)}</li>`).join('');
     /* social media and video page (schools) */
@@ -435,7 +445,7 @@ ${social}
     <div class="phone"><img src="${jpg(conceptPhone)}" alt=""></div>
   </div>
   <p class="note">This is an early concept to show the direction, not a finished design. Your final website is shaped with you, using your own photos, wording and content.</p>
-  ${sample?`<div style="margin-top:4mm">${sampleBtn}</div>`:''}
+  ${sampleBtn?`<div style="margin-top:4mm">${sampleBtn}</div>`:''}
   <div class="foot"><span>World Wide Websity · Affordable web design</span><span>${esc(args.name)}</span></div>
 </section>
 
@@ -450,7 +460,7 @@ ${social}
   <p style="font-size:9.5pt;color:#4a4f6b;margin:-2mm 0 6mm">Extras such as Stripe payments, booking systems, extra pages or logo design can be added and are quoted clearly before any work starts.</p>
   <h3>How it works</h3>
   <div class="steps"><div><b>Chat</b><span>A short call about your ${S.noun} and what you need.</span></div><div><b>Design</b><span>I design your homepage; you give feedback.</span></div><div><b>Build</b><span>Fast, accessible and right on every screen.</span></div><div><b>Launch</b><span>On your domain, handed over to you.</span></div></div>
-  <div class="cta"><h3>Shall we talk?</h3><p style="margin-top:2mm">I'd love to show you the concept properly and hear what you need. ${contact}</p>${sample?`<p style="margin-top:2mm">See the sample website: <a href="${sample}" style="color:#14070a;font-weight:600">${sample}</a></p>`:''}</div>
+  <div class="cta"><h3>Shall we talk?</h3><p style="margin-top:2mm">I'd love to show you the concept properly and hear what you need. ${contact}</p>${sample?`<p style="margin-top:2mm">See the sample website: <a href="${sample}" style="color:#14070a;font-weight:600">${sample}</a></p>`:args['attached-video']?`<p style="margin-top:2mm">The video attached to my email shows the sample website in action.</p>`:''}</div>
   <div class="foot"><span>World Wide Websity · Independent web design, London</span><span>Prices valid for 30 days from ${today}</span></div>
 </section>
 </body></html>`;
