@@ -432,30 +432,35 @@ def about():
 </section>
 
 <section class="section" style="border-top:1px solid var(--line)">
-  <div class="wrap split">
-    <div><span class="label">Perspective</span><h2>What I believe, and why it shapes the work.</h2></div>
-    <div class="essay measure">
-      <h2>Luxury as commercial architecture</h2>
-      <p>My interest in luxury has never been confined to its surface. What draws me is its architecture: how perception, scarcity, craft, price and access are arranged so that something is understood as exceptional and valued accordingly. To a client, luxury is ease, the feeling that every detail has been considered. Behind that ease sits a series of deliberate commercial decisions. That is where my work begins.</p>
-      <figure class="essay-figure">{pic("cape-town-edition", IMAGES["cape-town-edition"]["caption"], "(min-width: 900px) 46vw, 92vw")}<figcaption>{credit("cape-town-edition")}</figcaption></figure>
-      <h2>Origin and value</h2>
-      <p>I am particularly concerned with the relationship between origin and value. African raw materials, techniques and cultural ideas underpin some of the world's most valued goods and experiences, yet much of that value is realised elsewhere. Provenance is now a popular word, but few businesses know how to express it, and fewer still how to own it. It has to be defined first, then shown consistently and protected.</p>
-      <figure class="essay-figure">{pic("basket-weaving", IMAGES["basket-weaving"]["caption"], "(min-width: 900px) 46vw, 92vw")}<figcaption>{credit("basket-weaving")}</figcaption></figure>
-      <h2>Where value is added</h2>
-      <p>{MUMBAI_ESSAY}</p>
-      <figure class="essay-figure">{pic("diamond-polishing", IMAGES["diamond-polishing"]["caption"], "(min-width: 900px) 46vw, 92vw")}<figcaption>{credit("diamond-polishing")}</figcaption></figure>
-      <h2>African enterprise, in its own right</h2>
-      <p>I believe African businesses, destinations and institutions can build distinctive positions in international markets on their own terms, rather than following someone else's rule book. A brand and its region can become known for something specific, the way some destinations are known around the world for a single experience. They can go further than they expect.</p>
-      <figure class="essay-figure">{pic("kigali-convention", IMAGES["kigali-convention"]["caption"], "(min-width: 900px) 46vw, 92vw")}<figcaption>{credit("kigali-convention")}</figcaption></figure>
-      <h2>Beyond conventional metrics</h2>
-      <p>Markets are not fully described by their size. I look at the competitive landscape, the behaviour of buyers, the commercial and institutional conditions, and above all at what is beginning to change. The aim is to help clients understand where markets are, anticipate where they are going and position themselves for what comes next.</p>
-      <h2>An independent practice</h2>
-      <p>My practice is deliberately personal. Clients work with me directly, from the first conversation onwards. I take on a limited number of engagements at a time so that each receives senior attention. Every client is treated as a luxury client, and receives the same care I help them give their own customers.</p>
-    </div>
+  <div class="wrap">
+  <div class="section-head reveal"><span class="label">Perspective</span><h2>What I believe, and why it shapes the work.</h2></div>
+  <article class="belief reveal">
+    <figure class="belief-fig">{pic("cape-town-edition", IMAGES["cape-town-edition"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("cape-town-edition")}</figcaption></figure>
+    <div class="belief-text"><h3>Luxury as commercial architecture</h3><p>My interest in luxury has never been confined to its surface. What draws me is its architecture: how perception, scarcity, craft, price and access are arranged so that something is understood as exceptional and valued accordingly. To a client, luxury is ease, the feeling that every detail has been considered. Behind that ease sits a series of deliberate commercial decisions. That is where my work begins.</p></div>
+  </article>
+  <article class="belief reveal">
+    <figure class="belief-fig">{pic("basket-weaving", IMAGES["basket-weaving"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("basket-weaving")}</figcaption></figure>
+    <div class="belief-text"><h3>Origin and value</h3><p>I am particularly concerned with the relationship between origin and value. African raw materials, techniques and cultural ideas underpin some of the world's most valued goods and experiences, yet much of that value is realised elsewhere. Provenance is now a popular word, but few businesses know how to express it, and fewer still how to own it. It has to be defined first, then shown consistently and protected.</p></div>
+  </article>
+  <article class="belief reveal">
+    <figure class="belief-fig">{pic("diamond-polishing", IMAGES["diamond-polishing"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("diamond-polishing")}</figcaption></figure>
+    <div class="belief-text"><h3>Where value is added</h3><p>{MUMBAI_ESSAY}</p></div>
+  </article>
+  <article class="belief reveal">
+    <figure class="belief-fig">{pic("kigali-convention", IMAGES["kigali-convention"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("kigali-convention")}</figcaption></figure>
+    <div class="belief-text"><h3>African enterprise, in its own right</h3><p>I believe African businesses, destinations and institutions can build distinctive positions in international markets on their own terms, rather than following someone else's rule book. A brand and its region can become known for something specific, the way some destinations are known around the world for a single experience. They can go further than they expect.</p></div>
+  </article>
+  <article class="belief reveal">
+    <figure class="belief-fig">{pic("nairobi", IMAGES["nairobi"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("nairobi")}</figcaption></figure>
+    <div class="belief-text"><h3>Beyond conventional metrics</h3><p>Markets are not fully described by their size. I look at the competitive landscape, the behaviour of buyers, the commercial and institutional conditions, and above all at what is beginning to change. The aim is to help clients understand where markets are, anticipate where they are going and position themselves for what comes next.</p></div>
+  </article>
+  <article class="belief reveal">
+    <figure class="belief-fig">{pic("bosjes-chapel", IMAGES["bosjes-chapel"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("bosjes-chapel")}</figcaption></figure>
+    <div class="belief-text"><h3>An independent practice</h3><p>My practice is deliberately personal. Clients work with me directly, from the first conversation onwards. I take on a limited number of engagements at a time so that each receives senior attention. Every client is treated as a luxury client, and receives the same care I help them give their own customers.</p></div>
+  </article>
   </div>
 </section>
 
-<div class="wrap"><figure class="about-wide">{pic("bosjes-chapel", IMAGES["bosjes-chapel"]["caption"], "(min-width: 1240px) 1128px, 100vw")}<figcaption>{credit("bosjes-chapel")}</figcaption></figure></div>
 
 <section class="section on-paper">
   <div class="wrap split">
