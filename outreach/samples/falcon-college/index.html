@@ -80,9 +80,43 @@ body:after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;
 .menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
 .overlay{position:fixed;inset:0;z-index:90;background:var(--night);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 40px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s cubic-bezier(.77,0,.18,1),visibility 0s .8s}
 .menu-open .overlay{clip-path:inset(0);visibility:visible;transition:clip-path .8s cubic-bezier(.77,0,.18,1)}
-.overlay a.big{font:400 clamp(46px,12vw,96px)/1.05 var(--serif);display:block;padding:4px 0;border-bottom:1px solid #ffffff1a}
-.overlay a.big em{color:var(--gold-2)}
+.overlay{overflow-y:auto;justify-content:flex-start;padding-top:150px}
+.acc{border-bottom:1px solid #ffffff1a}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font:400 clamp(40px,10vw,72px)/1.1 var(--serif);padding:6px 0}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary em{color:var(--gold-2)}
+.acc summary i{width:18px;height:18px;position:relative;flex:none}
+.acc summary i:before,.acc summary i:after{content:"";position:absolute;left:0;right:0;top:8px;height:1.5px;background:currentColor;transition:transform .3s}
+.acc summary i:after{transform:rotate(90deg)}
+.acc[open] summary i:after{transform:none}
+.acc div{display:grid;gap:4px;padding:4px 0 22px}
+.acc div a{font-size:18px;color:#c9d1de;padding:6px 0}
+.acc div a:hover{color:#fff}
 .overlay p{margin-top:28px;color:var(--mist);font-size:14px}
+/* mega menu */
+.dd{display:flex;align-items:center;margin:-16px 0;padding:16px 0}
+.dd-btn{display:inline-flex;align-items:center;gap:7px;font-size:15px;height:44px}
+.dd-btn svg{transition:transform .3s}
+.mega{position:absolute;left:0;right:0;top:100%;background:var(--paper);color:var(--navy);border-top:1px solid #0c26501a;box-shadow:0 30px 60px rgba(7,13,26,.18);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .3s}
+.dd:hover .mega,.dd:focus-within .mega,.dd.open .mega{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+.dd:hover .dd-btn svg,.dd.open .dd-btn svg{transform:rotate(180deg)}
+.dd.shut .mega,.dd.shut:hover .mega,.dd.shut:focus-within .mega{opacity:0;visibility:hidden;transition:none}
+.mega-in{max-width:1600px;margin:0 auto;padding:34px var(--pad) 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) minmax(0,.9fr);gap:clamp(24px,3vw,56px);align-items:start}
+.m-intro h3{font-size:clamp(40px,4vw,64px);color:var(--navy)}
+.m-intro h3 em{color:var(--ochre)}
+.m-intro p{margin-top:16px;color:#56627a;font-size:15px;max-width:32ch}
+.m-links{display:grid;grid-template-columns:1fr 1fr;gap:4px 28px}
+.m-links a{display:block;padding:12px 0;border-bottom:1px solid #0c26501a;transition:padding .3s,color .3s}
+.m-links a:hover{padding-left:8px;color:var(--ochre)}
+.m-links b{display:block;font:400 22px/1.15 var(--serif)}
+.m-links small{display:block;font-size:13px;color:#6b7588;margin-top:2px}
+.m-card{display:block;position:relative;border-radius:4px;overflow:hidden;aspect-ratio:4/3}
+.m-card img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.m-card:hover img{transform:scale(1.05)}
+.m-card span{position:absolute;left:14px;bottom:12px;color:#fff;font:italic 400 20px var(--serif);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.nav:has(.dd:not(.shut):hover),.nav:has(.dd.open){background:var(--paper);color:var(--navy)}
+.nav:has(.dd:not(.shut):hover) .crest,.nav:has(.dd.open) .crest{filter:none}
+@media(max-width:1180px){.links .dd{display:none}.burger{display:block}.links{gap:8px}}
 @media(max-width:900px){.links a:not(.apply){display:none}.burger{display:block}.links{gap:8px}.apply{height:40px;padding:0 16px;font-size:14px}}
 @media(max-width:420px){.brand small{display:none}.brand b{font-size:21px}.crest{height:38px}}
 
@@ -144,6 +178,67 @@ a:hover .circle{background:var(--navy);color:#fff}
 .num b sup{font-size:.4em;color:var(--gold);vertical-align:top;margin-left:4px}
 .num span{display:block;margin-top:14px;font-size:14px;color:#56627a;max-width:18ch}
 @media(max-width:900px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.num{border-left:0;border-top:1px solid #0c26501f;padding-left:0}.num:nth-child(-n+2){border-top:0}.num:nth-child(even){padding-left:20px;border-left:1px solid #0c26501f}.num:last-child{grid-column:span 2}}
+
+/* academics */
+.acad{background:var(--bone);padding:clamp(100px,12vw,180px) 0}
+.a-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(50px,6vw,90px)}
+.a-head .label{grid-column:1/-1;color:var(--ochre)}
+.a-head h2{grid-column:1/span 8;font-size:clamp(56px,7.5vw,128px);color:var(--navy)}
+.a-head h2 em{color:var(--ochre)}
+.a-head p{grid-column:9/span 4;color:#3b4658;font-size:clamp(16px,1.3vw,19px)}
+@media(max-width:900px){.a-head h2,.a-head p{grid-column:1/-1}}
+.path{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:34px}
+.path-line{position:absolute;left:0;right:0;top:0;height:1px;background:#0c265033}
+.path-line i{position:absolute;left:0;top:-1px;height:3px;background:var(--navy);width:25%;transition:width .7s cubic-bezier(.2,.8,.2,1)}
+.step{text-align:left;padding:22px 0 4px;color:#7a8497;transition:color .3s}
+.step i{font-style:normal;font-size:12px;letter-spacing:.18em;display:block;margin-bottom:10px}
+.step b{display:block;font:400 clamp(24px,2.4vw,38px)/1 var(--serif)}
+.step small{display:block;font-size:13px;margin-top:6px}
+.step:hover,.step.on{color:var(--navy)}
+.cstage{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;animation:stageIn .6s cubic-bezier(.2,.8,.2,1)}
+.js .cstage[hidden]{display:none}
+html:not(.js) .cstage+.cstage{margin-top:60px}
+@keyframes stageIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.s-img{aspect-ratio:16/11;border-radius:4px;overflow:hidden;position:relative}
+.s-img img{width:100%;height:100%;object-fit:cover;transition:filter .5s,transform .6s}
+.s-txt h3{font-size:clamp(40px,4.4vw,72px);color:var(--navy);margin-bottom:20px}
+.s-txt p{font-size:clamp(16px,1.3vw,19px);color:#3b4658;max-width:44ch}
+.s-txt p+p{margin-top:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chips span{font-size:14px;padding:7px 14px;border:1px solid #0c265033;border-radius:999px;color:var(--navy)}
+.chips span.core{background:var(--navy);border-color:var(--navy);color:#fff}
+.s-txt .note{display:flex;align-items:center;gap:8px;font-size:13px;color:#6b7588;margin-top:14px}
+.note .dot{width:10px;height:10px;border-radius:50%;background:var(--navy)}
+.pdf{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:14px 22px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);font-weight:500;transition:background .3s,color .3s}
+.pdf span{font-size:12px;letter-spacing:.12em;opacity:.7}
+.pdf:hover{background:var(--navy);color:#fff}
+@media(max-width:800px){.path{grid-template-columns:repeat(2,minmax(0,1fr))}.path-line{display:none}.step{border-top:1px solid #0c265033}.step.on{border-top:3px solid var(--navy)}.cstage{grid-template-columns:minmax(0,1fr)}}
+.traits{margin-top:clamp(80px,9vw,140px);border-top:1px solid #0c265026;padding-top:30px}
+.traits .label{color:var(--ochre);margin-bottom:26px}
+.t-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.t b{display:block;font:italic 400 clamp(34px,3.6vw,60px)/1 var(--serif);color:var(--navy);transition:color .3s}
+.t span{display:block;font-size:14px;color:#56627a;margin-top:12px;max-width:24ch;opacity:.55;transition:opacity .3s}
+.t:hover b{color:var(--ochre)}.t:hover span{opacity:1}
+@media(max-width:900px){.t-row{grid-template-columns:minmax(0,1fr)}.t span{opacity:1}}
+.astra-acad{margin-top:clamp(80px,9vw,140px);background:#13261c;color:#fff;border-radius:6px;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.aa-txt{padding:clamp(32px,5vw,72px)}
+.aa-txt .label{color:var(--gold-2)}
+.aa-txt h3{font-size:clamp(52px,6vw,104px);margin:22px 0}
+.aa-txt h3 em{color:var(--gold-2)}
+.aa-txt p{color:#cfd8cf;font-size:clamp(16px,1.3vw,19px);max-width:46ch}
+.chips.light span{border-color:#ffffff33;color:#fff}
+.aa-txt blockquote{margin:30px 0 0;font:italic 400 22px/1.3 var(--serif);color:var(--gold-2);max-width:36ch}
+.aa-img{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:6px;min-height:520px}
+.aa-img figure{margin:0;overflow:hidden;position:relative}
+.aa-img img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.aa-img figure:hover img{transform:scale(1.05)}
+.a1{grid-column:1/-1}
+@media(max-width:900px){.astra-acad{grid-template-columns:minmax(0,1fr)}.aa-img{min-height:420px}}
+.prospectus{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:40px}
+.prospectus p{font:italic 400 26px var(--serif);color:var(--navy);margin-right:10px}
+.prospectus a{display:inline-flex;gap:12px;align-items:center;padding:12px 20px;border:1px solid var(--navy);border-radius:999px;color:var(--navy);font-weight:500;transition:background .3s,color .3s}
+.prospectus a span{font-size:12px;letter-spacing:.12em;opacity:.7}
+.prospectus a:hover{background:var(--navy);color:#fff}
 
 /* a day at falcon: horizontal scroll, dawn to night */
 .day{position:relative}
@@ -301,7 +396,7 @@ footer a:hover{color:#fff}
 @media(hover:none),(pointer:coarse){.cursor{display:none}}
 
 /* pupil photo protection */
-.ph:after,.collage figure:after,.strip figure div:after{content:"";position:absolute;inset:0;z-index:3}
+.ph:after,.collage figure:after,.strip figure div:after,.s-img:after,.aa-img figure:after{content:"";position:absolute;inset:0;z-index:3}
 .protect img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:filter .25s}
 body.shield .protect img,body.shield.protect img{filter:blur(30px) saturate(.4)}
 .shieldnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:260;display:none;align-items:center;gap:10px;background:var(--night);color:#fff;border:1px solid #ffffff22;border-radius:999px;padding:12px 20px;font-size:14px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.35)}
@@ -324,21 +419,22 @@ body.shield .shieldnote{display:flex}
 <header class="nav" id="nav">
   <a class="brand" href="#top" aria-label="Falcon College, home"><img class="crest" src="img/logo.svg" alt="" width="100" height="44"><span><b>Falcon College</b><small>Sic itur ad astra</small></span></a>
   <nav class="links" aria-label="Main">
-    <a href="#school">The school</a>
-    <a href="#day">A day at Falcon</a>
-    <a href="#sport">Sport</a>
-    <a href="#bush">Life in the bush</a>
-    <a href="#moments">Moments</a>
-    <a class="apply" href="#apply">Apply <span aria-hidden="true">→</span></a>
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="mega0">About<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <div class="mega" id="mega0"><div class="mega-in"><div class="m-intro"><h3>About <em>Falcon</em></h3><p>Seventy years in the Matabeleland bush: from an old gold mine to one of Southern Africa’s leading schools.</p></div><div class="m-links"><a href="#school"><b>Our story</b><small>From the Bushtick mine to today</small></a><a href="#top"><b>Our motto</b><small>Sic itur ad astra</small></a><a href="#school"><b>Values &amp; faith</b><small>Enduring Christian values</small></a><a href="#bush"><b>Quiet Waters</b><small>Our own nature reserve</small></a><a href="#contact"><b>Find us</b><small>Esigodini, near Bulawayo</small></a></div><a class="m-card" href="#bush"><img src="img/fc-jacarandas.webp" alt="" loading="lazy"><span>Jacaranda season on campus</span></a></div></div></div>
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="mega1">Academics<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <div class="mega" id="mega1"><div class="mega-in"><div class="m-intro"><h3><em>Academics</em></h3><p>A Cambridge International education, from the first year of Secondary 1 to A Level.</p></div><div class="m-links"><a href="#academics"><b>Curriculum</b><small>How learning is structured</small></a><a href="#academics" data-stage="0"><b>Secondary 1</b><small>Years 1–2: the foundation</small></a><a href="#academics" data-stage="1"><b>Cambridge IGCSE</b><small>Years 3–4</small></a><a href="#academics" data-stage="2"><b>AS &amp; A Level</b><small>The Sixth Form</small></a><a href="#astra-academy"><b>Astra Academy</b><small>Practical skills, since 2025</small></a><a href="#prospectus"><b>Prospectuses 2026</b><small>IGCSE, AS &amp; A Level (PDF)</small></a></div><a class="m-card" href="#academics"><img src="img/library.webp" alt="" loading="lazy"><span>The library</span></a></div></div></div>
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="mega2">Life at Falcon<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <div class="mega" id="mega2"><div class="mega-in"><div class="m-intro"><h3>Life at <em>Falcon</em></h3><p>Full boarding, forty-plus clubs and a nature reserve on the doorstep.</p></div><div class="m-links"><a href="#day"><b>A day at Falcon</b><small>From first light to lights out</small></a><a href="#day"><b>Boarding</b><small>Six houses, one community</small></a><a href="#day"><b>Clubs &amp; societies</b><small>More than 40 to choose from</small></a><a href="#bush"><b>Life in the bush</b><small>Falconry, camping, conservation</small></a><a href="#moments"><b>Moments</b><small>Photos from this term</small></a></div><a class="m-card" href="#bush"><img src="img/fc-falconry.webp" alt="" loading="lazy"><span>Falconry at golden hour</span></a></div></div></div>
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="mega3">Sport<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <div class="mega" id="mega3"><div class="mega-in"><div class="m-intro"><h3><em>Sport</em></h3><p>Sixteen sports, and 94 national representatives in 2026.</p></div><div class="m-links"><a href="#sport"><b>All 16 sports</b><small>Rugby to water polo</small></a><a href="#board"><b>2026 representatives</b><small>Provincial and national</small></a><a href="https://www.youtube.com/@falconcollegezw996" target="_blank" rel="noopener"><b>Match highlights</b><small>On YouTube ↗</small></a><a href="https://www.instagram.com/falcon_college/" target="_blank" rel="noopener"><b>Team photos</b><small>On Instagram ↗</small></a><a href="https://www.facebook.com/falconcollege" target="_blank" rel="noopener"><b>Results &amp; news</b><small>On Facebook ↗</small></a></div><a class="m-card" href="#sport"><img src="img/rugby-player.webp" alt="" loading="lazy"><span>Rugby at Falcon</span></a></div></div></div>
+    <div class="dd"><button class="dd-btn" type="button" aria-expanded="false" aria-controls="mega4">Admissions<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5L5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+      <div class="mega" id="mega4"><div class="mega-in"><div class="m-intro"><h3><em>Admissions</em></h3><p>Begin your Falcon journey. We’d love to show you around.</p></div><div class="m-links"><a href="https://falconcollege.com" target="_blank" rel="noopener"><b>Apply now</b><small>Start an application ↗</small></a><a href="#contact"><b>Book a visit</b><small>See the school for yourself</small></a><a href="mailto:admissions@falconcollege.com"><b>Contact admissions</b><small>admissions@falconcollege.com</small></a><a href="#prospectus"><b>Prospectuses 2026</b><small>IGCSE, AS &amp; A Level (PDF)</small></a></div><a class="m-card" href="#contact"><img src="img/fc-main-drive.webp" alt="" loading="lazy"><span>The main drive</span></a></div></div></div>
+        <a class="apply" href="#apply">Apply <span aria-hidden="true">→</span></a>
     <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><span></span><span></span></button>
   </nav>
 </header>
 <div class="overlay" id="overlay" aria-hidden="true">
-  <a class="big" href="#school">The <em>school</em></a>
-  <a class="big" href="#day">A day at <em>Falcon</em></a>
-  <a class="big" href="#sport"><em>Sport</em></a>
-  <a class="big" href="#bush">Life in the <em>bush</em></a>
-  <a class="big" href="#apply"><em>Apply</em> now</a>
+  <details class="acc"><summary><span>About <em>Falcon</em></span><i aria-hidden="true"></i></summary><div><a href="#school">Our story</a><a href="#top">Our motto</a><a href="#school">Values &amp; faith</a><a href="#bush">Quiet Waters</a><a href="#contact">Find us</a></div></details><details class="acc"><summary><span><em>Academics</em></span><i aria-hidden="true"></i></summary><div><a href="#academics">Curriculum</a><a href="#academics" data-stage="0">Secondary 1</a><a href="#academics" data-stage="1">Cambridge IGCSE</a><a href="#academics" data-stage="2">AS &amp; A Level</a><a href="#astra-academy">Astra Academy</a><a href="#prospectus">Prospectuses 2026</a></div></details><details class="acc"><summary><span>Life at <em>Falcon</em></span><i aria-hidden="true"></i></summary><div><a href="#day">A day at Falcon</a><a href="#day">Boarding</a><a href="#day">Clubs &amp; societies</a><a href="#bush">Life in the bush</a><a href="#moments">Moments</a></div></details><details class="acc"><summary><span><em>Sport</em></span><i aria-hidden="true"></i></summary><div><a href="#sport">All 16 sports</a><a href="#board">2026 representatives</a><a href="https://www.youtube.com/@falconcollegezw996" target="_blank" rel="noopener">Match highlights</a><a href="https://www.instagram.com/falcon_college/" target="_blank" rel="noopener">Team photos</a><a href="https://www.facebook.com/falconcollege" target="_blank" rel="noopener">Results &amp; news</a></div></details><details class="acc"><summary><span><em>Admissions</em></span><i aria-hidden="true"></i></summary><div><a href="https://falconcollege.com" target="_blank" rel="noopener">Apply now</a><a href="#contact">Book a visit</a><a href="mailto:admissions@falconcollege.com">Contact admissions</a><a href="#prospectus">Prospectuses 2026</a></div></details>
   <p>Esigodini, Zimbabwe · +263 8677 004 668 · admissions@falconcollege.com</p>
 </div>
 
@@ -383,10 +479,78 @@ body.shield .shieldnote{display:flex}
   </div>
 </section>
 
+<section class="acad" id="academics" aria-labelledby="acad-title">
+  <div class="wrap">
+    <div class="a-head">
+      <div class="label"><i>02</i>Academics</div>
+      <h2 id="acad-title" class="split">A Cambridge education, <em>recognised worldwide.</em></h2>
+      <p class="rv">Falcon College is one of 9,000 schools around the world offering the Cambridge International (CIE) curriculum. Its qualifications are trusted by universities worldwide, and the syllabi are reviewed regularly by international experts.</p>
+    </div>
+    <div class="path" role="tablist" aria-label="Stages of the curriculum">
+      <span class="path-line" aria-hidden="true"><i id="pathFill"></i></span>
+      <button class="step on" role="tab" aria-selected="true" aria-controls="stage0" id="tab0"><i>01</i><b>Secondary 1</b><small>Years 1–2</small></button>
+      <button class="step" role="tab" aria-selected="false" aria-controls="stage1" id="tab1"><i>02</i><b>Cambridge IGCSE</b><small>Years 3–4</small></button>
+      <button class="step" role="tab" aria-selected="false" aria-controls="stage2" id="tab2"><i>03</i><b>AS Level</b><small>Lower Sixth</small></button>
+      <button class="step" role="tab" aria-selected="false" aria-controls="stage3" id="tab3"><i>04</i><b>A Level</b><small>Upper Sixth</small></button>
+    </div>
+    <div class="stages">
+      <div class="cstage" role="tabpanel" id="stage0" aria-labelledby="tab0">
+        <div class="s-img veil"><img src="img/academics.webp" alt="Students working at computers" loading="lazy"></div>
+        <div class="s-txt"><h3>The foundation</h3><p>In their first two years, students follow a curriculum designed at Falcon as the foundation for IGCSE, paced using Cambridge Checkpoint and other international and local guidelines.</p>
+        <div class="chips"><span class="core">English Language</span><span class="core">Mathematics</span><span class="core">Science</span><span>French</span><span>Ndebele</span><span>Geography</span><span>History</span><span>Design &amp; Technology</span><span>Art &amp; Design</span><span>Computing</span><span>Music</span><span>Life Skills</span></div>
+        <p class="note"><b class="dot"></b>Core subjects</p></div>
+      </div>
+      <div class="cstage" role="tabpanel" id="stage1" aria-labelledby="tab1">
+        <div class="s-img"><img src="img/library.webp" alt="Students studying in the library" loading="lazy"></div>
+        <div class="s-txt"><h3>Cambridge IGCSE</h3><p>In their third and fourth years, students study for the Cambridge International General Certificate of Secondary Education, and sit the IGCSE certificate exams at the end of Secondary 2.</p>
+        <a class="pdf" href="https://falconcollege.com/wp-content/uploads/2026/05/igcse-prospectus-2026.pdf" target="_blank" rel="noopener">IGCSE prospectus 2026 <span>PDF ↗</span></a></div>
+      </div>
+      <div class="cstage" role="tabpanel" id="stage2" aria-labelledby="tab2">
+        <div class="s-img"><img src="img/gallery-visit.webp" alt="An art class on a visit to a gallery" loading="lazy"></div>
+        <div class="s-txt"><h3>AS Level</h3><p>Falcon follows the staged route to a full A Level. In the Lower Sixth, students study the Advanced Subsidiary (AS) curriculum, half of a full A Level, and sit AS exams at the end of the year.</p><p>A grade B or better in a subject carries forward to A Level.</p></div>
+      </div>
+      <div class="cstage" role="tabpanel" id="stage3" aria-labelledby="tab3">
+        <div class="s-img"><img src="img/fc-curriculum.webp" alt="Sixth Form students walking across campus" loading="lazy"></div>
+        <div class="s-txt"><h3>A Level</h3><p>In the Upper Sixth, students complete the full Cambridge International A Level, the qualification thousands of learners use every year to win places at universities around the world.</p>
+        <a class="pdf" href="https://falconcollege.com/wp-content/uploads/2026/05/as-and-a-level-prospectus-2026.pdf" target="_blank" rel="noopener">AS &amp; A Level prospectus 2026 <span>PDF ↗</span></a></div>
+      </div>
+    </div>
+    <div class="traits">
+      <p class="label">Every Cambridge learner becomes</p>
+      <div class="t-row">
+        <div class="t"><b>Confident</b><span>working with information and ideas, their own and those of others</span></div>
+        <div class="t"><b>Responsible</b><span>for themselves, responsive to and respectful of others</span></div>
+        <div class="t"><b>Reflective</b><span>as learners, developing their ability to learn</span></div>
+        <div class="t"><b>Innovative</b><span>and equipped for new and future challenges</span></div>
+        <div class="t"><b>Engaged</b><span>intellectually and socially, ready to make a difference</span></div>
+      </div>
+    </div>
+    <article class="astra-acad" id="astra-academy">
+      <div class="aa-txt">
+        <div class="label">Sixth Form option · Since 2025</div>
+        <h3>The Astra <em>Academy</em></h3>
+        <p>For Sixth Formers who want skills beyond the traditional curriculum. Morning A Level lessons are replaced with hands-on learning on the College’s own commercial farm, while students stay in their boarding houses and school life carries on as normal.</p>
+        <div class="chips light"><span>Broilers, pigs &amp; ostriches</span><span>Sports turf management</span><span>Metalwork &amp; building</span><span>Electrical wiring</span><span>Mechanics</span><span>First aid</span><span>Professional guiding</span><span>Farm &amp; business tours</span></div>
+        <blockquote>“Tell me and I forget, teach me and I may remember, involve me and I learn.”</blockquote>
+      </div>
+      <div class="aa-img">
+        <figure class="a1"><img src="img/astra-building.webp" alt="Students learning building skills" loading="lazy"></figure>
+        <figure class="a2"><img src="img/astra-welding.webp" alt="A student learning to weld" loading="lazy"></figure>
+        <figure class="a3"><img src="img/astra-livestock.webp" alt="Students working with livestock on the farm" loading="lazy"></figure>
+      </div>
+    </article>
+    <div class="prospectus" id="prospectus">
+      <p>Download the 2026 prospectuses</p>
+      <a href="https://falconcollege.com/wp-content/uploads/2026/05/igcse-prospectus-2026.pdf" target="_blank" rel="noopener">IGCSE <span>PDF ↗</span></a>
+      <a href="https://falconcollege.com/wp-content/uploads/2026/05/as-and-a-level-prospectus-2026.pdf" target="_blank" rel="noopener">AS &amp; A Level <span>PDF ↗</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="day" id="day" aria-labelledby="day-title">
   <div class="pin" id="pin">
     <canvas class="sky" id="sky" aria-hidden="true"></canvas>
-    <div class="top"><span class="label"><i>02</i>A day at Falcon</span><span class="clock" id="clock" aria-hidden="true">First light</span></div>
+    <div class="top"><span class="label"><i>03</i>A day at Falcon</span><span class="clock" id="clock" aria-hidden="true">First light</span></div>
     <div class="track" id="track">
       <div class="panel first">
         <h2 id="day-title">From first light<br>to <em>lights out.</em></h2>
@@ -420,7 +584,7 @@ body.shield .shieldnote{display:flex}
 <section class="sport" id="sport" aria-labelledby="sport-title">
   <div class="wrap">
     <div class="s-head">
-      <div class="label"><i>03</i>Sport</div>
+      <div class="label"><i>04</i>Sport</div>
       <h2 id="sport-title" class="split">Sixteen ways to <em>reach for the stars.</em></h2>
       <p class="rv">Falcon is a prominent school for sport and proud home to provincial and national representatives across a wide range of codes.</p>
     </div>
@@ -444,7 +608,7 @@ body.shield .shieldnote{display:flex}
 <section class="bush" id="bush" aria-labelledby="bush-title">
   <div class="wrap grid">
     <div class="txt">
-      <div class="label"><i>04</i>Life in the bush</div>
+      <div class="label"><i>05</i>Life in the bush</div>
       <h2 id="bush-title" class="split">Raised in the <em>bush.</em></h2>
       <p class="rv">Few schools have a nature reserve on the doorstep. Falcon is bordered by Quiet Waters, where students hike, camp, learn about conservation and meet zebra, impala and birdlife up close.</p>
       <p class="rv">It's where falconers fly their birds at golden hour, and where generations of Falconians say they grew up.</p>
@@ -461,7 +625,7 @@ body.shield .shieldnote{display:flex}
 
 <section class="gal" id="moments" aria-labelledby="gal-title">
   <div class="wrap gal-h">
-    <div><div class="label" style="color:var(--ochre);margin-bottom:22px"><i>05</i>Moments</div><h2 id="gal-title" class="split">Moments at <em>Falcon.</em></h2></div>
+    <div><div class="label" style="color:var(--ochre);margin-bottom:22px"><i>06</i>Moments</div><h2 id="gal-title" class="split">Moments at <em>Falcon.</em></h2></div>
     <p>Drag to explore. A new set of photos every term, straight from the school's own camera.</p>
   </div>
   <div class="strip" id="strip" data-cursor="Drag" tabindex="0" aria-label="Photo gallery. Use the arrow keys to scroll"><figure><div><img src="img/fc-jacarandas.webp" alt="Jacarandas in bloom" loading="lazy" draggable="false"></div><figcaption><i>Campus</i>Jacarandas in bloom</figcaption></figure><figure class="veil"><div><img src="img/national-prize-winner.webp" alt="A national prize winner" loading="lazy" draggable="false"></div><figcaption><i>Academics</i>A national prize winner</figcaption></figure><figure class="veil"><div><img src="img/fc-swimming.webp" alt="Gala day" loading="lazy" draggable="false"></div><figcaption><i>Sport</i>Gala day</figcaption></figure><figure class="veil"><div><img src="img/art-exhibition.webp" alt="The art exhibition" loading="lazy" draggable="false"></div><figcaption><i>Art</i>The art exhibition</figcaption></figure><figure class="veil"><div><img src="img/falcon-students.webp" alt="Friends for life" loading="lazy" draggable="false"></div><figcaption><i>Community</i>Friends for life</figcaption></figure><figure><div><img src="img/fc-main-drive.webp" alt="The main drive" loading="lazy" draggable="false"></div><figcaption><i>Campus</i>The main drive</figcaption></figure><figure class="veil"><div><img src="img/girls-hockey.webp" alt="Girls’ hockey" loading="lazy" draggable="false"></div><figcaption><i>Sport</i>Girls’ hockey</figcaption></figure><figure class="veil"><div><img src="img/boma-dinner-group.webp" alt="Boma dinner" loading="lazy" draggable="false"></div><figcaption><i>Boarding</i>Boma dinner</figcaption></figure><figure class="veil"><div><img src="img/about-falcon-college.webp" alt="Between lessons" loading="lazy" draggable="false"></div><figcaption><i>Community</i>Between lessons</figcaption></figure><figure><div><img src="img/quiet-waters-sunset.webp" alt="Sunset over the reserve" loading="lazy" draggable="false"></div><figcaption><i>Quiet Waters</i>Sunset over the reserve</figcaption></figure></div>
@@ -542,6 +706,7 @@ addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
 const strip=$('#strip');
 const LOCK='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 strip.innerHTML=MOMENTS.map(([src,k,c,kid])=>`<figure${kid?' class="veil"':''}><div><img src="${src}" alt="${c}" loading="lazy" draggable="false">${kid?`<span class="lock"><b>${LOCK}</b><span>${fine?'Hover':'Hold'} to view</span></span>`:''}</div><figcaption><i>${k}</i>${c}</figcaption></figure>`).join('');
+$$('.s-img.veil').forEach(v=>v.insertAdjacentHTML('beforeend',`<span class="lock"><b>${LOCK}</b><span>${fine?'Hover':'Hold'} to view</span></span>`));
 $$('.veil').forEach(v=>{const on=()=>v.classList.add('peek'),off=()=>v.classList.remove('peek');v.addEventListener('touchstart',on,{passive:true});v.addEventListener('touchend',off);v.addEventListener('touchcancel',off);v.addEventListener('focusin',on);v.addEventListener('focusout',off)});
 let down=false,sx=0,sl=0;
 strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=strip.scrollLeft;strip.classList.add('drag')});
@@ -568,11 +733,28 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 if(!reduce)$$('.num b').forEach(b=>b.firstChild.textContent='0');
 $$('.rv,.split,.num b,#board').forEach(el=>io.observe(el));
 
+/* curriculum stepper */
+const steps=$$('.step'),stages=$$('.cstage'),fill=$('#pathFill');
+const setStage=i=>{steps.forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',String(j===i));b.tabIndex=j===i?0:-1});stages.forEach((p,j)=>p.hidden=j!==i);fill.style.width=((i+1)/steps.length*100)+'%'};
+steps.forEach((b,i)=>{b.addEventListener('click',()=>setStage(i));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(i+(e.key==='ArrowRight'?1:-1)+steps.length)%steps.length;setStage(n);steps[n].focus()}})});
+setStage(0);
+$$('.mega [data-stage]').forEach(a=>a.addEventListener('click',()=>setStage(Math.min(3,+a.dataset.stage))));
+/* dropdowns: click, keyboard and Escape (hover is handled in CSS) */
+const dds=$$('.dd');
+const closeDd=()=>dds.forEach(d=>{d.classList.remove('open');d.querySelector('.dd-btn').setAttribute('aria-expanded','false')});
+dds.forEach(d=>{const b=d.querySelector('.dd-btn');
+  b.addEventListener('click',()=>{const o=!d.classList.contains('open');closeDd();if(o){d.classList.add('open');b.setAttribute('aria-expanded','true')}});
+  d.addEventListener('mouseenter',()=>b.setAttribute('aria-expanded','true'));
+  d.addEventListener('mouseleave',()=>{d.classList.remove('shut');if(!d.classList.contains('open'))b.setAttribute('aria-expanded','false')});
+  d.querySelectorAll('.mega a').forEach(a=>a.addEventListener('click',()=>{closeDd();d.classList.add('shut');if(document.activeElement)document.activeElement.blur()}))});
+document.addEventListener('click',e=>{if(!e.target.closest('.dd'))closeDd()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDd()});
+
 /* menu */
 const burger=$('#burger'),ov=$('#overlay');
 const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',String(o));burger.setAttribute('aria-label',o?'Close menu':'Open menu');ov.setAttribute('aria-hidden',String(!o))};
 burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
-$$('.overlay a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+$$('.overlay a').forEach(a=>a.addEventListener('click',()=>{setMenu(false);if(a.dataset.stage)setStage(+a.dataset.stage)}));
 addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
 
 /* custom cursor */
@@ -668,7 +850,7 @@ requestAnimationFrame(frame);if(!reduce)requestAnimationFrame(drawStars);
 const body=document.body;let st2;
 const shield=ms=>{body.classList.add('shield');clearTimeout(st2);if(ms)st2=setTimeout(()=>body.classList.remove('shield'),ms)};
 const unshield=()=>{clearTimeout(st2);body.classList.remove('shield')};
-document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG'||e.target.closest('.arch,.strip,.collage,.ph,.float'))e.preventDefault()});
+document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG'||e.target.closest('.arch,.strip,.collage,.ph,.float,.s-img,.aa-img,.m-card'))e.preventDefault()});
 document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
 addEventListener('keydown',e=>{if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey)||((e.ctrlKey||e.metaKey)&&e.key==='p'))shield(3000)});
 addEventListener('keyup',e=>{if(e.key==='PrintScreen'){shield(3000);navigator.clipboard&&navigator.clipboard.writeText('').catch(()=>{})}});
