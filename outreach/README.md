@@ -29,6 +29,17 @@ The PDF is saved in `outreach/proposals/`.
 | `--display-url` | Changes the web address shown in the PDF. |
 | `--sample-url` | Link to a hosted sample website. Adds a "View the interactive sample website" button to the cover, the concept page and the call to action. |
 
+## School proposals: the social media page
+
+For `--sector school` the PDF adds a page, "Families meet you on social media first". It shows four published statistics and what the website check found about the school's video and social channels. The sources are named on the page:
+
+- Niche, 2023 K-12 Parent Survey (US): 60% of parents said a school's website influenced their choice
+- The Good Schools Guide, 2025 survey of 2,000 UK parents: 23% use social media or AI to weigh up schools (37% of Gen Z parents)
+- NAIS, State of Independent School Marketing 2024–25: 52% named social media their most effective digital channel for new student leads
+- Wyzowl, Video Marketing Statistics 2026: 96% have watched an explainer video to learn about a product or service
+
+Check them against the original reports every few months and update `stats` in `make-proposal.js` when newer editions come out.
+
 ## Before you send one
 
 - Open the PDF and check every point is fair. The checks are automatic, so add your own `--good`/`--bad` notes where you know more.
@@ -44,7 +55,7 @@ The demo (`proposals/demo-larkspur-hill.pdf`) uses a made-up school, *Larkspur H
 - has an orange banner saying it is a concept by World Wide Websity, not the official site
 - is set to `noindex, nofollow`, so Google won't list it
 - credits the organisation for its content and photos in the footer
-- protects pupil photos (school samples): watermarks, no right-click/drag saving, photos blur when the page is screenshotted (Print Screen / Cmd+Shift), printed or left in the background, and there are no names next to pupils. These measures put people off copying photos, but no website can fully stop someone photographing their screen, so the real safeguard is only using photos the school has consent for.
+- protects pupil photos (school samples): no right-click/drag saving, photos blur when the page is screenshotted (Print Screen / Cmd+Shift), printed or left in the background, and there are no names next to pupils. These measures put people off copying photos, but no website can fully stop someone photographing their screen, so the real safeguard is only using photos the school has consent for.
 
 To get a link:
 

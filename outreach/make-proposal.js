@@ -48,7 +48,7 @@ const S={
     tiles:[['Watch our film','Life at school'],['Admissions','Join our school'],['Sport','Fixtures and results'],['Term dates','This year and next'],['Gallery','Photos and video'],['Contact us','Get in touch']],
     news:[['Match report','Highlights from the weekend\'s fixtures'],['Spring concert','Tickets and rehearsal times'],['Open morning','Visit us and meet the team']],
     neg:['Parents keep phoning or emailing the office for information that should be easy to find online.','Prospective families compare you with nearby schools whose websites look current and welcoming.','On a phone, important information such as term dates and letters is fiddly to find and read.','The website no longer reflects the quality of teaching and care inside the school.'],
-    pos:['Sport, events and school life come alive with video, galleries and match highlights that families love to share.','Prospective families get an exciting, confident first impression before they ever visit.','Parents find term dates, fixtures and letters in a couple of taps, on any phone.','Pupil photos are watermarked and protected from saving and screenshots, so you can show school life without putting children at risk.']
+    pos:['Sport, events and school life come alive with video, galleries and match highlights that families love to share.','Prospective families get an exciting, confident first impression before they ever visit.','Parents find term dates, fixtures and letters in a couple of taps, on any phone.','Pupil photos are protected from saving and screenshots, so you can show school life without putting children at risk.']
   },
   charity:{
     noun:'charity',audience:'supporters',
@@ -143,6 +143,7 @@ function darkenFor(hex){let c=hexToRgb(hex);let i=0;while((1.05)/(lum(c)+.05)<4.
         video:document.querySelectorAll('video,iframe[src*="youtube"],iframe[src*="vimeo"],iframe[data-src*="youtube"],iframe[data-src*="vimeo"]').length,
         youtube:!!q('a[href*="youtube.com"],a[href*="youtu.be"]'),
         social:!!q('a[href*="facebook.com"],a[href*="instagram.com"],a[href*="twitter.com"],a[href*="x.com/"],a[href*="linkedin.com"]'),
+        ig:!!q('a[href*="instagram.com"]'),fb:!!q('a[href*="facebook.com"]'),tt:!!q('a[href*="tiktok.com"]'),
         colour:theme||(best?`rgb(${best[0]})`:null)
       };
     });
@@ -278,6 +279,36 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
     const sampleBtn=sample?`<a class="sbtn" href="${sample}">View the interactive sample website →</a><div class="surl">${sample}</div>`:'';
     const contact=args.contact?esc(args.contact):'Simply reply to the email this proposal came with.';
     const li=(xs,cls)=>xs.map(x=>`<li class="${cls}">${esc(x.text||x)}</li>`).join('');
+    /* social media and video page (schools) */
+    let social='';
+    if(sector==='school'){
+      const chans=[info.youtube&&'YouTube',info.ig&&'Instagram',info.fb&&'Facebook',info.tt&&'TikTok'].filter(Boolean);
+      const chanTxt=chans.length>1?chans.slice(0,-1).join(', ')+' and '+chans.slice(-1):chans[0];
+      const now=[];
+      if(info.youtube&&!info.video)now.push('You already film school life for YouTube, but none of it appears on your website.');
+      else if(!info.video)now.push('There\'s no video on your homepage, so families can\'t get a feel for the place before they visit.');
+      if(chans.length)now.push(`Your website links out to ${chanTxt}, but doesn\'t show any of your posts, so families have to leave your website to see them.`);
+      else now.push('Your website doesn\'t link to any social media, so families who find you there and families who find your website never meet.');
+      if(!info.og)now.push('Links to your website shared on WhatsApp or Facebook show no photo or title, so they get scrolled past.');
+      now.push('Sport, events and match results reach your followers, but there\'s no clear path from a post to an admissions enquiry.');
+      const plan=['A short film at the top of your homepage, cut from footage you already have.','Your latest Instagram and Facebook posts shown on the website, so it always looks current.','Match reports, results and events built to be shared, each one linking back to admissions.','Proper sharing previews, so every link on WhatsApp or social media shows a photo and title.','Pupil photos protected, so you can show school life safely.'];
+      const stats=[
+        ['60%','of parents said a school\'s website influenced where they enrolled their child.','Niche, 2023 K-12 Parent Survey (US)'],
+        ['23%','of UK parents now use social media or AI when weighing up schools, rising to 37% of Gen Z parents.','The Good Schools Guide, 2025 survey of 2,000 parents'],
+        ['52%','of independent schools named social media their most effective digital channel for new student leads.','NAIS, State of Independent School Marketing 2024–25'],
+        ['96%','of people have watched an explainer video to learn more about a product or service.','Wyzowl, Video Marketing Statistics 2026']];
+      social=`<section class="pg">
+  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>3 · Where families are looking</span></div>
+  <h2>Families meet you on social media first</h2>
+  <p class="lead">Parents now discover schools through posts, videos and match highlights, then check the website before they enquire. The schools that grow join the two up.</p>
+  <div class="stats">${stats.map(([n,t,src])=>`<div><b>${n}</b><p>${esc(t)}</p><small>${esc(src)}</small></div>`).join('')}</div>
+  <div class="cols" style="margin-top:7mm">
+    <div class="box" style="background:#f1f2fb"><h3>Where ${esc(args.name)} is now</h3><ul>${li(now,'n')}</ul></div>
+    <div class="box posb"><h3>How I'd connect the two</h3><ul>${li(plan,'p')}</ul></div>
+  </div>
+  <div class="foot"><span>Figures are from the published surveys named above.</span><span>${esc(args.name)}</span></div>
+</section>`;
+    }
     const proposal=`<!DOCTYPE html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -343,6 +374,10 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4mm;margin:2mm 0 6mm}
 .steps div{background:#f1f2fb;border-radius:3mm;padding:4mm}.steps b{display:block;font:700 11pt Syne,sans-serif;margin-bottom:1mm}.steps span{font-size:8.5pt;color:#4a4f6b}
 .sbtn{display:inline-block;background:#ff6b35;color:#14070a;font-weight:600;font-size:11pt;padding:3mm 6mm;border-radius:10mm;text-decoration:none;margin-top:5mm}.surl{font-size:8pt;color:#6a6f88;margin-top:1.5mm;word-break:break-all}.cover .surl{color:#c9ceff}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin-top:7mm}
+.stats>div{border-top:.6mm solid #2433d6;padding-top:3.5mm}
+.stats b{display:block;font:800 30pt/1 Syne,sans-serif;color:#2433d6;margin-bottom:2mm}
+.stats p{font-size:10pt;line-height:1.4}.stats small{display:block;margin-top:1.5mm;font-size:7.5pt;color:#8a8fa8}
 .cta{background:#ff6b35;color:#14070a;border-radius:4mm;padding:6mm 7mm}.cta h3{font-size:16pt}
 </style></head><body>
 
@@ -386,8 +421,9 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
   <div class="foot"><span>World Wide Websity · Affordable web design</span><span>${esc(args.name)}</span></div>
 </section>
 
+${social}
 <section class="pg">
-  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>3 · What it could look like</span></div>
+  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>${social?4:3} · What it could look like</span></div>
   <h2>Before and after</h2>
   <p class="lead">A first concept in your colours, built around what your ${S.audience} come to your website for.</p>
   <div class="ba">
@@ -404,7 +440,7 @@ li.n:before{background:#8a8fa8}li.p:before{background:#ff6b35}
 </section>
 
 <section class="pg">
-  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>4 · Next steps</span></div>
+  <div class="top"><div class="logo"><i></i>World Wide Websity</div><span>${social?5:4} · Next steps</span></div>
   <h2>Simple, fixed prices</h2>
   <p class="lead">No agency fees, no monthly charges to me, and you own your website outright.</p>
   <div class="pk">

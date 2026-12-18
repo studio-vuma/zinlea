@@ -1,403 +1,654 @@
 <!DOCTYPE html>
 <html lang="en-GB">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Falcon College · An Oasis of Excellence · Concept by World Wide Websity</title>
 <meta name="description" content="A website concept prepared for Falcon College by World Wide Websity. Not the official Falcon College website.">
+<meta name="theme-color" content="#070d1a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b2f5e;--navy-d:#06203f;--gold:#d4a73a;--sand:#f6f1e6;--ink:#14202e;--soft:#5a6474;--line:#e5e0d3}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:110px}
-body{margin:0;font:17px/1.6 Inter,system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:500;line-height:1.08;margin:0;letter-spacing:-.01em}
-h2{font-size:clamp(32px,4.4vw,54px)}
-h3{font-size:24px}
-p{margin:0}
-a{color:inherit}
+:root{
+  --night:#070d1a;--navy:#0c2650;--ink:#101828;--bone:#f2ece0;--paper:#f8f4ec;
+  --gold:#d9a441;--gold-2:#f0c770;--ochre:#c8642b;--mist:#8b96a8;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:Geist,Inter,system-ui,-apple-system,sans-serif;
+  --pad:clamp(20px,4vw,56px);
+}
+*,*:before,*:after{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
-section{padding:clamp(64px,9vw,120px) 0}
-.lead{font-size:clamp(17px,1.5vw,20px);color:var(--soft);max-width:62ch}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.gold{background:var(--gold);color:var(--navy-d)}
-.line{border-color:rgba(255,255,255,.7);color:#fff}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:.92;letter-spacing:-.02em}
+p{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.label{font:500 12px/1.2 var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.label i{font-style:normal;opacity:.55;margin-right:10px}
+.wrap{padding:0 var(--pad);max-width:1600px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* concept banner */
-.concept{background:#ff6b35;color:#14070a;font-size:14px;font-weight:500;text-align:center;padding:9px 16px;position:relative;z-index:60}
-.concept a{font-weight:600}
+/* film grain */
+body:after{content:"";position:fixed;inset:-50%;z-index:200;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 1s steps(4) infinite}
+@keyframes grain{25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-2%)}}
 
-/* header */
-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;height:78px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font:600 20px Fraunces,serif;color:var(--navy)}
-.brand img{height:52px;width:auto}
-.brand span small{display:block;font:italic 400 13px Fraunces,serif;color:var(--soft);letter-spacing:.02em;margin-top:1px}
-nav{display:flex;align-items:center;gap:26px;font-weight:500;font-size:15px}
-nav a{text-decoration:none;color:var(--ink)}
-nav a:hover{color:var(--navy)}
-nav .btn{min-height:44px;padding:0 20px;background:var(--navy);color:#fff}
-.burger{display:none;width:46px;height:46px;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer}
-@media(max-width:980px){nav a:not(.btn){display:none}}
-@media(max-width:560px){.brand span{display:none}nav .btn{padding:0 16px}}
+/* concept notice */
+.concept{position:relative;z-index:120;background:var(--night);color:#cfd6e2;font-size:13px;text-align:center;padding:9px 16px;border-bottom:1px solid #ffffff14}
+.concept b{color:var(--gold-2);font-weight:500}
+.concept a{text-decoration:underline;text-underline-offset:3px}
 
-/* hero */
-.hero{position:relative;min-height:min(88vh,820px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--navy-d)}
-.slides img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease;transform:scale(1.06)}
-.slides img.on{opacity:1;animation:kb 9s ease-out forwards}
-@keyframes kb{to{transform:scale(1)}}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,32,63,.15) 30%,rgba(6,32,63,.88))}
-.hero .wrap{position:relative;z-index:2;padding-bottom:clamp(40px,7vw,88px);width:100%}
-.eyebrow{display:inline-block;background:rgba(255,255,255,.14);backdrop-filter:blur(6px);border-radius:999px;padding:7px 16px;font-size:14px;font-weight:500;margin-bottom:22px}
-.hero h1{font-size:clamp(42px,7vw,92px);max-width:14ch}
-.hero p{font-size:clamp(17px,1.7vw,21px);max-width:44ch;margin:20px 0 32px;color:#e4ebf5}
-.ctas{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.play{display:inline-flex;align-items:center;gap:12px;color:#fff;text-decoration:none;font-weight:600;margin-left:8px}
-.play i{width:52px;height:52px;border-radius:50%;background:#fff;position:relative;flex:none;transition:transform .3s}
-.play i:after{content:"";position:absolute;left:21px;top:16px;border-left:15px solid var(--navy);border-top:10px solid transparent;border-bottom:10px solid transparent}
-.play:hover i{transform:scale(1.1)}
-.dots{position:absolute;right:clamp(18px,4vw,40px);bottom:clamp(40px,7vw,88px);z-index:2;display:flex;gap:8px}
-.dots button{width:34px;height:4px;border:0;border-radius:2px;background:rgba(255,255,255,.4);cursor:pointer;padding:0}
-.dots button[aria-current=true]{background:var(--gold)}
-@media(max-width:700px){.dots{display:none}.play{margin:8px 0 0}}
+/* loader */
+.loader{position:fixed;inset:0;z-index:300;background:var(--night);display:grid;place-items:center;color:#fff;transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+.loader .in{text-align:center}
+.loader img{width:92px;margin:0 auto 22px;filter:brightness(0) invert(1);opacity:0;animation:up 1s .1s forwards}
+.loader p{font:italic 400 clamp(30px,4vw,46px) var(--serif);opacity:0;animation:up 1s .35s forwards}
+.loader small{display:block;margin-top:12px;color:var(--gold);opacity:0;animation:up 1s .55s forwards}
+.loaded .loader{transform:translateY(-100%)}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 
-/* stats */
-.stats{background:var(--navy);color:#fff;padding:clamp(36px,5vw,56px) 0}
-.stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-.stat b{display:block;font:500 clamp(38px,4.6vw,60px)/1 Fraunces,serif;color:var(--gold)}
-.stat span{font-size:15px;color:#c7d3e6}
-@media(max-width:860px){.stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:last-child{grid-column:span 2}}
+/* nav */
+.nav{position:fixed;left:0;right:0;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px var(--pad);color:var(--navy);transition:transform .5s cubic-bezier(.2,.8,.2,1),color .4s,background .4s}
+.nav.down{transform:translateY(-110%)}
+.nav.solid{background:rgba(248,244,236,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav.dark{color:#fff}
+.nav.dark.solid{background:rgba(7,13,26,.6)}
+.nav.dark .crest{filter:brightness(0) invert(1)}
+.brand{display:flex;align-items:center;gap:12px}
+.crest{height:44px;width:auto;transition:filter .4s}
+.brand b{display:block;font:400 24px/1 var(--serif);letter-spacing:-.01em;font-weight:400}
+.brand small{display:block;font:italic 400 14px/1.2 var(--serif);opacity:.75;margin-top:3px}
+.links{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);font-size:15px}
+.links a{position:relative}
+.links a:not(.apply):after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .4s}
+.links a:hover:after{transform:scaleX(1);transform-origin:left}
+.apply{display:inline-flex;align-items:center;gap:10px;height:44px;padding:0 20px;border:1px solid currentColor;border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.apply:hover{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.burger{display:none;width:44px;height:44px;position:relative}
+.burger span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .4s}
+.burger span:first-child{top:18px}.burger span:last-child{top:25px}
+.menu-open .burger span:first-child{transform:translateY(3.5px) rotate(45deg)}
+.menu-open .burger span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+.overlay{position:fixed;inset:0;z-index:90;background:var(--night);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:110px var(--pad) 40px;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .8s cubic-bezier(.77,0,.18,1),visibility 0s .8s}
+.menu-open .overlay{clip-path:inset(0);visibility:visible;transition:clip-path .8s cubic-bezier(.77,0,.18,1)}
+.overlay a.big{font:400 clamp(46px,12vw,96px)/1.05 var(--serif);display:block;padding:4px 0;border-bottom:1px solid #ffffff1a}
+.overlay a.big em{color:var(--gold-2)}
+.overlay p{margin-top:28px;color:var(--mist);font-size:14px}
+@media(max-width:900px){.links a:not(.apply){display:none}.burger{display:block}.links{gap:8px}.apply{height:40px;padding:0 16px;font-size:14px}}
+@media(max-width:420px){.brand small{display:none}.brand b{font-size:21px}.crest{height:38px}}
 
-/* life tabs */
-.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 64px;align-items:end;margin-bottom:44px}
-@media(max-width:860px){.head{grid-template-columns:minmax(0,1fr)}}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.tab{min-height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 15px Inter,sans-serif;color:var(--ink);cursor:pointer;transition:all .2s}
-.tab[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
-.panel{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
-.panel img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%;animation:fade .5s}
-.panel h3{font-size:clamp(28px,3vw,40px);margin-bottom:16px}
-.panel p{color:var(--soft);margin-bottom:24px}
-.panel a{color:var(--navy);font-weight:600;text-decoration:none;border-bottom:2px solid var(--gold)}
-@keyframes fade{from{opacity:0;transform:translateY(8px)}}
-@media(max-width:860px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* hero: an arch window that opens onto the bush */
+.hero{height:260vh;position:relative;background:var(--paper)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.h-line{position:absolute;left:var(--pad);right:var(--pad);font:400 clamp(76px,15.5vw,270px)/.84 var(--serif);letter-spacing:-.035em;color:var(--navy);will-change:transform,opacity}
+.h-line.l1{top:15vh}
+.h-line.l2{bottom:9vh;text-align:right}
+.h-line .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em}
+.h-line .w>span{display:inline-block;transform:translateY(105%);transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .15s}
+.loaded .h-line .w>span{transform:none}
+.l2 .w>span{transition-delay:.35s}
+.arch{position:absolute;inset:0;z-index:2;background:var(--night);clip-path:inset(38% 70% 7% 7% round 999px 999px 0 0);will-change:clip-path}
+.arch img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);will-change:transform}
+.arch:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,transparent 30%,rgba(7,13,26,.6))}
+.h-meta{position:absolute;z-index:3;bottom:56px;left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;align-items:end;gap:20px;color:var(--navy);font-size:14px}
+.h-meta .scroll{display:flex;align-items:center;gap:12px}
+.h-meta .scroll i{width:1px;height:44px;background:currentColor;animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.h-motto{position:absolute;z-index:4;inset:0;display:grid;place-content:center;text-align:center;color:#fff;opacity:0;pointer-events:none;padding:0 var(--pad)}
+.h-motto h2{font:italic 400 clamp(56px,10vw,170px)/.9 var(--serif)}
+.h-motto .label{color:var(--gold-2);margin-top:26px}
+.h-motto p{max-width:44ch;margin:22px auto 0;color:#e7ebf2;font-size:clamp(16px,1.4vw,19px)}
+.h-motto.on{pointer-events:auto}
+.film{display:grid;place-items:center;width:132px;height:132px;margin:34px auto 0;position:relative;color:#fff}
+.film svg.ring{position:absolute;inset:0;animation:spin 14s linear infinite}
+.film .tri{width:54px;height:54px;border-radius:50%;background:var(--gold);display:grid;place-items:center;color:var(--night);transition:transform .4s}
+.film:hover .tri{transform:scale(1.15)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.h-line.l1{top:17vh}.h-line.l2{bottom:16vh}.h-meta .est{max-width:22ch}}
+
+/* statement */
+.intro{background:var(--paper);padding:clamp(96px,14vw,200px) 0 clamp(80px,10vw,140px)}
+.intro .label{color:var(--ochre);margin-bottom:40px}
+.statement{font:400 clamp(34px,5.2vw,84px)/1.04 var(--serif);letter-spacing:-.02em;max-width:19ch;color:var(--navy)}
+.statement .wd{opacity:.14;transition:opacity .25s}
+.statement .wd.lit{opacity:1}
+.pill{display:inline-block;width:1.55em;height:.78em;border-radius:999px;overflow:hidden;vertical-align:-.04em;margin:0 .06em;transform:scale(.6);opacity:.2;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.pill.lit{transform:none;opacity:1}
+.pill img{width:100%;height:100%;object-fit:cover}
+.intro-foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-top:clamp(56px,7vw,100px);align-items:end}
+.intro-foot p{grid-column:7/span 5;font-size:clamp(17px,1.4vw,20px);color:#3b4658}
+.intro-foot a.more{grid-column:1/span 4;display:inline-flex;align-items:center;gap:14px;font-size:16px;font-weight:500;color:var(--navy)}
+.circle{width:52px;height:52px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;transition:background .3s,color .3s}
+a:hover .circle{background:var(--navy);color:#fff}
+@media(max-width:800px){.intro-foot p,.intro-foot a.more{grid-column:1/-1}.intro-foot a.more{order:2}}
+
+/* numbers */
+.nums{background:var(--paper);border-top:1px solid #0c26501f;border-bottom:1px solid #0c26501f}
+.nums .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.num{padding:clamp(28px,4vw,52px) clamp(10px,2vw,28px);border-left:1px solid #0c26501f}
+.num:first-child{border-left:0;padding-left:0}
+.num b{display:block;font:400 clamp(56px,7vw,116px)/.9 var(--serif);color:var(--navy);letter-spacing:-.03em}
+.num b sup{font-size:.4em;color:var(--gold);vertical-align:top;margin-left:4px}
+.num span{display:block;margin-top:14px;font-size:14px;color:#56627a;max-width:18ch}
+@media(max-width:900px){.nums .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.num{border-left:0;border-top:1px solid #0c26501f;padding-left:0}.num:nth-child(-n+2){border-top:0}.num:nth-child(even){padding-left:20px;border-left:1px solid #0c26501f}.num:last-child{grid-column:span 2}}
+
+/* a day at falcon: horizontal scroll, dawn to night */
+.day{position:relative}
+.day .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;background:#f1d3a9;color:var(--ink)}
+.day .top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:96px var(--pad) 0;position:relative;z-index:2}
+.day .clock{font:italic 400 24px var(--serif)}
+.day .bar{position:absolute;left:var(--pad);right:var(--pad);bottom:34px;height:1px;background:currentColor;z-index:2;opacity:.6}
+.day .bar i{position:absolute;left:0;top:-1px;height:3px;width:100%;background:currentColor;transform-origin:left;transform:scaleX(0)}
+.track{flex:1;display:flex;align-items:center;gap:clamp(28px,5vw,90px);padding:0 var(--pad);will-change:transform;position:relative;z-index:2}
+.panel{flex:0 0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:center;width:min(1080px,84vw)}
+.panel.first{display:block;width:min(760px,84vw)}
+.panel.first h2{font-size:clamp(64px,9vw,150px)}
+.panel.first p{font-size:clamp(17px,1.4vw,20px);margin-top:26px;max-width:36ch;opacity:.8}
+.panel .ph{position:relative;aspect-ratio:4/5;max-height:66vh;overflow:hidden;border-radius:4px}
+.panel .ph>img{width:100%;height:100%;object-fit:cover}
+.panel .inset{position:absolute;right:0;bottom:0;width:44%;aspect-ratio:4/3;overflow:hidden;border-top-left-radius:4px;box-shadow:-8px -8px 0 0 var(--frame,#f1d3a9)}
+.panel .inset img{width:100%;height:100%;object-fit:cover}
+.panel .when{font:italic 400 clamp(72px,10vw,170px)/.85 var(--serif);letter-spacing:-.03em}
+.panel h3{font:500 13px var(--sans);letter-spacing:.18em;text-transform:uppercase;margin:24px 0 14px;opacity:.75}
+.panel p{font-size:clamp(17px,1.35vw,20px);max-width:34ch}
+.sky{position:absolute;inset:0;z-index:1;width:100%;height:100%;opacity:0;pointer-events:none}
+@media(max-width:800px){.panel{grid-template-columns:minmax(0,1fr);width:82vw;gap:14px}.panel .ph{aspect-ratio:4/3;max-height:36vh}.panel .when{font-size:60px}.panel h3{margin:12px 0 8px}.panel p{font-size:16px}.day .top{padding-top:84px}}
 
 /* sport */
-.sport{background:var(--navy-d);color:#fff;position:relative;overflow:hidden}
-.sport .bg{position:absolute;inset:0;background:url(img/falcon-rugby-team.webp) center/cover;opacity:.22}
-.sport .wrap{position:relative}
-.sport .lead{color:#c7d3e6}
-.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);margin-top:44px}
-@media(max-width:900px){.sgrid{grid-template-columns:minmax(0,1fr)}}
-.reps{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:24px;padding:clamp(22px,3vw,34px)}
-.reps h3{font-size:22px;margin-bottom:6px}
-.reps small{color:#9fb0c9}
-.bar{margin-top:20px}
-.bar div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
-.bar div b{font:500 22px Fraunces,serif;color:var(--gold)}
-.bar>span{display:block;height:10px;border-radius:6px;background:rgba(255,255,255,.12);overflow:hidden}
-.bar>span i{display:block;height:100%;width:0;background:var(--gold);border-radius:6px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.chips{display:flex;flex-wrap:wrap;gap:10px}
-.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:500 15px Inter,sans-serif;cursor:pointer;transition:all .2s}
-.chips button:hover,.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy-d)}
-.spot{margin-top:22px;border-radius:20px;overflow:hidden;position:relative;aspect-ratio:16/9}
-.spot img{width:100%;height:100%;object-fit:cover}
-.spot p{position:absolute;left:0;right:0;bottom:0;padding:18px 20px;background:linear-gradient(transparent,rgba(6,32,63,.92));font-weight:500}
-.spot p b{display:block;font:500 24px Fraunces,serif}
-.media{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
-.media a{display:block;padding:18px;border-radius:18px;background:rgba(255,255,255,.08);text-decoration:none;font-weight:600;transition:background .2s}
-.media a:hover{background:rgba(255,255,255,.16)}
-.media small{display:block;font-weight:400;color:#9fb0c9;margin-top:2px}
-@media(max-width:560px){.media{grid-template-columns:minmax(0,1fr)}}
+.sport{background:var(--night);color:#fff;padding:clamp(100px,12vw,180px) 0 clamp(80px,10vw,140px);position:relative}
+.s-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:end;margin-bottom:clamp(48px,6vw,90px)}
+.s-head .label{grid-column:1/-1;color:var(--gold)}
+.s-head h2{grid-column:1/span 8;font-size:clamp(56px,8vw,140px)}
+.s-head h2 em{color:var(--gold-2)}
+.s-head p{grid-column:9/span 4;color:#aeb8c8;font-size:clamp(16px,1.3vw,19px)}
+@media(max-width:900px){.s-head h2,.s-head p{grid-column:1/-1}}
+.list{border-top:1px solid #ffffff22}
+.row{display:grid;grid-template-columns:80px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;text-align:left;padding:clamp(14px,1.6vw,22px) 0;border-bottom:1px solid #ffffff22;transition:padding .4s cubic-bezier(.2,.8,.2,1),color .3s}
+.row .n{font:400 14px var(--sans);color:var(--mist)}
+.row .t{font:400 clamp(36px,5vw,84px)/1 var(--serif);letter-spacing:-.02em}
+.row .go{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--mist);opacity:0;transform:translateX(-10px);transition:.4s}
+.row:hover,.row[aria-expanded=true]{color:var(--gold-2);padding-left:18px}
+.row:hover .go{opacity:1;transform:none}
+.row .mob{display:none;grid-column:1/-1;overflow:hidden;border-radius:4px;aspect-ratio:16/9}
+.row .mob img{width:100%;height:100%;object-fit:cover}
+.row[aria-expanded=true] .mob{display:block}
+@media(max-width:700px){.row{grid-template-columns:44px minmax(0,1fr)}.row .go{display:none}}
+.float{position:fixed;left:0;top:0;z-index:40;width:clamp(260px,24vw,380px);aspect-ratio:4/5;pointer-events:none;overflow:hidden;border-radius:4px;opacity:0;transform:translate(-50%,-50%) scale(.6) rotate(-4deg);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1)}
+.float.on{opacity:1;transform:translate(-50%,-50%) scale(1) rotate(0)}
+.float img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+@media(hover:none),(max-width:700px){.float{display:none}}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(70px,9vw,130px);border-top:1px solid #ffffff22}
+.board .label{grid-column:1/-1;color:var(--gold);padding:28px 0}
+.cell{padding:0 clamp(10px,2vw,28px) 10px 0}
+.cell b{display:block;font:400 clamp(60px,8vw,128px)/.9 var(--serif);letter-spacing:-.03em;font-weight:400}
+.cell span{display:block;font-size:14px;color:#aeb8c8;margin:12px 0 16px}
+.cell i{display:block;height:2px;background:var(--gold);transform-origin:left;transform:scaleX(0);transition:transform 1.6s cubic-bezier(.2,.8,.2,1)}
+.board.in .cell i{transform:scaleX(var(--w))}
+.socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:56px}
+.socials a{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid #ffffff33;border-radius:999px;font-size:15px;transition:background .3s,color .3s,border-color .3s}
+.socials a:hover{background:#fff;color:var(--night);border-color:#fff}
+@media(max-width:700px){.board{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:30px}}
 
-/* values */
-.who{background:var(--sand)}
-.who .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.who img{border-radius:24px;aspect-ratio:4/3;object-fit:cover;width:100%}
-.who p+p{margin-top:16px}
-.values{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:56px}
-.val{background:#fff;border-radius:20px;padding:22px;border:1px solid var(--line);transition:transform .3s,box-shadow .3s}
-.val:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(11,47,94,.12)}
-.val b{display:block;font:500 20px Fraunces,serif;color:var(--navy);margin-bottom:6px}
-.val span{font-size:15px;color:var(--soft)}
-@media(max-width:980px){.who .cols{grid-template-columns:minmax(0,1fr)}.values{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.values{grid-template-columns:minmax(0,1fr)}}
+/* bush */
+.bush{background:var(--bone);padding:clamp(100px,12vw,180px) 0;overflow:hidden}
+.bush .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(14px,2vw,28px);align-items:start}
+.bush .txt{grid-column:1/span 5;position:sticky;top:120px}
+.bush .label{color:var(--ochre)}
+.bush h2{font-size:clamp(60px,7.5vw,128px);color:var(--navy);margin:28px 0}
+.bush h2 em{color:var(--ochre)}
+.bush p{font-size:clamp(17px,1.35vw,20px);color:#3b4658;max-width:38ch}
+.bush p+p{margin-top:16px}
+.collage{grid-column:7/span 6;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.collage figure{margin:0;overflow:hidden;border-radius:4px;position:relative}
+.collage img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.collage figcaption{position:absolute;z-index:2;left:14px;bottom:10px;color:#fff;font:italic 400 20px var(--serif);text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.c1{grid-column:1/span 4;aspect-ratio:4/5}
+.c2{grid-column:5/span 2;aspect-ratio:3/4;margin-top:40%!important}
+.c3{grid-column:2/span 5;aspect-ratio:16/10}
+.c4{grid-column:1/span 3;aspect-ratio:1}
+.c5{grid-column:4/span 3;aspect-ratio:3/4}
+@media(max-width:900px){.bush .txt,.collage{grid-column:1/-1;position:static}.collage{margin-top:40px}}
 
-/* gallery */
-.gal-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.arrows{display:flex;gap:10px}
-.arrows button{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:20px;cursor:pointer;color:var(--navy)}
-.gallery{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-width:thin}
-.gallery figure{flex:0 0 min(420px,82%);margin:0;scroll-snap-align:start;position:relative;border-radius:20px;overflow:hidden}
-.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .6s}
-.gallery figure:hover img{transform:scale(1.05)}
-.gallery figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:var(--navy)}
+/* moments */
+.gal{background:var(--paper);padding:clamp(90px,11vw,160px) 0}
+.gal-h{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.gal-h h2{font-size:clamp(56px,7vw,120px);color:var(--navy)}
+.gal-h h2 em{color:var(--ochre)}
+.gal-h p{color:#56627a;max-width:36ch;font-size:15px}
+.strip{display:flex;align-items:flex-start;gap:clamp(12px,1.6vw,24px);overflow-x:auto;padding:0 var(--pad) 18px;scrollbar-width:none;cursor:grab;scroll-snap-type:x proximity}
+.strip::-webkit-scrollbar{display:none}
+.strip.drag{cursor:grabbing;scroll-snap-type:none}
+.strip figure{flex:0 0 auto;margin:0;scroll-snap-align:start}
+.strip figure div{overflow:hidden;border-radius:4px;height:clamp(280px,42vw,540px)}
+.strip figure:nth-child(3n+2){margin-top:clamp(40px,6vw,90px)}
+.strip figure:nth-child(3n+2) div{height:clamp(220px,32vw,400px)}
+.strip img{height:100%;width:auto;max-width:none;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.strip figure:hover img{transform:scale(1.04)}
+.strip figcaption{font-size:14px;color:#56627a;margin-top:12px}
+.strip figcaption i{font-style:normal;color:var(--ochre);margin-right:8px}
+.safe{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#6b7588;margin-top:26px;max-width:72ch}
+.safe svg{flex:none;margin-top:1px}
 
-/* apply */
-.apply{background:var(--navy);color:#fff;text-align:center}
-.apply .motto{font:italic 500 clamp(22px,2.4vw,30px) Fraunces,serif;color:var(--gold)}
-.apply h2{margin:14px auto 18px;max-width:18ch}
-.apply p{color:#c7d3e6;max-width:52ch;margin:0 auto 32px}
-.apply .ctas{justify-content:center}
+/* the stars */
+.astra{position:relative;background:var(--night);color:#fff;min-height:100vh;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:140px var(--pad)}
+.astra canvas{position:absolute;inset:0;width:100%;height:100%}
+.astra .in{position:relative;z-index:2;max-width:1100px;pointer-events:none}
+.astra .in a{pointer-events:auto}
+.astra .big{font:400 clamp(120px,22vw,340px)/.8 var(--serif);color:var(--gold-2);letter-spacing:-.04em;text-shadow:0 0 80px rgba(240,199,112,.35)}
+.astra .lead{font-size:clamp(17px,1.5vw,21px);color:#c9d1de;margin:26px auto 0;max-width:40ch}
+.astra h2{font:italic 400 clamp(54px,8.5vw,140px)/.95 var(--serif);margin-top:clamp(60px,8vw,110px)}
+.astra .label{color:var(--gold);margin-top:22px}
+.cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.btn{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 30px;border-radius:999px;font-weight:500;font-size:16px;transition:transform .3s,background .3s,color .3s}
+.btn:hover{transform:translateY(-3px)}
+.btn.g{background:var(--gold);color:var(--night)}
+.btn.o{border:1px solid #ffffff55}
+.btn.o:hover{background:#fff;color:var(--night)}
+.hint{position:absolute;z-index:2;bottom:26px;left:0;right:0;font-size:13px;color:var(--mist)}
 
-footer{background:var(--navy-d);color:#c7d3e6;padding:56px 0 34px;font-size:15px}
-footer .cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(2,minmax(0,1fr));gap:32px}
-footer h4{color:#fff;font:500 18px Fraunces,serif;margin:0 0 12px}
-footer a{color:#fff;text-decoration:none}
-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-footer .base{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:20px;font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
-@media(max-width:760px){footer .cols{grid-template-columns:minmax(0,1fr)}}
+/* footer */
+footer{background:var(--night);color:#c9d1de;padding:0 0 30px;border-top:1px solid #ffffff14;overflow:hidden}
+.f-cols{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px;padding-top:70px}
+footer h4{font:500 12px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin:0 0 16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a:hover{color:#fff}
+.f-motto{font:400 30px/1.15 var(--serif);color:#fff}
+.f-motto em{color:var(--gold-2)}
+.word{font:400 clamp(80px,17.5vw,330px)/.8 var(--serif);letter-spacing:-.045em;color:#fff;white-space:nowrap;margin:70px 0 30px;text-align:center}
+.word em{color:var(--gold-2)}
+.base{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--mist);border-top:1px solid #ffffff14;padding-top:22px}
+@media(max-width:900px){.f-cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.f-cols>div:first-child{grid-column:1/-1}}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
-.reveal.in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.slides img.on{transform:none}}
+/* reveals */
+.rv{opacity:0;transform:translateY(40px);transition:opacity 1s,transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.split .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.split .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.split.in .w>span{transform:none}
+
+/* cursor */
+.cursor{position:fixed;left:0;top:0;z-index:250;pointer-events:none;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:width .35s,height .35s,margin .35s}
+.cursor span{font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--night);opacity:0;transition:opacity .2s}
+.cursor.big{width:92px;height:92px;margin:-46px 0 0 -46px}
+.cursor.big span{opacity:1}
+@media(hover:none),(pointer:coarse){.cursor{display:none}}
 
 /* pupil photo protection */
-.wm{position:relative;overflow:hidden;isolation:isolate}
-.wm img,.slides img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;pointer-events:none}
-.wm:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.16;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='150'%3E%3Ctext x='10' y='95' transform='rotate(-24 130 75)' fill='%23fff' font-family='Georgia,serif' font-size='17' letter-spacing='3'%3EFALCON COLLEGE%3C/text%3E%3C/svg%3E")}
-.wm:after{content:"\00a9  Falcon College";position:absolute;top:12px;right:12px;z-index:3;pointer-events:none;padding:5px 11px;border-radius:999px;background:rgba(6,32,63,.55);color:#fff;font:600 11px Inter,sans-serif;letter-spacing:.05em}
-.ph{border-radius:24px;aspect-ratio:4/3}
-.ph img{width:100%;height:100%;object-fit:cover;border-radius:0!important;aspect-ratio:auto!important}
-.wm img,.slides img,.sport .bg{transition:filter .25s}
-body.shield .wm img,body.shield .slides img,body.shield .sport .bg{filter:blur(30px) saturate(.5)}
-.shieldnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;display:none;align-items:center;gap:10px;background:var(--navy-d);color:#fff;border-radius:999px;padding:12px 20px;font-size:15px;font-weight:500;box-shadow:0 14px 40px rgba(0,0,0,.3);max-width:calc(100% - 32px);white-space:nowrap}
+.protect img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:filter .25s}
+body.shield .protect img,body.shield.protect img{filter:blur(30px) saturate(.4)}
+.shieldnote{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:260;display:none;align-items:center;gap:10px;background:var(--night);color:#fff;border:1px solid #ffffff22;border-radius:999px;padding:12px 20px;font-size:14px;white-space:nowrap;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 body.shield .shieldnote{display:flex}
-.safe{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--soft);margin:-8px 0 24px;max-width:70ch}
-.safe svg{flex:none;margin-top:2px}
-@media print{.wm img,.slides img,.sport .bg{visibility:hidden}.wm{background:var(--sand)}}
+@media print{.protect img{visibility:hidden}}
 
-/* motto */
-.motto-band{background:var(--navy-d);color:#fff;text-align:center;padding:clamp(72px,10vw,128px) 0;position:relative;overflow:hidden}
-.motto-band:before{content:"";position:absolute;inset:0;background:radial-gradient(1.5px 1.5px at 12% 22%,#fff8 50%,transparent),radial-gradient(1px 1px at 28% 70%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 46% 14%,#fff7 50%,transparent),radial-gradient(1px 1px at 63% 58%,#fff6 50%,transparent),radial-gradient(2px 2px at 78% 26%,#d4a73acc 50%,transparent),radial-gradient(1px 1px at 88% 76%,#fff6 50%,transparent),radial-gradient(1.5px 1.5px at 6% 84%,#fff5 50%,transparent),radial-gradient(1px 1px at 36% 40%,#fff5 50%,transparent),radial-gradient(1px 1px at 94% 48%,#fff6 50%,transparent);animation:twinkle 6s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.55}to{opacity:1}}
-.motto-band .wrap{position:relative}
-.motto-band .star{width:34px;height:34px;color:var(--gold);margin:0 auto 22px}
-.motto-band h2{font-style:italic;font-size:clamp(44px,7.5vw,104px);color:#fff}
-.motto-band .tr{font:500 clamp(14px,1.3vw,16px) Inter,sans-serif;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);margin-top:18px}
-.motto-band p.lead{color:#c7d3e6;margin:28px auto 0;max-width:56ch}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  .rv,.split .w>span,.h-line .w>span{opacity:1!important;transform:none!important}
+  .loader{display:none}
+}
 </style>
 </head>
-<body>
-
+<body class="protect">
 <div class="concept" role="note">Website concept by <b>World Wide Websity</b> for Falcon College. Not the official site. Visit <a href="https://falconcollege.com">falconcollege.com</a></div>
 
-<header>
-  <div class="wrap">
-    <a class="brand" href="#top" aria-label="Falcon College home"><img src="img/logo.svg" alt="Falcon College crest" width="120" height="52"><span>Falcon College<small>Sic itur ad astra</small></span></a>
-    <nav aria-label="Main">
-      <a href="#life">Life at Falcon</a>
-      <a href="#sport">Sport</a>
-      <a href="#who">About</a>
-      <a href="#gallery">Gallery</a>
-      <a href="#contact">Contact</a>
-      <a class="btn" href="#apply">Apply now</a>
-    </nav>
-  </div>
+<div class="loader" aria-hidden="true"><div class="in"><img src="img/logo.svg" alt=""><p>Sic itur ad astra</p><small class="label">Reach for the stars</small></div></div>
+<div class="cursor" aria-hidden="true"><span></span></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Falcon College, home"><img class="crest" src="img/logo.svg" alt="" width="100" height="44"><span><b>Falcon College</b><small>Sic itur ad astra</small></span></a>
+  <nav class="links" aria-label="Main">
+    <a href="#school">The school</a>
+    <a href="#day">A day at Falcon</a>
+    <a href="#sport">Sport</a>
+    <a href="#bush">Life in the bush</a>
+    <a href="#moments">Moments</a>
+    <a class="apply" href="#apply">Apply <span aria-hidden="true">→</span></a>
+    <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="overlay"><span></span><span></span></button>
+  </nav>
 </header>
+<div class="overlay" id="overlay" aria-hidden="true">
+  <a class="big" href="#school">The <em>school</em></a>
+  <a class="big" href="#day">A day at <em>Falcon</em></a>
+  <a class="big" href="#sport"><em>Sport</em></a>
+  <a class="big" href="#bush">Life in the <em>bush</em></a>
+  <a class="big" href="#apply"><em>Apply</em> now</a>
+  <p>Esigodini, Zimbabwe · +263 8677 004 668 · admissions@falconcollege.com</p>
+</div>
 
 <main id="top">
-<section class="hero" aria-label="Welcome">
-  <div class="slides wm" id="slides" style="position:absolute;inset:0">
-    <img class="on" src="img/falcon-rugby.webp" alt="Falcon College rugby player running with the ball">
-    <img src="img/falcon-grounds.webp" alt="Students walking across the Falcon College grounds" loading="lazy">
-    <img src="img/falcon-campus.webp" alt="Falcon College campus buildings" loading="lazy">
-  </div>
-  <div class="wrap">
-    <span class="eyebrow"><em>Sic itur ad astra</em> · Reach for the stars</span>
-    <h1>An oasis of excellence.</h1>
-    <p>Nestled at the foot of the Blue Hills near Esigodini, a leading co-educational, full boarding school bringing out the exceptional in every student, in the classroom, on the field and beyond.</p>
-    <div class="ctas">
-      <a class="btn gold" href="#apply">Apply now</a>
-      <a class="btn line" href="#life">Discover Falcon</a>
-      <a class="play" href="https://www.youtube.com/@falconcollegezw996" target="_blank" rel="noopener"><i aria-hidden="true"></i>Watch life at Falcon</a>
+<section class="hero" id="hero" aria-label="Welcome to Falcon College">
+  <div class="stage">
+    <h1 class="sr">Falcon College: an oasis of excellence</h1>
+    <div class="h-line l1" aria-hidden="true"><span class="w"><span>An</span></span> <span class="w"><span><em>oasis</em></span></span></div>
+    <div class="h-line l2" aria-hidden="true"><span class="w"><span>of excellence.</span></span></div>
+    <div class="arch" id="arch"><img src="img/fc-falcon-at-sunset.webp" alt="A falcon silhouetted against the sunset over the bush"></div>
+    <div class="h-meta" id="hmeta"><span class="est">Est. 1954 · At the foot of the Blue Hills, Esigodini</span><span class="scroll">Scroll<i aria-hidden="true"></i></span></div>
+    <div class="h-motto" id="hmotto">
+      <h2 lang="la">Sic itur ad astra</h2>
+      <div class="label">Reach for the stars</div>
+      <p>A co-educational, full boarding school bringing out the exceptional in every student, in the classroom, on the field and beyond.</p>
+      <a class="film" href="https://www.youtube.com/@falconcollegezw996" target="_blank" rel="noopener" data-cursor="Play" aria-label="Watch life at Falcon on YouTube">
+        <svg class="ring" viewBox="0 0 132 132" aria-hidden="true"><defs><path id="ringpath" d="M66,66 m-52,0 a52,52 0 1,1 104,0 a52,52 0 1,1 -104,0"/></defs><text fill="#fff" font-size="11.5" letter-spacing="3.2" font-family="Geist,Inter,sans-serif"><textPath href="#ringpath">WATCH LIFE AT FALCON · WATCH LIFE AT FALCON ·</textPath></text></svg>
+        <span class="tri"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></span>
+      </a>
     </div>
-  </div>
-  <div class="dots" id="dots" role="group" aria-label="Choose photo"></div>
-</section>
-
-<section class="stats" aria-label="Falcon College in numbers">
-  <div class="wrap">
-    <div class="stat"><b data-n="70" data-s="+">0</b><span>years of history</span></div>
-    <div class="stat"><b data-n="94">0</b><span>national sports representatives in 2026</span></div>
-    <div class="stat"><b data-n="16">0</b><span>sports to choose from</span></div>
-    <div class="stat"><b data-n="40" data-s="+">0</b><span>clubs and societies</span></div>
-    <div class="stat"><b data-n="6">0</b><span>boarding houses</span></div>
   </div>
 </section>
 
-<section class="motto-band" aria-labelledby="motto-title">
-  <div class="wrap reveal">
-    <svg class="star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 1.5l2.6 7.9H23l-6.8 4.9 2.6 8-6.8-4.9-6.8 4.9 2.6-8L1 9.4h8.4z"/></svg>
-    <h2 id="motto-title" lang="la">Sic itur ad astra</h2>
-    <div class="tr">Reach for the stars</div>
-    <p class="lead">Our motto shapes everything we do. Falcon College strives to discover and develop the strengths of every student, and encourages each one to reach for the stars, in the classroom, on the field and beyond.</p>
+<section class="intro" id="school" aria-labelledby="intro-label">
+  <div class="wrap">
+    <div class="label" id="intro-label"><i>01</i>The school</div>
+    <p class="statement" id="statement">Nestled at the foot of the Blue Hills <span class="pill"><img src="img/falcon-from-the-air.webp" alt=""></span> and bordered by the Quiet Waters Nature Reserve <span class="pill"><img src="img/quiet-waters-zebra.webp" alt=""></span> Falcon College has grown from an old gold mine <span class="pill"><img src="img/fc-bushtick.webp" alt=""></span> into one of Southern Africa's leading schools.</p>
+    <div class="intro-foot">
+      <a class="more" href="#day"><span class="circle" aria-hidden="true">↓</span>Live a day at Falcon</a>
+      <p class="rv">Fifty kilometres southeast of Bulawayo, Falcon marries enduring Christian values with a 21st-century education, small class sizes and a community that reaches far beyond the classroom.</p>
+    </div>
   </div>
 </section>
-<section id="life" aria-labelledby="life-title">
+
+<section class="nums" aria-label="Falcon College in numbers">
   <div class="wrap">
-    <div class="head reveal">
-      <h2 id="life-title">Life at Falcon College</h2>
-      <p class="lead">A holistic blend of academic rigour, a vibrant sports culture, diverse extra-curricular life and a values-driven community.</p>
+    <div class="num"><b data-n="70">0<sup>+</sup></b><span>years of history</span></div>
+    <div class="num"><b data-n="94">0</b><span>national sports representatives in 2026</span></div>
+    <div class="num"><b data-n="101">0</b><span>provincial representatives in 2026</span></div>
+    <div class="num"><b data-n="16">0</b><span>sports to choose from</span></div>
+    <div class="num"><b data-n="40">0<sup>+</sup></b><span>clubs and societies</span></div>
+  </div>
+</section>
+
+<section class="day" id="day" aria-labelledby="day-title">
+  <div class="pin" id="pin">
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+    <div class="top"><span class="label"><i>02</i>A day at Falcon</span><span class="clock" id="clock" aria-hidden="true">First light</span></div>
+    <div class="track" id="track">
+      <div class="panel first">
+        <h2 id="day-title">From first light<br>to <em>lights out.</em></h2>
+        <p>Keep scrolling to live a day at Falcon College, from sunrise over the bush to a sky full of stars.</p>
+      </div>
+      <article class="panel">
+        <div class="ph"><img src="img/fc-bushtick.webp" alt="The sun rising through the trees at Falcon College"><span class="inset"><img src="img/cross-country-runners.webp" alt="Students running cross country"></span></div>
+        <div><div class="when">Dawn</div><h3>First light</h3><p>The sun comes up over the Blue Hills and the bush wakes with it. Some of the best mornings start on the cross-country trails.</p></div>
+      </article>
+      <article class="panel">
+        <div class="ph"><img src="img/library.webp" alt="Students studying in the library"><span class="inset"><img src="img/academics.webp" alt="Students working at computers"></span></div>
+        <div><div class="when">Morning</div><h3>Academics</h3><p>A Cambridge International education with small classes, tailored support for every ability and campus-wide WiFi for research.</p></div>
+      </article>
+      <article class="panel">
+        <div class="ph"><img src="img/rugby-player.webp" alt="A rugby player running with the ball"><span class="inset"><img src="img/hockey-short-corner.webp" alt="A hockey short corner"></span></div>
+        <div><div class="when">Afternoon</div><h3>Sport</h3><p>Every pupil plays a major sport and samples others, guided by experienced coaches across sixteen sports.</p></div>
+      </article>
+      <article class="panel">
+        <div class="ph"><img src="img/piano-and-flute.webp" alt="Students playing piano and flute"><span class="inset"><img src="img/art-exhibition.webp" alt="Students at an art exhibition"></span></div>
+        <div><div class="when">Evening</div><h3>Clubs &amp; culture</h3><p>Music, art, falconry, conservation and more than forty clubs and societies, so every student finds their thing.</p></div>
+      </article>
+      <article class="panel">
+        <div class="ph"><img src="img/quiet-waters-fire.webp" alt="A campfire at Quiet Waters"><span class="inset"><img src="img/boma-dinner-group.webp" alt="Students together at a boma dinner"></span></div>
+        <div><div class="when">Night</div><h3>Boarding</h3><p>Six boarding houses, one community. When the day is done, the stars come out over the bush.</p></div>
+      </article>
     </div>
-    <div class="tabs" role="tablist" aria-label="Life at Falcon" id="tabs"></div>
-    <div class="panel" role="tabpanel" id="panel" aria-live="polite"></div>
+    <div class="bar" aria-hidden="true"><i id="dayBar"></i></div>
   </div>
 </section>
 
 <section class="sport" id="sport" aria-labelledby="sport-title">
-  <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="head reveal" style="margin-bottom:0">
-      <h2 id="sport-title">Reaching for the stars, on every field.</h2>
-      <p class="lead">Every pupil plays a major sport and samples others, guided by experienced tutors and coaches. Falcon is proud to be home to provincial and national representatives across a wide range of sports.</p>
+    <div class="s-head">
+      <div class="label"><i>03</i>Sport</div>
+      <h2 id="sport-title" class="split">Sixteen ways to <em>reach for the stars.</em></h2>
+      <p class="rv">Falcon is a prominent school for sport and proud home to provincial and national representatives across a wide range of codes.</p>
     </div>
-    <div class="sgrid">
-      <div class="reps reveal" id="reps">
-        <h3>2026 representatives</h3>
-        <small>Provincial and national selections</small>
-        <div class="bar"><div><span>Provincial: boys</span><b>74</b></div><span><i data-w="73"></i></span></div>
-        <div class="bar"><div><span>Provincial: girls</span><b>27</b></div><span><i data-w="27"></i></span></div>
-        <div class="bar"><div><span>National: boys</span><b>62</b></div><span><i data-w="61"></i></span></div>
-        <div class="bar"><div><span>National: girls</span><b>32</b></div><span><i data-w="32"></i></span></div>
-        <div class="bar"><div><span>Total provincial</span><b>101</b></div><span><i data-w="100"></i></span></div>
-        <div class="bar"><div><span>Total national</span><b>94</b></div><span><i data-w="93"></i></span></div>
-      </div>
-      <div class="reveal">
-        <div class="chips" id="chips" role="group" aria-label="Sports at Falcon"></div>
-        <div class="spot wm" id="spot"><img src="img/sports.webp" alt="Water polo at Falcon College"><p><b>Water Polo</b>One of 16 sports on offer, plus a fully equipped gym.</p></div>
-        <div class="media">
-          <a href="https://www.youtube.com/@falconcollegezw996" target="_blank" rel="noopener">Match highlights<small>On YouTube</small></a>
-          <a href="https://www.instagram.com/falcon_college/" target="_blank" rel="noopener">Team photos<small>On Instagram</small></a>
-          <a href="https://www.facebook.com/falconcollege" target="_blank" rel="noopener">Results &amp; news<small>On Facebook</small></a>
-        </div>
-      </div>
+    <div class="list" id="list"></div>
+    <div class="board" id="board">
+      <div class="label">2026 representatives</div>
+      <div class="cell"><b>74</b><span>Provincial: boys</span><i style="--w:.73"></i></div>
+      <div class="cell"><b>27</b><span>Provincial: girls</span><i style="--w:.27"></i></div>
+      <div class="cell"><b>62</b><span>National: boys</span><i style="--w:.61"></i></div>
+      <div class="cell"><b>32</b><span>National: girls</span><i style="--w:.32"></i></div>
+    </div>
+    <div class="socials">
+      <a href="https://www.youtube.com/@falconcollegezw996" target="_blank" rel="noopener">Match highlights on YouTube <span aria-hidden="true">↗</span></a>
+      <a href="https://www.instagram.com/falcon_college/" target="_blank" rel="noopener">Team photos on Instagram <span aria-hidden="true">↗</span></a>
+      <a href="https://www.facebook.com/falconcollege" target="_blank" rel="noopener">Results on Facebook <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="float" id="float" aria-hidden="true"></div>
+</section>
+
+<section class="bush" id="bush" aria-labelledby="bush-title">
+  <div class="wrap grid">
+    <div class="txt">
+      <div class="label"><i>04</i>Life in the bush</div>
+      <h2 id="bush-title" class="split">Raised in the <em>bush.</em></h2>
+      <p class="rv">Few schools have a nature reserve on the doorstep. Falcon is bordered by Quiet Waters, where students hike, camp, learn about conservation and meet zebra, impala and birdlife up close.</p>
+      <p class="rv">It's where falconers fly their birds at golden hour, and where generations of Falconians say they grew up.</p>
+    </div>
+    <div class="collage" id="collage">
+      <figure class="c1"><img data-speed="-.08" src="img/fc-falconry.webp" alt="A falconer with a bird at golden hour"><figcaption>Falconry</figcaption></figure>
+      <figure class="c2"><img data-speed=".1" src="img/clubs-and-societies.webp" alt="A student holding a falcon"></figure>
+      <figure class="c3"><img data-speed="-.05" src="img/quiet-waters-dam-view.webp" alt="The dam at Quiet Waters Nature Reserve"><figcaption>Quiet Waters</figcaption></figure>
+      <figure class="c4"><img data-speed=".06" src="img/quiet-waters-zebra.webp" alt="A zebra in the reserve"></figure>
+      <figure class="c5"><img data-speed="-.1" src="img/fc-jacarandas.webp" alt="Jacaranda trees in bloom across the campus"><figcaption>Jacaranda season</figcaption></figure>
     </div>
   </div>
 </section>
 
-<section class="who" id="who" aria-labelledby="who-title">
-  <div class="wrap">
-    <div class="cols">
-      <div class="reveal">
-        <h2 id="who-title">From a derelict gold mine to one of Southern Africa's leading schools.</h2>
-        <p class="lead" style="margin-top:20px">Over the last 70 years, Falcon College has grown from humble beginnings on the site of the old Bushtick gold mine, in the heart of the Matabeleland bush, to one of the leading independent secondary schools in Southern Africa.</p>
-        <p class="lead">Bordered by the Quiet Waters Nature Reserve, 50 kilometres southeast of Bulawayo, Falcon marries enduring Christian values with a 21st-century education, small class sizes and a network that reaches far beyond the classroom.</p>
-      </div>
-      <div class="ph wm reveal"><img src="img/about-falcon-college.webp" alt="Falcon College students walking together in uniform" loading="lazy"></div>
-    </div>
-    <div class="values" id="values"></div>
+<section class="gal" id="moments" aria-labelledby="gal-title">
+  <div class="wrap gal-h">
+    <div><div class="label" style="color:var(--ochre);margin-bottom:22px"><i>05</i>Moments</div><h2 id="gal-title" class="split">Moments at <em>Falcon.</em></h2></div>
+    <p>Drag to explore. A new set of photos every term, straight from the school's own camera.</p>
   </div>
+  <div class="strip" id="strip" data-cursor="Drag" tabindex="0" aria-label="Photo gallery. Use the arrow keys to scroll"></div>
+  <div class="wrap"><p class="safe"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Our pupils' safety comes first. Photos can't be saved from this site, are hidden when the page is screenshotted, printed or left in the background, and we never name pupils next to their photos.</span></p></div>
 </section>
 
-<section id="gallery" aria-labelledby="gal-title">
-  <div class="wrap">
-    <div class="gal-head reveal">
-      <h2 id="gal-title">Moments at Falcon</h2>
-      <div class="arrows"><button type="button" id="prev" aria-label="Previous photos">←</button><button type="button" id="next" aria-label="Next photos">→</button></div>
-    </div>
-    <p class="safe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Our pupils' safety comes first. Photos are watermarked, can't be saved from this page, and are hidden when the page is screenshotted, printed or left in the background. We never name pupils next to their photos.</span></p>
-    <div class="gallery" id="gal" tabindex="0" aria-label="Photo gallery"></div>
+<section class="astra" id="apply" aria-labelledby="astra-title">
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <div class="in">
+    <div class="big">94</div>
+    <p class="lead">National representatives in 2026. Every gold star above is one of them.</p>
+    <h2 id="astra-title" lang="la">Sic itur ad astra</h2>
+    <div class="label">Reach for the stars</div>
+    <div class="cta"><a class="btn g" href="https://falconcollege.com" target="_blank" rel="noopener">Apply to Falcon <span aria-hidden="true">→</span></a><a class="btn o" href="#contact">Book a visit</a></div>
   </div>
-</section>
-
-<section class="apply" id="apply" aria-labelledby="apply-title">
-  <div class="wrap reveal">
-    <div class="motto"><span lang="la">Sic itur ad astra</span> · Reach for the stars</div>
-    <h2 id="apply-title">Begin your Falcon journey.</h2>
-    <p>Explore Falcon College and see how we shape educated, ethical citizens ready to embrace life's challenges.</p>
-    <div class="ctas"><a class="btn gold" href="https://falconcollege.com">Apply now</a><a class="btn line" href="#contact">Book a visit</a></div>
-  </div>
+  <div class="hint" aria-hidden="true">Move across the sky to join the stars</div>
 </section>
 </main>
 
-<div class="shieldnote" role="status" aria-live="polite"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Photos hidden to protect our pupils</div>
 <footer id="contact">
   <div class="wrap">
-    <div class="cols">
-      <div><h4>Falcon College</h4><p><em>An oasis of excellence.</em><br><span lang="la">Sic itur ad astra</span> · Reach for the stars</p><p style="margin-top:10px">Esigodini, Zimbabwe</p><p style="margin-top:10px"><a href="tel:+2638677004668">+263 8677 004 668</a><br><a href="mailto:admissions@falconcollege.com">admissions@falconcollege.com</a></p></div>
-      <div><h4>Quick links</h4><ul><li><a href="#apply">Admissions</a></li><li><a href="#life">Term dates</a></li><li><a href="#sport">Sport</a></li><li><a href="#gallery">Gallery</a></li></ul></div>
+    <div class="f-cols">
+      <div><p class="f-motto">An oasis of excellence.<br><em lang="la">Sic itur ad astra.</em></p></div>
+      <div><h4>Visit</h4><p>Falcon College<br>Esigodini, Zimbabwe</p></div>
+      <div><h4>Contact</h4><ul><li><a href="tel:+2638677004668">+263 8677 004 668</a></li><li><a href="mailto:admissions@falconcollege.com">admissions@falconcollege.com</a></li></ul></div>
       <div><h4>Follow</h4><ul><li><a href="https://www.youtube.com/@falconcollegezw996">YouTube</a></li><li><a href="https://www.instagram.com/falcon_college/">Instagram</a></li><li><a href="https://www.facebook.com/falconcollege">Facebook</a></li></ul></div>
     </div>
-    <div class="base"><span>Concept design by World Wide Websity. Content and photography © Falcon College.</span><span>Not the official Falcon College website</span></div>
   </div>
+  <div class="word" aria-hidden="true">Falcon <em>College</em></div>
+  <div class="wrap base"><span>Concept design by World Wide Websity. Content and photography © Falcon College.</span><span>Not the official Falcon College website</span></div>
 </footer>
 
+<div class="shieldnote" role="status" aria-live="polite"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/></svg>Photos hidden to protect our pupils</div>
+
 <script>
-{
-const $=id=>document.getElementById(id);
+(()=>{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const lerp=(a,b,t)=>a+(b-a)*t;
 
-/* hero slideshow */
-const slides=[...$('slides').children];let cur=0,timer;
-$('dots').innerHTML=slides.map((s,i)=>`<button type="button" aria-label="Photo ${i+1}" aria-current="${i===0}"></button>`).join('');
-const dots=[...$('dots').children];
-const go=i=>{slides[cur].classList.remove('on');dots[cur].setAttribute('aria-current','false');cur=i;slides[cur].classList.add('on');dots[cur].setAttribute('aria-current','true')};
-dots.forEach((d,i)=>d.addEventListener('click',()=>{go(i);clearInterval(timer)}));
-if(!reduce)timer=setInterval(()=>go((cur+1)%slides.length),6500);
+/* loader */
+const done=()=>document.documentElement.classList.add('loaded');
+if(reduce)done();else setTimeout(done,1500);
 
-/* life tabs */
-const life=[
-  {t:'Academics',img:'academics',d:'A Cambridge International education with tailored support for varying abilities, well-equipped classrooms and campus-wide WiFi for research.'},
-  {t:'Sport',img:'falcon-college-sport',d:'World-class facilities and coaches, nurturing national representatives and professional athletes across a wide range of sports.'},
-  {t:'Clubs & Societies',img:'clubs-and-societies',d:'Over forty diverse clubs, focusing on performing arts, outdoor activities and conservation.'},
-  {t:'Boarding',img:'boarding',d:'Anchored in values of respect and responsibility, with healthy competition between six houses and a strong sense of belonging and communal responsibility.'}
-];
-$('tabs').innerHTML=life.map((l,i)=>`<button class="tab" role="tab" aria-selected="${i===0}" aria-controls="panel" data-i="${i}">${l.t}</button>`).join('');
-const show=i=>{const l=life[i];[...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));
-  $('panel').innerHTML=`<div class="ph wm"><img src="img/${l.img}.webp" alt="${l.t} at Falcon College"></div><div><h3>${l.t}</h3><p>${l.d}</p><a href="#apply">Find out more</a></div>`};
-$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
-show(0);
+/* content */
+const SPORTS=[
+ ['Basketball','img/basketball-shoot.webp'],['Cricket','img/cricket-batsman.webp'],['Cross Country','img/cross-country-runners.webp'],
+ ['Golf','img/golf-in-motion.webp'],['Hockey','img/hockey-short-corner.webp'],['Horse Riding','img/fc-horse-riding.webp'],
+ ['Netball','img/fc-netball.webp'],['Pilates','img/pilates-balancing-work.webp'],['Rugby','img/fc-rugby.webp'],
+ ['Soccer','img/soccer-goal.webp'],['Squash','img/fc-girls-squash.webp'],['Swimming','img/swimming-butterfly.webp'],
+ ['Tennis','img/tennis-volleying-practice.webp'],['Ultimate Frisbee','img/ultimate-frisbee-game.webp'],['Volleyball','img/volleyball.webp'],
+ ['Water Polo','img/waterpolo-action.webp']];
+const MOMENTS=[
+ ['img/fc-jacarandas.webp','Campus','Jacarandas in bloom'],['img/national-prize-winner.webp','Academics','A national prize winner'],
+ ['img/fc-swimming.webp','Sport','Gala day'],['img/art-exhibition.webp','Art','The art exhibition'],
+ ['img/falcon-students.webp','Community','Friends for life'],['img/fc-main-drive.webp','Campus','The main drive'],
+ ['img/girls-hockey.webp','Sport','Girls\u2019 hockey'],['img/boma-dinner-group.webp','Boarding','Boma dinner'],
+ ['img/about-falcon-college.webp','Community','Between lessons'],['img/quiet-waters-sunset.webp','Quiet Waters','Sunset over the reserve']];
 
-/* sport chips */
-const sports=['Basketball','Cricket','Cross Country','Hockey','Golf','Horse Riding','Netball','Pilates','Rugby','Soccer','Squash','Swimming','Tennis','Ultimate Frisbee','Volleyball','Water Polo'];
-const pics={Rugby:['falcon-rugby','Rugby player breaking through the line'],'Water Polo':['sports','Water polo at Falcon College']};
-$('chips').innerHTML=sports.map(s=>`<button type="button" aria-pressed="${s==='Water Polo'}">${s}</button>`).join('');
-$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  [...$('chips').children].forEach(x=>x.setAttribute('aria-pressed',x===b));
-  const s=b.textContent,p=pics[s]||['falcon-rugby-team','Falcon College sports team'];
-  $('spot').innerHTML=`<img src="img/${p[0]}.webp" alt="${p[1]}"><p><b>${s}</b>One of 16 sports on offer, plus a fully equipped gym.</p>`});
-
-/* values */
-const values=[['Body','Vital, disciplined and persevering'],['Thinking','Curious, enthusiastic and fair'],['Relationships','Sensitive, helpful and respectful'],['Leadership','Humble, honest and wise'],['Spirit','Cheerful, confident and generous']];
-$('values').innerHTML=values.map(([b,s])=>`<div class="val reveal"><b>${b}</b><span>${s}</span></div>`).join('');
-
-/* gallery */
-const gal=[['falcon-students','Students'],['falcon-rugby-team','Rugby'],['boarding','Boarding houses'],['clubs-and-societies','Conservation club'],['falcon-college-values','Team spirit'],['academics','Learning'],['sports','Water polo'],['falcon-grounds','The grounds']];
-$('gal').innerHTML=gal.map(([f,c])=>`<figure class="wm"><img src="img/${f}.webp" alt="${c} at Falcon College"><figcaption>${c}</figcaption></figure>`).join('');
-const step=d=>{const g=$('gal');g.scrollBy({left:d*g.clientWidth*.8,behavior:reduce?'auto':'smooth'})};
-$('prev').addEventListener('click',()=>step(-1));$('next').addEventListener('click',()=>step(1));
-$('gal').addEventListener('keydown',e=>{if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
-
-/* count-up + reveal */
-const count=el=>{const n=+el.dataset.n,s=el.dataset.s||'';if(reduce){el.textContent=n+s;return}let t0;
-  const f=t=>{t0??=t;const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-(1-p)**3))+s;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;
-  el.classList.add('in');if(el.dataset.n)count(el);el.querySelectorAll('[data-w]').forEach(i=>i.style.width=i.dataset.w+'%');io.unobserve(el)}),{threshold:.2});
-document.querySelectorAll('.reveal,[data-n]').forEach(el=>io.observe(el));
-/* pupil photo protection: deterrents, not a guarantee */
-const body=document.body;let t;
-const shield=(ms)=>{body.classList.add('shield');clearTimeout(t);if(ms)t=setTimeout(()=>body.classList.remove('shield'),ms)};
-const unshield=()=>{clearTimeout(t);body.classList.remove('shield')};
-const isPhoto=e=>e.target.closest&&e.target.closest('.wm,.slides,.sport');
-document.addEventListener('contextmenu',e=>{if(isPhoto(e))e.preventDefault()});
-document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
-document.addEventListener('keydown',e=>{
-  if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey)||(e.key==='s'&&(e.metaKey&&e.shiftKey||e.ctrlKey&&e.shiftKey)))shield(3000);
-  if((e.ctrlKey||e.metaKey)&&e.key==='p'){shield(3000)}
+/* sports list with cursor-following photo */
+const list=$('#list');
+list.innerHTML=SPORTS.map(([t,src],i)=>`<button class="row" type="button" aria-expanded="false"><span class="n">${String(i+1).padStart(2,'0')}</span><span class="t">${t}</span><span class="go">View</span><span class="mob"><img src="${src}" alt="${t} at Falcon College" loading="lazy"></span></button>`).join('');
+const float=$('#float');
+float.innerHTML=SPORTS.map(([,src])=>`<img src="${src}" alt="" style="opacity:0">`).join('');
+const fimgs=[...float.children];
+let fx=innerWidth/2,fy=innerHeight/2,tx=fx,ty=fy;
+$$('.row').forEach((r,i)=>{
+  r.addEventListener('mouseenter',()=>{if(!fine)return;float.classList.add('on');fimgs.forEach((im,j)=>im.style.opacity=j===i?1:0)});
+  r.addEventListener('mouseleave',()=>float.classList.remove('on'));
+  r.addEventListener('click',()=>{if(fine)return;const o=r.getAttribute('aria-expanded')==='true';$$('.row').forEach(x=>x.setAttribute('aria-expanded','false'));r.setAttribute('aria-expanded',String(!o))});
 });
-document.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){shield(3000);navigator.clipboard&&navigator.clipboard.writeText('').catch(()=>{})}});
+addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+
+/* draggable gallery */
+const strip=$('#strip');
+strip.innerHTML=MOMENTS.map(([src,k,c])=>`<figure><div><img src="${src}" alt="${c}" loading="lazy" draggable="false"></div><figcaption><i>${k}</i>${c}</figcaption></figure>`).join('');
+let down=false,sx=0,sl=0;
+strip.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down=true;sx=e.clientX;sl=strip.scrollLeft;strip.classList.add('drag')});
+addEventListener('pointerup',()=>{down=false;strip.classList.remove('drag')});
+addEventListener('pointermove',e=>{if(down)strip.scrollLeft=sl-(e.clientX-sx)});
+strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight')strip.scrollBy({left:400,behavior:'smooth'});if(e.key==='ArrowLeft')strip.scrollBy({left:-400,behavior:'smooth'})});
+
+/* split headings into words */
+$$('.split').forEach(h=>{
+  const walk=n=>[...n.childNodes].forEach(c=>{
+    if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(' ');return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;w.append(s);f.append(w)});c.replaceWith(f)}
+    else if(c.nodeType===1&&c.tagName!=='BR')walk(c)});
+  walk(h)});
+
+/* statement lights up word by word */
+const st=$('#statement');
+{const parts=[];[...st.childNodes].forEach(c=>{if(c.nodeType===3){c.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t))parts.push(document.createTextNode(' '));else{const s=document.createElement('span');s.className='wd';s.textContent=t;parts.push(s)}})}else parts.push(c)});st.replaceChildren(...parts)}
+const stItems=[...st.querySelectorAll('.wd,.pill')];
+
+/* reveals and counters */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.classList.add('in');
+  if(el.matches('.num b')){const n=+el.dataset.n;if(reduce){el.firstChild.textContent=n}else{const t0=performance.now();const tick=t=>{const p=clamp((t-t0)/1600);el.firstChild.textContent=Math.round(n*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)}}
+  io.unobserve(el)}),{threshold:.2});
+$$('.rv,.split,.num b,#board').forEach(el=>io.observe(el));
+
+/* menu */
+const burger=$('#burger'),ov=$('#overlay');
+const setMenu=o=>{document.body.classList.toggle('menu-open',o);burger.setAttribute('aria-expanded',String(o));burger.setAttribute('aria-label',o?'Close menu':'Open menu');ov.setAttribute('aria-hidden',String(!o))};
+burger.addEventListener('click',()=>setMenu(!document.body.classList.contains('menu-open')));
+$$('.overlay a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape')setMenu(false)});
+
+/* custom cursor */
+const cur=$('.cursor');let cx=-100,cy=-100,kx=-100,ky=-100;
+if(fine){addEventListener('mousemove',e=>{cx=e.clientX;cy=e.clientY},{passive:true});
+  document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cursor]');cur.classList.toggle('big',!!t);cur.firstElementChild.textContent=t?t.dataset.cursor:''})}
+
+/* night sky inside the day section */
+const sky=$('#sky'),sctx=sky.getContext('2d');let skyStars=[];
+const sizeSky=()=>{const r=devicePixelRatio||1,w=sky.offsetWidth,h=sky.offsetHeight;sky.width=w*r;sky.height=h*r;sctx.setTransform(r,0,0,r,0,0);skyStars=Array.from({length:170},()=>({x:Math.random()*w,y:Math.random()*h*.85,r:Math.random()*1.3+.2,a:Math.random()*6}))};
+const drawSky=t=>{sctx.clearRect(0,0,sky.offsetWidth,sky.offsetHeight);sctx.fillStyle='#fff';skyStars.forEach(s=>{sctx.globalAlpha=.35+.65*Math.abs(Math.sin(t/1400+s.a));sctx.beginPath();sctx.arc(s.x,s.y,s.r,0,7);sctx.fill()});sctx.globalAlpha=1};
+
+/* colour of the sky through the day */
+const STOPS=[[0,[241,211,169]],[.2,[246,214,170]],[.4,[242,236,224]],[.6,[228,204,156]],[.8,[196,98,44]],[1,[7,13,26]]];
+const LABELS=['First light','Dawn','Morning','Afternoon','Evening','Night'];
+const skyAt=p=>{for(let i=1;i<STOPS.length;i++)if(p<=STOPS[i][0]){const a=STOPS[i-1],b=STOPS[i],t=(p-a[0])/(b[0]-a[0]);return a[1].map((v,k)=>Math.round(lerp(v,b[1][k],t)))}return STOPS[5][1]};
+
+/* elements for the frame loop */
+const hero=$('#hero'),arch=$('#arch'),aimg=arch.querySelector('img'),l1=$('.l1'),l2=$('.l2'),hmeta=$('#hmeta'),hmotto=$('#hmotto');
+const day=$('#day'),track=$('#track'),pin=$('#pin'),bar=$('#dayBar'),clock=$('#clock');
+const cbar=$('.concept'),nav=$('#nav'),cimgs=$$('#collage img');let lastY=scrollY,dayDark=false;
+const sizeDay=()=>{if(reduce){day.style.height='auto';return}day.style.height=(innerHeight+Math.max(0,track.scrollWidth-innerWidth))+'px'};
+
+const frame=t=>{
+  const vh=innerHeight,vw=innerWidth,y=scrollY;
+  /* hero arch opens */
+  const hr=hero.getBoundingClientRect();const hp=reduce?1:clamp(-hr.top/(hero.offsetHeight-vh));
+  const e=1-Math.pow(1-clamp(hp/.62),3);
+  const mob=vw<700,w0=mob?.62:.23,h0=mob?.42:.49,top0=mob?.29:.37,left0=mob?.19:.07;
+  const tI=lerp(top0*100,0,e),lI=lerp(left0*100,0,e),rI=lerp((1-left0-w0)*100,0,e),bI=lerp((1-top0-h0)*100,0,e),R=lerp(vw*w0/2,0,e);
+  arch.style.clipPath=`inset(${tI}% ${rI}% ${bI}% ${lI}% round ${R}px ${R}px 0 0)`;
+  nav.style.top=Math.max(0,cbar.offsetHeight-y)+'px';
+  aimg.style.transform=`translate(${(left0+w0/2-.5)*vw*(1-e)}px,${(top0+h0/2-.5)*vh*(1-e)}px) scale(${lerp(1.25,1.02,e)})`;
+  l1.style.transform=`translateX(${-e*18}vw)`;l2.style.transform=`translateX(${e*18}vw)`;
+  l1.style.opacity=l2.style.opacity=1-clamp(hp/.5);hmeta.style.opacity=1-clamp(hp/.2);
+  const mo=reduce?1:clamp((hp-.6)/.25);hmotto.style.opacity=mo;hmotto.classList.toggle('on',mo>.5);
+  hmotto.style.transform=`translateY(${(1-mo)*30}px)`;
+  /* statement */
+  const sr=st.getBoundingClientRect();const lit=Math.round(clamp((vh*.85-sr.top)/(sr.height+vh*.25))*stItems.length);
+  stItems.forEach((w,i)=>w.classList.toggle('lit',reduce||i<lit));
+  /* day: horizontal track and sky colour */
+  const dr=day.getBoundingClientRect();
+  if(!reduce){const dp=clamp(-dr.top/(day.offsetHeight-vh));
+    track.style.transform=`translateX(${-dp*Math.max(0,track.scrollWidth-vw)}px)`;
+    const bg=skyAt(dp);dayDark=dp>.72;pin.style.background=`rgb(${bg})`;pin.style.color=dayDark?'#fff':'var(--ink)';pin.style.setProperty('--frame',`rgb(${bg})`);
+    bar.style.transform=`scaleX(${dp})`;clock.textContent=LABELS[Math.min(5,Math.round(dp*5))];
+    sky.style.opacity=clamp((dp-.78)/.2);if(dp>.75&&dr.top<vh&&dr.bottom>0)drawSky(t)}
+  /* collage parallax */
+  cimgs.forEach(im=>{const r=im.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;im.style.transform=`translateY(${(r.top+r.height/2-vh/2)*+im.dataset.speed}px)`});
+  /* nav colour follows what is under it */
+  const inHeroDark=hr.bottom>60&&hp>.5,inDayDark=dr.top<=60&&dr.bottom>60&&dayDark;
+  const probe=document.elementFromPoint(vw/2,60);
+  const dark=document.body.classList.contains('menu-open')||inHeroDark||inDayDark||!!(probe&&probe.closest('.sport,.astra,footer'));
+  nav.classList.toggle('dark',dark);nav.classList.toggle('solid',y>40&&hr.bottom<=0);
+  if(y>lastY+4&&y>500&&!document.body.classList.contains('menu-open'))nav.classList.add('down');else if(y<lastY-4)nav.classList.remove('down');lastY=y;
+  /* followers */
+  fx=lerp(fx,tx,.14);fy=lerp(fy,ty,.14);float.style.left=fx+'px';float.style.top=fy+'px';
+  kx=lerp(kx,cx,.25);ky=lerp(ky,cy,.25);cur.style.transform=`translate(${kx}px,${ky}px)`;
+  requestAnimationFrame(frame)};
+
+/* finale: 94 gold stars, constellations follow the pointer */
+const cv=$('#stars'),ctx=cv.getContext('2d');let stars=[],gold=[],W=0,H=0,mx=-999,my=-999,smx=0,smy=0,inView=false;
+const sizeStars=()=>{const r=devicePixelRatio||1;W=cv.offsetWidth;H=cv.offsetHeight;cv.width=W*r;cv.height=H*r;ctx.setTransform(r,0,0,r,0,0);
+  stars=Array.from({length:Math.round(W*H/4200)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.1+.2,d:Math.random()*.6+.2,a:Math.random()*6}));
+  gold=Array.from({length:94},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.4+1.4,d:Math.random()*.5+.6,a:Math.random()*6}))};
+const sec=$('#apply');
+sec.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top});
+sec.addEventListener('pointerleave',()=>{mx=my=-999});
+new IntersectionObserver(es=>{inView=es[0].isIntersecting}).observe(sec);
+const drawStars=t=>{
+  if(inView||reduce){ctx.clearRect(0,0,W,H);smx=lerp(smx,mx>-999?mx-W/2:0,.05);smy=lerp(smy,my>-999?my-H/2:0,.05);
+    const pos=s=>[s.x-smx*s.d*.04,s.y-smy*s.d*.04];
+    ctx.fillStyle='#fff';
+    stars.forEach(s=>{const[x,y]=pos(s);ctx.globalAlpha=.25+.55*Math.abs(Math.sin(t/1600+s.a));ctx.beginPath();ctx.arc(x,y,s.r,0,7);ctx.fill()});
+    const near=[];
+    gold.forEach(s=>{const[x,y]=pos(s);const dist=Math.hypot(x-mx,y-my),boost=clamp(1-dist/220),rr=s.r*(W<700?3.2:6)+boost*14;
+      ctx.globalAlpha=.65+.35*Math.abs(Math.sin(t/1200+s.a));
+      const g=ctx.createRadialGradient(x,y,0,x,y,rr);g.addColorStop(0,'rgba(240,199,112,.85)');g.addColorStop(1,'rgba(240,199,112,0)');ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,rr,0,7);ctx.fill();
+      ctx.globalAlpha=1;ctx.fillStyle='#f6d58c';ctx.beginPath();ctx.arc(x,y,s.r+boost*1.5,0,7);ctx.fill();
+      if(dist<200)near.push([x,y,dist])});
+    near.sort((a,b)=>a[2]-b[2]);ctx.strokeStyle='rgba(240,199,112,.5)';ctx.lineWidth=.8;
+    for(let i=0;i<near.length-1&&i<7;i++){ctx.globalAlpha=1-i/8;ctx.beginPath();ctx.moveTo(near[i][0],near[i][1]);ctx.lineTo(near[i+1][0],near[i+1][1]);ctx.stroke()}
+    ctx.globalAlpha=1}
+  if(!reduce)requestAnimationFrame(drawStars)};
+
+const resize=()=>{sizeDay();sizeSky();sizeStars();if(reduce)drawStars(0)};
+addEventListener('resize',resize);addEventListener('load',resize);
+if(reduce){track.style.flexWrap='wrap';track.style.rowGap='60px';track.style.padding='40px var(--pad) 80px';pin.style.position='static';pin.style.height='auto'}
+resize();
+requestAnimationFrame(frame);if(!reduce)requestAnimationFrame(drawStars);
+
+/* pupil photo protection: deterrents, not a guarantee */
+const body=document.body;let st2;
+const shield=ms=>{body.classList.add('shield');clearTimeout(st2);if(ms)st2=setTimeout(()=>body.classList.remove('shield'),ms)};
+const unshield=()=>{clearTimeout(st2);body.classList.remove('shield')};
+document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG'||e.target.closest('.arch,.strip,.collage,.ph,.float'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});
+addEventListener('keydown',e=>{if(e.key==='PrintScreen'||(e.metaKey&&e.shiftKey)||((e.ctrlKey||e.metaKey)&&e.key==='p'))shield(3000)});
+addEventListener('keyup',e=>{if(e.key==='PrintScreen'){shield(3000);navigator.clipboard&&navigator.clipboard.writeText('').catch(()=>{})}});
 document.addEventListener('visibilitychange',()=>document.hidden?shield():unshield());
-addEventListener('blur',()=>shield());
-addEventListener('focus',unshield);
+addEventListener('blur',()=>shield());addEventListener('focus',unshield);
 addEventListener('beforeprint',()=>shield());addEventListener('afterprint',unshield);
-}
+})();
 </script>
 </body>
 </html>
