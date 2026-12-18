@@ -10,6 +10,15 @@ from content import (SITE, EMAIL, NAME, TITLE, SERVICES, ARTICLES, WORK, IMAGES,
 import os
 if os.environ.get('GIA_PREVIEW'):
     GIA_AWARDED = True
+MUMBAI_ESSAY = (
+    "Studying for my GIA diploma in Mumbai changed how I think about value. Mumbai is the centre of the world's diamond cutting and polishing, and that is where much of a diamond's value is added. "
+    "Seeing the skill of the artisans there at first hand gave me a real understanding and appreciation of value addition, and of what could be brought to the African continent, where so many of the world's diamonds are mined. "
+    "I now advise companies on that question: how more of the value can be created, and kept, at origin."
+) if (GIA_AWARDED or os.environ.get('GIA_PREVIEW')) else (
+    "I am studying for my GIA diploma in Mumbai, the centre of the world's diamond cutting and polishing, and where much of a diamond's value is added. "
+    "Seeing the skill of the artisans here at first hand is giving me a real understanding and appreciation of value addition, and of what could be brought to the African continent, where so many of the world's diamonds are mined. "
+    "It is the question I advise companies on: how more of the value can be created, and kept, at origin."
+)
 if GIA_AWARDED:
     SECTORS = SECTORS[:3] + ['Diamonds and fine jewellery'] + SECTORS[3:]
 import portfolio as pf
@@ -431,6 +440,8 @@ def about():
       <p>My interest in luxury has never been confined to its surface. What draws me is its architecture: how perception, scarcity, craft, price and access are arranged so that something is understood as exceptional and valued accordingly. To a client, luxury is ease, the feeling that every detail has been considered. Behind that ease sits a series of deliberate commercial decisions. That is where my work begins.</p>
       <h2>Origin and value</h2>
       <p>I am particularly concerned with the relationship between origin and value. African raw materials, techniques and cultural ideas underpin some of the world's most valued goods and experiences, yet much of that value is realised elsewhere. Provenance is now a popular word, but few businesses know how to express it, and fewer still how to own it. It has to be defined first, then shown consistently and protected.</p>
+      <h2>Where value is added</h2>
+      <p>{MUMBAI_ESSAY}</p>
       <h2>African enterprise, in its own right</h2>
       <p>I believe African businesses, destinations and institutions can build distinctive positions in international markets on their own terms, rather than following someone else's rule book. A brand and its region can become known for something specific, the way some destinations are known around the world for a single experience. They can go further than they expect.</p>
       <h2>Beyond conventional metrics</h2>
@@ -446,7 +457,7 @@ def about():
     <div><span class="label">Background</span><h2>Training and experience.</h2></div>
     <div class="measure">
       <p>I hold a BA (Hons) in Luxury Brand Management from Regent's University London, and my professional background is in luxury brand management. My approach to clients has been shaped by years of looking after premium clients in London: understanding what they choose, what they return for and what they recommend. My background spans the United Kingdom and Southern Africa.</p>
-      <p>{'I hold the Graduate Diamonds Diploma from the Gemological Institute of America (GIA), which I completed at its Mumbai campus.' if GIA_AWARDED else 'I am now in Mumbai for eight weeks, completing the Graduate Diamonds Diploma at the Gemological Institute of America (GIA).'} Diamonds are one of the clearest examples of the question at the heart of my work: how value is created and recognised at origin, and who captures it along the way.</p>
+      <p>{'I hold the Graduate Diamonds Diploma from the Gemological Institute of America (GIA), which I completed at its Mumbai campus.' if GIA_AWARDED else 'I am now in Mumbai for eight weeks, completing the Graduate Diamonds Diploma at the Gemological Institute of America (GIA).'} Mumbai is the centre of the world's diamond cutting and polishing, which is why I chose to study there.</p>
       <p>I am also studying for the Masters in Management at London Business School, which brings the discipline of general management and strategy to my work with founders and institutions.</p>
       <dl class="facts">
         <div><dt>Education</dt><dd>BA (Hons) Luxury Brand Management, Regent's University London<br>Graduate Diamonds Diploma, Gemological Institute of America (GIA), Mumbai Campus{(', ' + GIA_YEAR) if GIA_AWARDED else ' (in progress)'}<br>Masters in Management, London Business School (in progress)</dd></div>
