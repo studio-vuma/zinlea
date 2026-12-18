@@ -10,6 +10,21 @@ TITLE = "Founder & Principal Luxury Brand Advisor"
 GIA_AWARDED = False
 GIA_YEAR = "2027"
 
+# Speaking videos. Paste the Vimeo ID (the number in the video's link) next to each one,
+# then run build.py. A video with no ID stays hidden, so nothing looks unfinished.
+VIDEOS = {
+    "welcome": None,          # homepage
+    "about": None,            # About page
+    "mumbai": None,           # About page, beside "Where value is added"
+    "brand-strategy": None,
+    "market-entry": None,
+    "provenance": None,
+    "commercial-development": None,
+    "institutions-destinations": None,
+    "research-intelligence": None,
+    "acquisition-research": None,
+}
+
 CLIENTS = [
     "Founders and owners",
     "CEOs and executive leadership",

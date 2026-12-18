@@ -6,7 +6,7 @@ Pages are written to ../site as folder/index.html so URLs stay clean.
 import html, json, pathlib, shutil, sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from content import (SITE, EMAIL, NAME, TITLE, SERVICES, ARTICLES, WORK, IMAGES, CLIENTS, SECTORS, GIA_AWARDED, GIA_YEAR)
+from content import (SITE, EMAIL, NAME, TITLE, SERVICES, ARTICLES, WORK, IMAGES, CLIENTS, SECTORS, GIA_AWARDED, GIA_YEAR, VIDEOS)
 import os
 if os.environ.get('GIA_PREVIEW'):
     GIA_AWARDED = True
@@ -52,6 +52,15 @@ def portrait(kind, sizes, lazy=True, alt=f"Portrait of {NAME}"):
     base = f"/img/zv-portrait-{kind}"
     return (f'<picture><source type="image/webp" srcset="{base}-{small}.webp {small}w, {base}-{large}.webp {large}w" sizes="{sizes}">'
             f'<img src="{base}-{large}.jpg" srcset="{base}-{small}.jpg {small}w, {base}-{large}.jpg {large}w" sizes="{sizes}" alt="{e(alt)}" width="{w}" height="{h}"{load}></picture>')
+
+
+def video(key, title, cls=""):
+    """Vimeo player for a speaking video; empty until VIDEOS[key] has an ID."""
+    vid = VIDEOS.get(key)
+    if not vid:
+        return ""
+    return (f'<figure class="video {cls}"><div class="video-frame"><iframe src="https://player.vimeo.com/video/{vid}?dnt=1&amp;title=0&amp;byline=0&amp;portrait=0" '
+            f'title="{e(title)}" loading="lazy" allow="fullscreen; picture-in-picture" allowfullscreen></iframe></div></figure>')
 
 
 def credit(name):
@@ -187,7 +196,7 @@ def crumbs(*items):
 def home():
     tiles = "".join(f'''<a class="tile" href="/advisory/{s["slug"]}/"><img src="/img/{s["image"]}-800.jpg" alt="" loading="lazy" decoding="async"><span class="in"><span class="n">{s["num"]}</span><h3>{e(s["short"])}</h3>{('<span class="reserved">Reserved</span>' if s.get("reserved") else '')}</span></a>''' for s in SERVICES) + f'''<a class="tile more" href="/advisory/"><div><span>How I work with clients</span><i aria-hidden="true">&rarr;</i></div></a>'''
     idx = "".join(f'''<a href="/advisory/{s["slug"]}/"><span class="num">{s["num"]}</span><h3>{e(s["title"])}{('<span class="reserved">Reserved</span>' if s.get("reserved") else '')}</h3><p>{e(s["positioning"])}</p><span class="go" aria-hidden="true">&rarr;</span></a>''' for s in SERVICES)
-    teasers = "".join(f'''<a class="teaser reveal" href="/perspectives/{a["slug"]}/"><div class="img">{pic(a["image"], "", "(min-width: 900px) 30vw, 100vw")}</div><span class="label">{e(a["kind"])}</span><h3>{e(a["title"])}</h3><p>{e(a["standfirst"])}</p></a>''' for a in ARTICLES)
+    teasers = "".join(f'''<a class="teaser reveal" href="/perspectives/{a["slug"]}/"><div class="img">{pic(a["image"], "", "(min-width: 900px) 30vw, 100vw")}</div><span class="label">{e(a["kind"])}</span><h3>{e(a["title"])}</h3></a>''' for a in ARTICLES)
     sectors = "".join(f"<li>{e(x)}</li>" for x in SECTORS)
     clients = "".join(f"<li>{e(x)}</li>" for x in CLIENTS)
     body = f"""<section class="hero">
@@ -207,21 +216,16 @@ def home():
     <div class="split reveal">
       <div><span class="label">The practice</span><h2>Senior counsel, given personally.</h2></div>
       <div class="body">
-        <p class="lede">My advisory practice sits where luxury brand strategy, commercial intelligence and African market knowledge meet.</p>
-        <p>I advise founders, executives, investors and public institutions on how brands, businesses and places are positioned, valued and developed in international markets. Every engagement is led by me. Clients work directly with the person developing the thinking, from the first conversation to the final recommendation.</p>
+        <p class="lede">Luxury brand strategy, commercial intelligence and African market knowledge, led by me from the first conversation to the final recommendation.</p>
       </div>
     </div>
-    <div class="triad reveal">
-      <div><h3>Where markets are</h3><p>A grounded understanding of buyers, competitors, commercial conditions and institutions as they stand today.</p></div>
-      <div><h3>Where they are going</h3><p>Disciplined attention to emerging behaviours, structural change and opportunities others have not yet recognised.</p></div>
-      <div><h3>What comes next</h3><p>Positioning and strategic choices made early enough to create lasting advantage.</p></div>
-    </div>
+    {video("welcome", f"A welcome from {NAME}", "reveal")}
   </div>
 </section>
 
 <section class="section on-paper">
   <div class="wrap">
-    <div class="section-head reveal"><span class="label">Areas of advisory</span><h2>Seven disciplines, shaped around each engagement.</h2><p class="muted">Clients engage me in one discipline or across several. The scope is developed around the circumstances, not chosen from a menu.</p></div>
+    <div class="section-head reveal"><span class="label">Areas of advisory</span><h2>Seven disciplines, shaped around each engagement.</h2></div>
     <nav class="tiles reveal" aria-label="Advisory disciplines">{tiles}</nav>
   </div>
 </section>
@@ -235,7 +239,6 @@ def home():
       <p class="role">{TITLE_H}</p>
       <div class="body">
         <p>I am an independent advisor working where luxury, strategy and African enterprise meet. My background is in luxury brand management{', and I hold the Graduate Diamonds Diploma from the Gemological Institute of America (GIA)' if GIA_AWARDED else ''}. My perspective spans the United Kingdom and Southern Africa.</p>
-        <p>I take on a limited number of engagements at a time. You deal with me directly: I lead the thinking, direct the research and remain your point of contact throughout.</p>
       </div>
       <div class="actions"><a class="btn" href="/about/">About Zinzile {arrow()}</a></div>
     </div>
@@ -255,7 +258,6 @@ def home():
   <div class="wrap reveal">
     <span class="label">Perspective &middot; Positioning</span>
     <h2>The most valuable position is a specific one.</h2>
-    <p>Why brands, destinations and sectors should become known for one thing, and how African businesses can build that position in their own right.</p>
     <a class="btn" href="/perspectives/known-for-something/">Read the perspective {arrow()}</a>
   </div>
 </section>
@@ -273,8 +275,7 @@ def home():
     <div class="split reveal">
       <div><span class="label">Perspective</span><h2>A pan-African and international view.</h2></div>
       <div class="body">
-        <p class="lede">My perspective is pan-African and global.</p>
-        <p>I am interested in the relationship between African commercial opportunity and international markets, in both directions: African producers, brands and destinations building positions in Europe, the Gulf and North America, and international brands, investors and organisations considering African markets.</p>
+        <p class="lede">African businesses building positions in Europe, the Gulf and North America, and international businesses looking at Africa.</p>
       </div>
     </div>
     <div class="cols reveal">
@@ -298,7 +299,7 @@ def advisory():
         areas = "".join(f"<li>{e(a)}</li>" for a in s["areas"][:6])
         discs += f"""<article class="disc reveal" id="{s['slug']}">
       <div><span class="label">{s['num']}</span><h2>{e(s['title'])}</h2>{('<p class="reserved-note">' + e(s['reserved']) + '</p>') if s.get('reserved') else ''}</div>
-      <div><p class="pos">{e(s['positioning'])}</p><p style="margin-top:14px">{e(s['summary'])}</p><ul class="areas">{areas}</ul><a class="link" href="/advisory/{s['slug']}/">Explore {e(s['short'])} {arrow()}</a></div>
+      <div><p class="pos">{e(s['positioning'])}</p><a class="link" style="margin-top:18px" href="/advisory/{s['slug']}/">Explore {e(s['short'])} {arrow()}</a></div>
     </article>"""
     clients = "".join(f"<li>{e(x)}</li>" for x in CLIENTS)
     sectors = "".join(f"<li>{e(x)}</li>" for x in SECTORS)
@@ -306,7 +307,7 @@ def advisory():
   <div class="wrap">
     <span class="label">Advisory</span>
     <h1>Strategic counsel across brand, market and origin.</h1>
-    <p class="lede">I advise founders, executives and institutions on how brands, businesses and places are positioned, valued and developed in international markets, with particular depth in African markets and their relationship to global ones.</p>
+    <p class="lede">How brands, businesses and places are positioned, valued and developed in international markets, with particular depth in Africa.</p>
     <div class="principal">{portrait("1x1", "88px", lazy=False)}<div><p><strong>{NAME}</strong> <span class="role">&middot; {TITLE_H}</span></p><p class="muted">Every engagement is led by me. You work with me directly, from the first conversation to the final recommendation. <a href="/about/">About Zinzile</a></p></div></div>
   </div>
 </section>
@@ -319,29 +320,19 @@ def advisory():
   <div class="wrap split reveal">
     <div><span class="label">Scope</span><h2>Disciplines, not packages.</h2></div>
     <div class="body">
-      <p class="lede">These disciplines describe the areas in which I advise. They are not fixed products.</p>
-      <p>Many engagements draw on two or three. A decision about entering a market may depend on positioning and provenance; a destination strategy may need research before anything else. We agree the scope together, once I understand the question you are trying to answer, and it is set out in a written proposal before any work begins.</p>
+      <p class="lede">Many engagements draw on two or three. We agree the scope together, in a written proposal, before any work begins.</p>
     </div>
   </div>
 </section>
 
 <section class="section on-navy" id="approach">
   <div class="wrap">
-    <div class="section-head reveal"><span class="label">How I work</span><h2>We work on the problem together.</h2><p class="lede">Clients do not hand me a brief and wait for a report. The most useful strategy comes from combining what you know about your business with an independent view from outside it.</p></div>
+    <div class="section-head reveal"><span class="label">How I work</span><h2>We work on the problem together.</h2><p class="lede">Your knowledge of the business, combined with an independent view from outside it.</p></div>
     <div class="bring reveal">
-      <div><h3>What you bring</h3><p>Knowledge of the business, its ambitions and its operating realities, and the commercial objectives and constraints any recommendation must respect.</p></div>
-      <div><h3>What I bring</h3><p>Independent research and market intelligence, critical analysis, an external perspective, and an understanding of how luxury and international markets work.</p></div>
-      <div><h3>What we do together</h3><p>Examine the problem, challenge assumptions, weigh the alternatives and arrive at a strategic direction you can act on with confidence.</p></div>
+      <div><h3>What you bring</h3><p>The business, its ambitions and its constraints.</p></div>
+      <div><h3>What I bring</h3><p>Research, an outside view and knowledge of luxury and international markets.</p></div>
+      <div><h3>What we do together</h3><p>Test the assumptions and agree a direction you can act on.</p></div>
     </div>
-    <ul class="together reveal">
-      <li>Direct engagement with me throughout</li>
-      <li>A clear understanding of your objectives and circumstances</li>
-      <li>Perspectives developed together, with assumptions tested openly</li>
-      <li>Independent research and critical analysis</li>
-      <li>Careful consideration of commercial implications</li>
-      <li>Clear strategic recommendations and direction</li>
-      <li>Continued advisory support where it is useful</li>
-    </ul>
   </div>
 </section>
 
@@ -377,20 +368,13 @@ def service(i, s):
   </div>
 </section>
 
-<div class="wrap"><figure class="svc-figure">{pic(s['image'], IMAGES[s['image']]['caption'], "(min-width: 1240px) 1128px, 100vw", lazy=False)}<figcaption>{credit(s['image'])}</figcaption></figure></div>
+<div class="wrap">{video(s['slug'], f"{NAME} on {s['title']}", "svc-video") or f'<figure class="svc-figure">{pic(s["image"], IMAGES[s["image"]]["caption"], "(min-width: 1240px) 1128px, 100vw", lazy=False)}<figcaption>{credit(s["image"])}</figcaption></figure>'}</div>
 
 <section class="section">
-  <div class="wrap svc-body">
-    <div>
-      <div class="block reveal"><span class="label">The strategic challenge</span><h2>{e(s['challenge_head'])}</h2>{chall}</div>
-      <div class="block reveal"><span class="label">The questions it addresses</span><ul class="questions" style="margin-top:18px">{qs}</ul></div>
-      <div class="block reveal"><span class="label">My advisory contribution</span><h2>How I work on it.</h2>{contrib}</div>
-      <div class="block reveal"><span class="label">Areas of advisory</span><ul class="areas-list" style="margin-top:18px">{areas}</ul></div>
-    </div>
-    <aside class="svc-aside">
-      <div class="aside-box"><h2>Relevant to</h2><ul>{rel}</ul></div>
-      <div class="aside-box"><h2>Led personally</h2><p style="font-size:16px">Every engagement is led by {NAME}. Scope is agreed around your circumstances and may draw on more than one discipline.</p><p style="margin-top:14px"><a class="link" href="/advisory/#approach">How I work {arrow()}</a></p></div>
-    </aside>
+  <div class="wrap svc-lean">
+    <div class="reveal"><span class="label">The questions it answers</span><ul class="questions" style="margin-top:18px">{qs}</ul></div>
+    <div class="reveal"><span class="label">Who it is for</span><ul class="ruled-list" style="margin-top:18px">{rel}</ul></div>
+    <div class="reveal svc-how"><span class="label">How I work on it</span><p>{e(s['contribution'][0])}</p></div>
   </div>
 </section>
 
@@ -398,7 +382,7 @@ def service(i, s):
   <div class="wrap reveal"><span class="label">The value of the engagement</span><p class="value">{e(s['value'])}</p></div>
 </section>
 
-{invite(text="An initial conversation to explore your objectives, understand the nature of the challenge and establish whether there is a basis for working together.", area=s['slug'], navy=True)}
+{invite(text="A free 30-minute conversation to understand what you need.", area=s['slug'], navy=True)}
 
 <section class="section">
   <div class="wrap">
@@ -431,32 +415,33 @@ def about():
   </div>
 </section>
 
+{('<div class="wrap" style="margin-bottom:clamp(48px,6vw,88px)">' + video("about", f"{NAME} on her work") + '</div>') if VIDEOS.get("about") else ''}
 <section class="section" style="border-top:1px solid var(--line)">
   <div class="wrap">
   <div class="section-head reveal"><span class="label">Perspective</span><h2>What I believe, and why it shapes the work.</h2></div>
   <article class="belief reveal">
     <figure class="belief-fig">{pic("cape-town-edition", IMAGES["cape-town-edition"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("cape-town-edition")}</figcaption></figure>
-    <div class="belief-text"><h3>Luxury as commercial architecture</h3><p>My interest in luxury has never been confined to its surface. What draws me is its architecture: how perception, scarcity, craft, price and access are arranged so that something is understood as exceptional and valued accordingly. To a client, luxury is ease, the feeling that every detail has been considered. Behind that ease sits a series of deliberate commercial decisions. That is where my work begins.</p></div>
+    <div class="belief-text"><h3>Luxury as commercial architecture</h3><p>To a client, luxury is ease. Behind that ease sit deliberate decisions about perception, craft, scarcity and price. That is where my work begins.</p></div>
   </article>
   <article class="belief reveal">
     <figure class="belief-fig">{pic("basket-weaving", IMAGES["basket-weaving"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("basket-weaving")}</figcaption></figure>
-    <div class="belief-text"><h3>Origin and value</h3><p>I am particularly concerned with the relationship between origin and value. African raw materials, techniques and cultural ideas underpin some of the world's most valued goods and experiences, yet much of that value is realised elsewhere. Provenance is now a popular word, but few businesses know how to express it, and fewer still how to own it. It has to be defined first, then shown consistently and protected.</p></div>
+    <div class="belief-text"><h3>Origin and value</h3><p>African materials, techniques and ideas sit behind some of the world's most valued goods, yet much of that value is realised elsewhere. Provenance has to be defined, shown consistently and protected.</p></div>
   </article>
   <article class="belief reveal">
-    <figure class="belief-fig">{pic("diamond-polishing", IMAGES["diamond-polishing"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("diamond-polishing")}</figcaption></figure>
+    {video("mumbai", f"{NAME} in Mumbai", "belief-fig") or ''}<figure class="belief-fig"{' hidden' if VIDEOS.get("mumbai") else ''}>{pic("diamond-polishing", IMAGES["diamond-polishing"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("diamond-polishing")}</figcaption></figure>
     <div class="belief-text"><h3>Where value is added</h3><p>{MUMBAI_ESSAY}</p></div>
   </article>
   <article class="belief reveal">
     <figure class="belief-fig">{pic("kigali-convention", IMAGES["kigali-convention"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("kigali-convention")}</figcaption></figure>
-    <div class="belief-text"><h3>African enterprise, in its own right</h3><p>I believe African businesses, destinations and institutions can build distinctive positions in international markets on their own terms, rather than following someone else's rule book. A brand and its region can become known for something specific, the way some destinations are known around the world for a single experience. They can go further than they expect.</p></div>
+    <div class="belief-text"><h3>African enterprise, in its own right</h3><p>African businesses, destinations and institutions can build distinctive positions on their own terms, and go further than they expect.</p></div>
   </article>
   <article class="belief reveal">
     <figure class="belief-fig">{pic("nairobi", IMAGES["nairobi"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("nairobi")}</figcaption></figure>
-    <div class="belief-text"><h3>Beyond conventional metrics</h3><p>Markets are not fully described by their size. I look at the competitive landscape, the behaviour of buyers, the commercial and institutional conditions, and above all at what is beginning to change. The aim is to help clients understand where markets are, anticipate where they are going and position themselves for what comes next.</p></div>
+    <div class="belief-text"><h3>Beyond conventional metrics</h3><p>Market size is not a strategy. I look at what is beginning to change, so clients can position themselves for what comes next.</p></div>
   </article>
   <article class="belief reveal">
     <figure class="belief-fig">{pic("bosjes-chapel", IMAGES["bosjes-chapel"]["caption"], "(min-width: 900px) 40vw, 92vw")}<figcaption>{credit("bosjes-chapel")}</figcaption></figure>
-    <div class="belief-text"><h3>An independent practice</h3><p>My practice is deliberately personal. Clients work with me directly, from the first conversation onwards. I take on a limited number of engagements at a time so that each receives senior attention. Every client is treated as a luxury client, and receives the same care I help them give their own customers.</p></div>
+    <div class="belief-text"><h3>An independent practice</h3><p>Clients work with me directly. I take on a few engagements at a time, so each one receives my full attention.</p></div>
   </article>
   </div>
 </section>
@@ -466,9 +451,9 @@ def about():
   <div class="wrap split">
     <div><span class="label">Background</span><h2>Training and experience.</h2></div>
     <div class="measure">
-      <p>I hold a BA (Hons) in Luxury Brand Management from Regent's University London, and my professional background is in luxury brand management. My approach to clients has been shaped by years of looking after premium clients: understanding what they choose, what they return for and what they recommend. My background spans the United Kingdom and Southern Africa.</p>
+      <p>I hold a BA (Hons) in Luxury Brand Management from Regent's University London. Years of looking after premium clients taught me what they choose, return for and recommend. My background spans the United Kingdom and Southern Africa.</p>
       <p>{'I hold the Graduate Diamonds Diploma from the Gemological Institute of America (GIA), which I completed at its Mumbai campus.' if GIA_AWARDED else 'I am now in Mumbai for eight weeks, completing the Graduate Diamonds Diploma at the Gemological Institute of America (GIA).'} Mumbai is the centre of the world's diamond cutting and polishing, which is why I chose to study there.</p>
-      <p>I am also studying for the Masters in Management at London Business School, which brings the discipline of general management and strategy to my work with founders and institutions.</p>
+      <p>I am also studying for the Masters in Management at London Business School.</p>
       <dl class="facts">
         <div><dt>Education</dt><dd>BA (Hons) Luxury Brand Management, Regent's University London<br>Graduate Diamonds Diploma, Gemological Institute of America (GIA), Mumbai Campus{(', ' + GIA_YEAR) if GIA_AWARDED else ' (in progress)'}<br>Masters in Management, London Business School (expected 2028)</dd></div>
         <div><dt>Base</dt><dd>United Kingdom, working internationally</dd></div>
