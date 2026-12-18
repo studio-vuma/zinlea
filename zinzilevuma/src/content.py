@@ -5,6 +5,11 @@ EMAIL = "enquiries@zinzilevuma.com"
 NAME = "Zinzile Vuma"
 TITLE = "Founder & Principal Luxury Brand Advisor"
 
+# Credentials. When the GIA diploma is awarded, set GIA_AWARDED = True and GIA_YEAR,
+# then run build.py: every page switches to the completed wording.
+GIA_AWARDED = False
+GIA_YEAR = "2027"
+
 CLIENTS = [
     "Founders and owners",
     "CEOs and executive leadership",
