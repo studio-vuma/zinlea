@@ -109,7 +109,7 @@ def page(path, title, desc, body, section=None, schema=None, noindex=False, og_t
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <div class="wrap bar">
-    <a class="wordmark" href="/" aria-label="{NAME}, home"><span class="n">{NAME}</span><span class="t">Private Advisory &middot; London</span></a>
+    <a class="wordmark" href="/" aria-label="{NAME}, home"><span class="n">{NAME}</span><span class="t">Private Advisory</span></a>
     <nav class="nav" aria-label="Main">{nav}<a class="btn" href="/enquire/">Request a consultation</a></nav>
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav">Menu</button>
   </div>
@@ -127,7 +127,7 @@ def page(path, title, desc, body, section=None, schema=None, noindex=False, og_t
       </div>
       <div><h2>Advisory</h2><ul>{adv}</ul></div>
       <div><h2>Practice</h2><ul><li><a href="/about/">About</a></li><li><a href="/perspectives/">Perspectives</a></li><li><a href="/enquire/">Request a consultation</a></li></ul></div>
-      <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li style="color:var(--on-navy-muted)">London, working internationally</li></ul></div>
+      <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li style="color:var(--on-navy-muted)">Working internationally</li></ul></div>
     </div>
     <div class="foot-base"><span>&copy; {YEAR} {NAME}</span><a href="/privacy/">Privacy</a><a href="/credits/">Photography credits</a></div>
   </div>
@@ -163,8 +163,7 @@ def invite(title="Request a private consultation", text=None, area=None, navy=Fa
 # ---------------------------------------------------------------- schema
 PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": NAME, "jobTitle": TITLE,
           "image": SITE + "/img/zv-portrait-4x5-1040.jpg", "url": SITE + "/about/", "email": "mailto:" + EMAIL,
-          "workLocation": {"@type": "Place", "name": "London, United Kingdom"},
-          "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Regent's University London"}] + ([{"@type": "EducationalOrganization", "name": "Gemological Institute of America (GIA)"}] if GIA_AWARDED else []),
+                    "alumniOf": [{"@type": "CollegeOrUniversity", "name": "Regent's University London"}] + ([{"@type": "EducationalOrganization", "name": "Gemological Institute of America (GIA)"}] if GIA_AWARDED else []),
           "affiliation": [{"@type": "CollegeOrUniversity", "name": "London Business School"}] + ([] if GIA_AWARDED else [{"@type": "EducationalOrganization", "name": "Gemological Institute of America (GIA)"}]),
           "hasCredential": ([{"@type": "EducationalOccupationalCredential", "name": "Graduate Diamonds Diploma", "credentialCategory": "diploma", "recognizedBy": {"@type": "EducationalOrganization", "name": "Gemological Institute of America (GIA)"}}] if GIA_AWARDED else []),
           "knowsAbout": ["Luxury brand strategy", "International market entry", "Provenance and origin-led value creation",
@@ -199,7 +198,7 @@ def home():
       <p class="lede">I work directly with founders, executives and institutions to navigate complex markets, develop distinctive positioning and identify opportunities for long-term commercial value.</p>
       <div class="actions"><a class="btn" href="/advisory/">Explore the advisory {arrow()}</a><a class="link" href="/about/">Meet Zinzile {arrow()}</a></div>
     </div>
-    <figure class="portrait">{portrait("4x5", "(min-width: 900px) 34vw, 90vw", lazy=False)}<figcaption><strong>{NAME}</strong>{TITLE_H}, London</figcaption></figure>
+    <figure class="portrait">{portrait("4x5", "(min-width: 900px) 34vw, 90vw", lazy=False)}<figcaption><strong>{NAME}</strong>{TITLE_H}</figcaption></figure>
   </div>
 </section>
 
@@ -272,9 +271,9 @@ def home():
 <section class="section">
   <div class="wrap">
     <div class="split reveal">
-      <div><span class="label">Perspective</span><h2>From London, with a pan-African and international view.</h2></div>
+      <div><span class="label">Perspective</span><h2>A pan-African and international view.</h2></div>
       <div class="body">
-        <p class="lede">London is the base of the practice. Its perspective is pan-African and global.</p>
+        <p class="lede">My perspective is pan-African and global.</p>
         <p>I am interested in the relationship between African commercial opportunity and international markets, in both directions: African producers, brands and destinations building positions in Europe, the Gulf and North America, and international brands, investors and organisations considering African markets.</p>
       </div>
     </div>
@@ -287,7 +286,7 @@ def home():
 
 {invite(navy=True)}"""
     desc = "Independent luxury and strategic advisory. Zinzile Vuma works directly with founders, executives and institutions on positioning, international markets, provenance and strategic foresight."
-    write("/", page("/", f"{NAME} | Luxury and Strategic Advisory, London", desc, body,
+    write("/", page("/", f"{NAME} | Luxury and Strategic Advisory", desc, body,
                     schema=[{"@context": "https://schema.org", "@graph": [PERSON, ORG,
                              {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": NAME, "inLanguage": "en-GB"}]}]))
 
@@ -425,7 +424,7 @@ def about():
       <span class="label">About</span>
       <h1>{NAME}</h1>
       <p class="lede" style="font-family:var(--sans);font-size:16px;color:var(--gold-text);margin-top:14px">{TITLE_H}</p>
-      <p class="lede">I am an independent advisor working where luxury, strategy and African enterprise meet. Based in London, I work directly with founders, executives and institutions on how brands, businesses and places are positioned, valued and developed in international markets.</p>
+      <p class="lede">I am an independent advisor working where luxury, strategy and African enterprise meet. I work directly with founders, executives and institutions on how brands, businesses and places are positioned, valued and developed in international markets.</p>
       <div class="actions"><a class="btn" href="/enquire/">Request a consultation {arrow()}</a><a class="link" href="/advisory/">The advisory {arrow()}</a></div>
     </div>
     <figure>{portrait("3x4", "(min-width: 900px) 40vw, 90vw", lazy=False)}</figure>
@@ -456,12 +455,12 @@ def about():
   <div class="wrap split">
     <div><span class="label">Background</span><h2>Training and experience.</h2></div>
     <div class="measure">
-      <p>I hold a BA (Hons) in Luxury Brand Management from Regent's University London, and my professional background is in luxury brand management. My approach to clients has been shaped by years of looking after premium clients in London: understanding what they choose, what they return for and what they recommend. My background spans the United Kingdom and Southern Africa.</p>
+      <p>I hold a BA (Hons) in Luxury Brand Management from Regent's University London, and my professional background is in luxury brand management. My approach to clients has been shaped by years of looking after premium clients: understanding what they choose, what they return for and what they recommend. My background spans the United Kingdom and Southern Africa.</p>
       <p>{'I hold the Graduate Diamonds Diploma from the Gemological Institute of America (GIA), which I completed at its Mumbai campus.' if GIA_AWARDED else 'I am now in Mumbai for eight weeks, completing the Graduate Diamonds Diploma at the Gemological Institute of America (GIA).'} Mumbai is the centre of the world's diamond cutting and polishing, which is why I chose to study there.</p>
       <p>I am also studying for the Masters in Management at London Business School, which brings the discipline of general management and strategy to my work with founders and institutions.</p>
       <dl class="facts">
         <div><dt>Education</dt><dd>BA (Hons) Luxury Brand Management, Regent's University London<br>Graduate Diamonds Diploma, Gemological Institute of America (GIA), Mumbai Campus{(', ' + GIA_YEAR) if GIA_AWARDED else ' (in progress)'}<br>Masters in Management, London Business School (expected 2028)</dd></div>
-        <div><dt>Base</dt><dd>London, working internationally</dd></div>
+        <div><dt>Base</dt><dd>United Kingdom, working internationally</dd></div>
         <div><dt>Focus</dt><dd>Luxury brand strategy, provenance and international markets, with particular depth in Africa</dd></div>
         <div><dt>Practice</dt><dd>Independent. Every engagement is led personally.</dd></div>
       </dl>
@@ -471,7 +470,7 @@ def about():
 </section>
 
 {invite(navy=True)}"""
-    desc = f"{NAME} is an independent advisor in luxury brand strategy, international markets and provenance, based in London and working directly with founders, executives and institutions."
+    desc = f"{NAME} is an independent advisor in luxury brand strategy, international markets and provenance, working directly with founders, executives and institutions."
     write("/about/", page("/about/", f"About {NAME} | {TITLE}", desc, body, section="/about/",
                           schema=[{"@context": "https://schema.org", "@type": "ProfilePage", "mainEntity": PERSON}, crumbs(("Home", "/"), ("About", "/about/"))]))
 
@@ -569,7 +568,7 @@ def enquire():
       {"" if GIA_AWARDED else """<p class="away"><strong>Studying in Mumbai.</strong> For the next eight weeks I am at the GIA Mumbai Campus, completing the GIA Graduate Diamonds Diploma. Enquiries are welcome throughout: I read and reply to every one personally, and calls during this time are by video.</p>"""}
       <ul class="expect">
         <li>A conversation with me directly, not an assistant or a sales team</li>
-        <li>By video call, or in person in London</li>
+        <li>By video call, or in person</li>
         <li>No charge and no obligation</li>
         <li>Everything you share is held in confidence</li>
       </ul>
@@ -603,7 +602,7 @@ def enquire():
   <div class="wrap measure" style="max-width:860px">
     <span class="label">Before we speak</span>
     <div class="faq">
-      <details><summary>What happens after I send an enquiry?</summary><p>I read every enquiry personally and reply to arrange an initial conversation, by video call or in person in London.</p></details>
+      <details><summary>What happens after I send an enquiry?</summary><p>I read every enquiry personally and reply to arrange an initial conversation, by video call or in person.</p></details>
       <details><summary>Is there a charge for the initial conversation?</summary><p>No. It is an opportunity to understand your objectives and decide together whether there is a basis for working together.</p></details>
       <details><summary>How are engagements structured?</summary><p>Scope, timing and fees are agreed in a written proposal once I understand the question you are trying to answer. An engagement may focus on a single discipline or draw on several.</p></details>
       <details><summary>Do you work with public institutions?</summary><p>Yes. The practice is open to government bodies, tourism and destination authorities and sector organisations, as well as private businesses and investors.</p></details>
