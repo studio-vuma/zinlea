@@ -336,7 +336,7 @@ h1{font:64px/1.05 'DM Serif Display',serif;letter-spacing:-.01em}
       const feats=args.feature.length?args.feature:sector==='school'?[
         'A custom design built around your story, like the sample in the video',
         'Video and film sections that show school life as it really is',
-        'Sport, clubs, boarding and admissions pages using your own photos',
+        'Academics, curriculum, sport, boarding and admissions pages, with easy menus',
         'Pupil photo protection: blurred until chosen, no saving, hidden on screenshot',
         'Fast on every phone, tablet and computer, and accessible to all',
         'Admissions enquiry form straight to your inbox',
