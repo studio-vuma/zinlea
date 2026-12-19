@@ -11,8 +11,11 @@ GIA_AWARDED = False
 GIA_YEAR = "2027"
 
 # Company details. Zinzile Vuma trades under Silobela Group Limited.
-# Add the company number and registered office once incorporated; they then appear in the footer and privacy notice.
-COMPANY = {"name": "Silobela Group Limited", "number": None, "office": None, "registered_in": "England and Wales"}
+# Nothing about the company shows on the site until TRADING = True. When trading starts,
+# add the company number, set TRADING = True and run build.py.
+COMPANY = {"name": "Silobela Group Limited", "number": None,
+           "office": "124–128 City Road, London EC1V 2NX", "registered_in": "England and Wales",
+           "trading": False}
 
 # Speaking videos. Paste the Vimeo ID (the number in the video's link) next to each one,
 # then run build.py. A video with no ID stays hidden, so nothing looks unfinished.

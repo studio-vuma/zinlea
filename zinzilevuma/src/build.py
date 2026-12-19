@@ -54,6 +54,7 @@ def portrait(kind, sizes, lazy=True, alt=f"Portrait of {NAME}"):
             f'<img src="{base}-{large}.jpg" srcset="{base}-{small}.jpg {small}w, {base}-{large}.jpg {large}w" sizes="{sizes}" alt="{e(alt)}" width="{w}" height="{h}"{load}></picture>')
 
 
+TRADING = bool(COMPANY.get("trading")) or bool(os.environ.get("TRADING_PREVIEW"))
 LEGAL = (f"{NAME} is a trading name of {COMPANY['name']}"
          + (f", a company registered in {COMPANY['registered_in']}, company number {COMPANY['number']}" if COMPANY.get("number") else "")
          + (f". Registered office: {COMPANY['office']}" if COMPANY.get("office") else "") + ".")
@@ -143,7 +144,7 @@ def page(path, title, desc, body, section=None, schema=None, noindex=False, og_t
       <div><h2>Practice</h2><ul><li><a href="/about/">About</a></li><li><a href="/perspectives/">Perspectives</a></li><li><a href="/enquire/">Request a consultation</a></li></ul></div>
       <div><h2>Contact</h2><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li style="color:var(--on-navy-muted)">Working internationally</li></ul></div>
     </div>
-    <div class="foot-base"><span>&copy; {YEAR} {COMPANY['name']}</span><a href="/privacy/">Privacy</a><a href="/credits/">Photography credits</a><span class="legal">{e(LEGAL)}</span></div>
+    <div class="foot-base"><span>&copy; {YEAR} {COMPANY['name'] if TRADING else NAME}</span><a href="/privacy/">Privacy</a><a href="/credits/">Photography credits</a>{f'<span class="legal">{e(LEGAL)}</span>' if TRADING else ''}</div>
   </div>
 </footer>
 <script src="/js/site.js?v={ASSET_V['js']}" defer></script>
@@ -184,7 +185,7 @@ PERSON = {"@type": "Person", "@id": SITE + "/#person", "name": NAME, "jobTitle":
                          "Strategic foresight", "Market intelligence", "Destination positioning", "African markets"]}
 ORG = {"@type": "ProfessionalService", "@id": SITE + "/#practice", "name": NAME, "url": SITE + "/",
        "description": "Independent luxury and strategic advisory practice for founders, executives and institutions building value across African and international markets.",
-       "legalName": COMPANY["name"], "email": EMAIL, "image": SITE + "/img/og.jpg", "founder": {"@id": SITE + "/#person"},
+       **({"legalName": COMPANY["name"]} if TRADING else {}), "email": EMAIL, "image": SITE + "/img/og.jpg", "founder": {"@id": SITE + "/#person"},
        "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"},
        "areaServed": ["Africa", "Europe", "Middle East", "North America"],
        "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Advisory", "itemListElement": [
@@ -463,8 +464,8 @@ def about():
         <div><dt>Education</dt><dd>BA (Hons) Luxury Brand Management, Regent's University London<br>Graduate Diamonds Diploma, Gemological Institute of America (GIA), Mumbai Campus{(', ' + GIA_YEAR) if GIA_AWARDED else ' (in progress)'}<br>Masters in Management, London Business School (expected 2028)</dd></div>
         <div><dt>Base</dt><dd>United Kingdom, working internationally</dd></div>
         <div><dt>Focus</dt><dd>Luxury brand strategy, provenance and international markets, with particular depth in Africa</dd></div>
-        <div><dt>Practice</dt><dd>Independent. Every engagement is led personally.</dd></div>
-        <div><dt>Company</dt><dd>Trading as {NAME}, under {COMPANY['name']}</dd></div>
+        <div><dt>Practice</dt><dd>Independent. Every engagement is led personally.</dd></div>{f"""
+        <div><dt>Company</dt><dd>Trading as {NAME}, under {COMPANY['name']}</dd></div>""" if TRADING else ""}
       </dl>
       <div class="actions"><a class="link" href="/portfolio/">The advisory portfolio {arrow()}</a></div>
     </div>
@@ -632,7 +633,7 @@ def small_pages():
                             f'<section class="plain-page"><div class="wrap measure"><h1>Photography credits</h1><div class="prose"><p>Portraits of {NAME} are used with permission. Other photographs are credited below.</p></div><ul class="credits" style="margin-top:28px">{credits}</ul></div></section>', noindex=False))
     write("/privacy/", page("/privacy/", f"Privacy notice | {NAME}", "How personal information submitted through this website is used.",
                             f"""<section class="plain-page"><div class="wrap measure"><h1>Privacy notice</h1><div class="prose">
-<p>This notice explains how {NAME} uses the personal information you share through this website. {e(LEGAL)} {COMPANY['name']} is responsible for your information under data protection law.</p>
+<p>This notice explains how {NAME} uses the personal information you share through this website.{(' ' + e(LEGAL) + ' ' + COMPANY['name'] + ' is responsible for your information under data protection law.') if TRADING else ''}</p>
 <h2>What is collected</h2><p>When you send an enquiry, the details you enter are collected: your name, role, organisation, email address, area of interest, markets of interest and message. The website does not use advertising or tracking cookies.</p>
 <h2>How it is used</h2><p>Your details are used only to respond to your enquiry and, if we go on to work together, to correspond with you about that work. They are not added to marketing lists and are never sold or shared for marketing.</p>
 <h2>Where it is stored</h2><p>Enquiries are received through the website's hosting provider, Netlify, and by email. Information is kept only for as long as it is needed for these purposes.</p>
