@@ -157,7 +157,7 @@ def write(path, content):
 
 
 def invite(title="Request a private consultation", text=None, area=None, navy=False):
-    text = text or "An initial conversation to explore your objectives, understand the nature of the strategic challenge and establish whether there is a basis for working together."
+    text = text or "A free 30-minute conversation to understand what you need."
     href = "/enquire/" + (f"?area={area}" if area else "")
     return f"""<section class="section">
   <div class="wrap"><div class="invite invite-panel reveal{' on-navy' if navy else ' on-paper'}">
@@ -452,7 +452,7 @@ def about():
     <div><span class="label">Background</span><h2>Training and experience.</h2></div>
     <div class="measure">
       <p>I hold a BA (Hons) in Luxury Brand Management from Regent's University London. Years of looking after premium clients taught me what they choose, return for and recommend. My background spans the United Kingdom and Southern Africa.</p>
-      <p>{'I hold the Graduate Diamonds Diploma from the Gemological Institute of America (GIA), which I completed at its Mumbai campus.' if GIA_AWARDED else 'I am now in Mumbai for eight weeks, completing the Graduate Diamonds Diploma at the Gemological Institute of America (GIA).'} Mumbai is the centre of the world's diamond cutting and polishing, which is why I chose to study there.</p>
+      <p>{'I hold the Graduate Diamonds Diploma from the Gemological Institute of America (GIA), which I completed at its Mumbai campus.' if GIA_AWARDED else 'I am now in Mumbai for eight weeks, completing the Graduate Diamonds Diploma at the Gemological Institute of America (GIA).'}</p>
       <p>I am also studying for the Masters in Management at London Business School.</p>
       <dl class="facts">
         <div><dt>Education</dt><dd>BA (Hons) Luxury Brand Management, Regent's University London<br>Graduate Diamonds Diploma, Gemological Institute of America (GIA), Mumbai Campus{(', ' + GIA_YEAR) if GIA_AWARDED else ' (in progress)'}<br>Masters in Management, London Business School (expected 2028)</dd></div>
