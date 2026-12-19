@@ -10,6 +10,10 @@ TITLE = "Founder & Principal Luxury Brand Advisor"
 GIA_AWARDED = False
 GIA_YEAR = "2027"
 
+# Company details. Zinzile Vuma trades under Silobela Group Limited.
+# Add the company number and registered office once incorporated; they then appear in the footer and privacy notice.
+COMPANY = {"name": "Silobela Group Limited", "number": None, "office": None, "registered_in": "England and Wales"}
+
 # Speaking videos. Paste the Vimeo ID (the number in the video's link) next to each one,
 # then run build.py. A video with no ID stays hidden, so nothing looks unfinished.
 VIDEOS = {

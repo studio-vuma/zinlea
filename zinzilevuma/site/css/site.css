@@ -665,3 +665,5 @@ body { font-weight: 400; }
 .svc-lean { display: grid; gap: 40px; }
 .svc-how p { margin-top: 14px; max-width: 40em; }
 @media (min-width: 900px) { .svc-lean { grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 96px); } .svc-how { grid-column: 1 / -1; } }
+
+.foot-base .legal { flex-basis: 100%; }
