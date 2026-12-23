@@ -4,7 +4,7 @@ Everything for post one is in this folder:
 
 | File | What it is |
 |---|---|
-| `profile-picture.png` | Your profile picture: an off-white S on ink navy |
+| `profile-picture.png` | Your profile picture: ZSG and Zambezi Strategy Group on ink navy |
 | `01-1.png` to `01-7.png` | The seven slides of your first post, in order |
 
 The post is the **ZSG Positioning Model**: a cover, one slide per stage (each in the colour of an African material), and a closing slide.
