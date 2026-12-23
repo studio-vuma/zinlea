@@ -15,8 +15,8 @@ const pic = (bg, ink, withName) => page(1080, 1080, `
 </div>`);
 
 const opts = [
-  ['profile-picture.png', N, WHITE, true],          // recommended: ZSG + full name, ink
-  ['profile-picture-zsg-only.png', N, WHITE, false], // ZSG only, ink
+  ['profile-picture-with-name.png', N, WHITE, true],
+  ['profile-picture.png', N, WHITE, false], // chosen: ZSG only, ink
   ['profile-picture-laterite.png', '#a4553a', WHITE, true],
 ];
 const F = (p) => 'file://' + path.join(D, p);
@@ -30,7 +30,7 @@ const preview = page(1500, 640, `
     <img src="${F(f)}" style="width:110px;height:110px;border-radius:50%;box-shadow:0 0 0 1px #ddd">
     <img src="${F(f)}" style="width:40px;height:40px;border-radius:50%"><span style="font-size:14px;font-weight:600">zsgafrica</span>
    </div>
-   <div style="font-size:16px;margin-top:18px">${['A · ZSG and the full name (recommended)', 'B · ZSG only', 'C · ZSG and the name, on laterite'][i]}</div></div>`).join('')}
+   <div style="font-size:16px;margin-top:18px">${['A · ZSG and the full name', 'B · ZSG only (chosen)', 'C · ZSG and the name, on laterite'][i]}</div></div>`).join('')}
  </div></div>`);
 
 render([
