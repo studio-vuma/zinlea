@@ -4,3 +4,4 @@ node_modules/
 outreach/proposals/*
 !outreach/proposals/demo-larkspur-hill.pdf
 outreach/emails/*
+outreach/samples/*/*-walkthrough.mp4
