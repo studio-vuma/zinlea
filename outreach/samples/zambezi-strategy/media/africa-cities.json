@@ -1,0 +1,58 @@
+{
+ "viewBox": "-10 -10 620 640",
+ "projection": "equirectangular, lon0 17, lat0 2, Natural Earth 1:50m (public domain)",
+ "cities": {
+  "Casablanca": [
+   110,
+   60
+  ],
+  "Dakar": [
+   34,
+   206
+  ],
+  "Accra": [
+   167,
+   276
+  ],
+  "Lagos": [
+   195,
+   269
+  ],
+  "Kinshasa": [
+   287,
+   354
+  ],
+  "Luanda": [
+   271,
+   388
+  ],
+  "Kigali": [
+   401,
+   335
+  ],
+  "Nairobi": [
+   453,
+   330
+  ],
+  "Addis Ababa": [
+   468,
+   250
+  ],
+  "Cairo": [
+   410,
+   88
+  ],
+  "Lusaka": [
+   387,
+   439
+  ],
+  "Harare": [
+   409,
+   457
+  ],
+  "Johannesburg": [
+   385,
+   522
+  ]
+ }
+}
