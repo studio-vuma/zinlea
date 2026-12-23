@@ -1,5 +1,5 @@
 // First Instagram post in the Swatches style: the Positioning Model as a 7-slide carousel,
-// plus the profile picture. Output: instagram/first-post/
+// (profile picture lives in profile-pic.js). Output: instagram/first-post/
 const path = require('path');
 const { OUT, wm, page } = require('./base');
 const { grain } = require('./style');
@@ -26,7 +26,7 @@ const chip = (name, left, right, n) => `<div style="position:absolute;left:0;rig
 // 1 · cover: the five swatches side by side
 const cover = P(`<div class="c" style="background:${WHITE}">
  ${S.map((s, i) => `<div style="position:absolute;top:0;bottom:250px;left:${i * 216}px;width:216px;background:${s.bg}">
-  <div style="position:absolute;left:22px;right:10px;bottom:34px;color:${s.ink}"><div class="lab" style="font-size:14px;opacity:.85">0${i + 1}</div><div class="serif" style="font-size:${i === 4 ? 30 : 34}px;line-height:1.05;margin-top:8px">${s.stage}</div></div></div>`).join('')}
+  <div style="position:absolute;left:${i === 0 ? 48 : 22}px;right:10px;bottom:34px;color:${s.ink}"><div class="lab" style="font-size:14px;opacity:.85">0${i + 1}</div><div class="serif" style="font-size:${i === 4 ? 30 : 34}px;line-height:1.05;margin-top:8px">${s.stage}</div></div></div>`).join('')}
  ${grain(.18)}
  ${chip('Five stages', 'The ZSG Positioning Model', 'Swipe', '01 / 07')}</div>`);
 
@@ -49,14 +49,10 @@ const closing = P(`<div class="c" style="background:${N}">${grain(.2)}
  </div>
  ${chip('Read the full model', 'zambezistrategy.com', 'Link in bio', '07 / 07')}</div>`);
 
-// profile picture: off-white S on ink, no gold
-const avatar = page(1080, 1080, `<div class="c" style="width:1080px;height:1080px;background:${N};display:flex;align-items:center;justify-content:center">${grain(.2)}
- <div class="serif" style="font-size:700px;line-height:1;font-weight:300;color:${WHITE};transform:translateY(-30px)">S</div></div>`);
 
 const jobs = [
   { file: path.join(D, '01-1.png'), w: W, h: H, html: cover },
   ...S.map((s, i) => ({ file: path.join(D, `01-${i + 2}.png`), w: W, h: H, html: stage(s, i) })),
   { file: path.join(D, '01-7.png'), w: W, h: H, html: closing },
-  { file: path.join(D, 'profile-picture.png'), w: 1080, h: 1080, html: avatar },
 ];
 render(jobs).catch(e => { console.error(e); process.exit(1); });
