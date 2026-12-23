@@ -53,7 +53,7 @@ Reply:
 
 ## Day 4 · Friday
 
-**08:30 · Continental Currents thread.** Attach `../instagram/launch/02.png` to the first post. Use the week’s newest issue; the example below is Issue 11.
+**08:30 · Continental Currents thread.** Attach `../instagram/launch/01.png` to the first post. Use the week’s newest issue; the example below is Issue 11.
 
 1/6
 > Continental Currents, Issue 11.
@@ -84,7 +84,7 @@ Nothing new. Reply to anyone who has replied.
 
 ## Day 7 · Monday (start of Week 2)
 
-**09:30 · Positioning Model thread.** Attach `../instagram/launch/05-1.png` to the first post.
+**09:30 · Positioning Model thread.** Attach `../instagram/launch/06-1.png` to the first post.
 
 1/6
 > Markets recognise what they understand. Understanding is shaped by positioning. Positioning is shaped deliberately.

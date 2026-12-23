@@ -1,7 +1,8 @@
 // YouTube (banner, thumbnails, channel mockup), X (header, profile mockup) and the Instagram grid preview.
 // Run after instagram.js: the mockups reuse the rendered Instagram images.
 const path = require('path');
-const { A, OUT, C, wm, page } = require('./base');
+const { OUT, C, wm, page } = require('./base');
+const { grain, grainLight, foil, foilText, flow } = require('./style');
 const { render } = require('./render');
 
 const F = (p) => 'file://' + path.join(OUT, p);
@@ -9,35 +10,40 @@ const F = (p) => 'file://' + path.join(OUT, p);
 // ---------------- YouTube ----------------
 const SERIES = 'The Brief, over coffee';
 const episodes = [
-  { n: '01', title: 'Why ZSG exists', img: `${A}/sectors/diamonds.webp`, pos: '60% 50%' },
-  { n: '02', title: 'Who writes the brief?', img: `${A}/sectors/critical-materials.webp`, pos: '55% 50%' },
-  { n: '03', title: 'Five stages, plainly', img: `${A}/sectors/trade-export.webp`, pos: '50% 50%' },
-  { n: '04', title: 'Luxury, in our own words', img: `${A}/sectors/tourism-hospitality.webp`, pos: '45% 50%' },
+  { n: '01', title: 'Why ZSG exists', a: 118 },
+  { n: '02', title: 'Who writes the brief?', a: 150 },
+  { n: '03', title: 'Five stages, plainly', a: 96 },
+  { n: '04', title: 'Luxury, in our own words', a: 135 },
 ];
 
+// Monograph thumbnail: a foil panel with a giant episode number, title on navy.
 const thumb = (e) => page(1280, 720, `
-<div class="c navy" style="width:1280px;height:720px">
- <div style="position:absolute;left:0;top:0;bottom:0;width:640px;overflow:hidden"><img class="bg" src="${e.img}" style="object-position:${e.pos}"></div>
- <div style="position:absolute;left:640px;top:0;bottom:0;right:0;padding:72px 64px;display:flex;flex-direction:column">
+<div class="c navy" style="width:1280px;height:720px">${flow({ w: 1280, h: 720, y0: 470, n: 40, gap: 6, amp: 60, s: +e.n + 20, op: .5 })}
+ <div style="position:absolute;left:0;top:0;bottom:0;width:520px;overflow:hidden;background:${foil(e.a)}">${grain(.35)}
+  <div class="serif" style="position:absolute;left:-30px;bottom:-120px;font-size:620px;font-weight:200;line-height:1;color:rgba(255,248,230,.42);letter-spacing:-.05em">${e.n}</div>
+ </div>
+ <div style="position:absolute;left:520px;top:0;bottom:0;right:0;padding:72px 70px;display:flex;flex-direction:column">
   <div class="k" style="font-size:24px">${SERIES}</div>
   <div style="font:400 24px 'Albert Sans';color:#aab0bd;letter-spacing:.2em;margin-top:14px">EPISODE ${e.n}</div>
-  <div style="flex:1;display:flex;align-items:center"><h1 class="serif" style="font-size:84px;line-height:1.04;color:#fff">${e.title}</h1></div>
+  <div style="flex:1;display:flex;align-items:center"><h1 class="serif" style="font-size:92px;line-height:1.02;color:#fff">${e.title}</h1></div>
   ${wm(280, '#aab0bd')}
  </div>
 </div>`);
 
+// Currents banner: gold line field across the full width, text kept inside the 1546x423 safe area.
 const banner = page(2560, 1440, `
-<div class="c" style="width:2560px;height:1440px;background:radial-gradient(ellipse at 50% 50%,${C.navy2} 0%,${C.navy} 70%)">
+<div class="c navy" style="width:2560px;height:1440px">${flow({ w: 2560, h: 1440, y0: 330, n: 110, gap: 7, amp: 190, s: 13, op: .85, sw: 1.4, period: 1.8 })}${grainLight()}
+ <div style="position:absolute;inset:0;background:radial-gradient(ellipse 900px 330px at 50% 50%,${C.navy} 55%,rgba(20,27,45,0) 100%)"></div>
  <div style="position:absolute;left:507px;top:508px;width:1546px;height:423px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
-  ${wm(820, '#fff', 'background-position:center;-webkit-mask-position:center;mask-position:center')}
-  <div class="serif it" style="font-size:76px;color:#fff;margin-top:52px;line-height:1">${SERIES}</div>
-  <div class="k" style="font-size:24px;margin-top:40px">Unhurried conversations on Africa’s exceptional assets</div>
+  ${wm(760, '#fff', '-webkit-mask-position:center;mask-position:center')}
+  <div class="serif it" style="font-size:84px;margin-top:46px;line-height:1;${foilText(110)}">${SERIES}</div>
+  <div class="k" style="font-size:22px;margin-top:38px;color:#c9ccd5">Unhurried conversations on Africa’s exceptional assets</div>
  </div>
 </div>`);
 
 const ytBioShort = 'Unhurried conversations from Zambezi Strategy Group: who we are, what we believe, and how Africa’s exceptional assets earn global recognition.';
-const ytChannel = page(1440, 1160, `
-<div style="width:1440px;height:1160px;background:#fff;font-family:Roboto,'Albert Sans',sans-serif;color:#0f0f0f">
+const ytChannel = page(1440, 960, `
+<div style="width:1440px;height:960px;background:#fff;font-family:Roboto,'Albert Sans',sans-serif;color:#0f0f0f">
  <div style="height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid #eee">
   <div style="display:flex;align-items:center;gap:18px"><span style="font-size:22px;color:#606060">≡</span><span style="font:600 19px 'Albert Sans';letter-spacing:-.01em">YouTube</span></div>
   <div style="width:560px;height:40px;border:1px solid #ccc;border-radius:20px;padding:0 18px;display:flex;align-items:center;color:#888;font-size:15px">Search</div>
@@ -71,11 +77,12 @@ const ytChannel = page(1440, 1160, `
 
 // ---------------- X ----------------
 const xHeader = page(1500, 500, `
-<div class="c navy" style="width:1500px;height:500px">
+<div class="c navy" style="width:1500px;height:500px">${flow({ w: 1500, h: 500, y0: 40, n: 70, gap: 5, amp: 90, s: 17, op: .9, sw: 1.2, period: 1.2 })}${grainLight()}
+ <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,27,45,.15) 0%,rgba(20,27,45,.92) 30%,rgba(20,27,45,.92) 78%,rgba(20,27,45,.3) 100%)"></div>
  <div style="position:absolute;left:440px;right:120px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-  ${wm(420, '#fff')}
-  <div class="serif" style="font-size:58px;line-height:1.12;margin-top:40px">Positioning Africa’s exceptional assets<br>for global recognition.</div>
-  <div class="k" style="font-size:20px;margin-top:34px">Continental Currents · every Friday</div>
+  ${wm(400, '#fff')}
+  <div class="serif" style="font-size:58px;line-height:1.12;margin-top:38px">Positioning Africa’s exceptional assets<br><span class="it" style="${foilText(110)}">for global recognition.</span></div>
+  <div class="k" style="font-size:20px;margin-top:32px">Continental Currents · every Friday</div>
  </div>
 </div>`);
 
@@ -91,7 +98,7 @@ const xPost = (time, text, media = '', extra = '') => `
  </div>
 </div>`;
 const xImg = (src, h = 340, pos = 'center') => `<div style="margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid #cfd9de;height:${h}px"><img src="${src}" style="width:100%;height:100%;object-fit:cover;object-position:${pos};display:block"></div>`;
-const xCard = `<div style="margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid #cfd9de;position:relative"><img src="${A}/insights/centralkigali.webp" style="width:100%;height:280px;object-fit:cover;display:block"><span style="position:absolute;left:12px;bottom:12px;background:#000a;color:#fff;font-size:13px;padding:2px 6px;border-radius:4px">Africa’s Grid: What F1’s Rwanda Deal Means for Luxury Hospitality</span></div><div style="font-size:13px;color:#536471;margin-top:4px">From zambezistrategy.com</div>`;
+const xCard = `<div style="margin-top:12px;border-radius:16px;overflow:hidden;border:1px solid #cfd9de;position:relative;height:280px"><img src="${F('instagram/launch/05-1.png')}" style="width:100%;height:100%;object-fit:cover;object-position:50% 70%;display:block"><span style="position:absolute;left:12px;bottom:12px;background:#000a;color:#fff;font-size:13px;padding:2px 6px;border-radius:4px">Africa’s Grid: What F1’s Rwanda Deal Means for Luxury Hospitality</span></div><div style="font-size:13px;color:#536471;margin-top:4px">From zambezistrategy.com</div>`;
 
 const xProfile = page(1200, 2400, `
 <div style="width:1200px;min-height:2400px;background:#f7f9f9;display:flex;justify-content:center;font-family:'Albert Sans',sans-serif;color:#0f1419">
@@ -113,8 +120,8 @@ const xProfile = page(1200, 2400, `
    <span style="padding:16px 0;color:#0f1419;font-weight:700;border-bottom:4px solid #1d9bf0">Posts</span><span style="padding:16px 0">Replies</span><span style="padding:16px 0">Media</span><span style="padding:16px 0">Likes</span>
   </div>
   ${xPost('Day 1', 'We are Zambezi Strategy Group. We position Africa’s exceptional assets for global recognition.\n\nBrand positioning, market access, strategic advisory and research, across nine sectors.\n\nPerspectives, essays and Continental Currents every Friday at zambezistrategy.com', xImg(F('instagram/launch/09-1.png'), 563), '<div style="font-size:13px;color:#536471;font-weight:700;margin-bottom:4px">Pinned</div>')}
-  ${xPost('Day 4', 'Continental Currents, Issue 11.\n\nA new door in Mauritius, and Kenya’s music finds its export market. What moved across African finance and culture this week, and what it means for brand strategy. 1/6', xImg(F('instagram/launch/02.png'), 563) + '<div style="font-size:15px;color:#1d9bf0;margin-top:10px">Show this thread</div>')}
-  ${xPost('Day 2', '“Africa has always had the assets. The question is who writes the brief.”\n\nZinzile Vuma', xImg(F('instagram/launch/07.png'), 340, '50% 40%'))}
+  ${xPost('Day 4', 'Continental Currents, Issue 11.\n\nA new door in Mauritius, and Kenya’s music finds its export market. What moved across African finance and culture this week, and what it means for brand strategy. 1/6', xImg(F('instagram/launch/01.png'), 563) + '<div style="font-size:15px;color:#1d9bf0;margin-top:10px">Show this thread</div>')}
+  ${xPost('Day 2', '“Africa has always had the assets. The question is who writes the brief.”\n\nZinzile Vuma', xImg(F('instagram/launch/07.png'), 563))}
   ${xPost('Day 1', 'Formula 1 does not bring mass tourism. It brings a small number of visitors who spend at several multiples of an ordinary traveller.\n\nOn F1’s Rwanda deal, and the four-year runway it gives Kigali’s luxury hospitality.', xCard)}
  </div>
 </div>`);
@@ -160,9 +167,10 @@ const igPreview = page(1400, 1600, `
 
 // ---------------- LinkedIn ----------------
 const liCover = page(1128, 191, `
-<div class="c navy" style="width:1128px;height:191px">
+<div class="c navy" style="width:1128px;height:191px">${flow({ w: 1128, h: 191, y0: -10, n: 50, gap: 4, amp: 40, s: 19, op: .9, sw: 1, period: .9 })}
+ <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,27,45,.2) 0%,rgba(20,27,45,.92) 30%,rgba(20,27,45,.92) 85%,rgba(20,27,45,.4) 100%)"></div>
  <div style="position:absolute;left:300px;right:60px;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center">
-  <div class="serif" style="font-size:34px;line-height:1.12">Positioning Africa’s exceptional assets for global recognition.</div>
+  <div class="serif" style="font-size:34px;line-height:1.12">Positioning Africa’s exceptional assets <span class="it" style="${foilText(110)}">for global recognition.</span></div>
   <div class="k" style="font-size:12px;margin-top:16px">Perspectives · Continental Currents every Friday</div>
  </div>
 </div>`);
@@ -190,14 +198,14 @@ const liPage = page(1128, 1700, `
    <div style="font:600 19px 'Albert Sans'">About</div>
    <div style="font-size:14px;line-height:1.5;margin-top:8px">Zambezi Strategy Group is a pan-African luxury brand strategy and market-entry firm. We help Africa’s exceptional products, places, businesses and institutions earn the recognition they deserve, through the ZSG Positioning Model: Identify, Position, Validate, Connect, Realise Value. ZSG works through a network of independent specialists, chosen for each brief. Perspectives essays monthly; Continental Currents every Friday.</div>
   </div>
-  ${liPost('1w', 'Continental Currents, Issue 11: a new door in Mauritius, and Kenya’s music finds its export market.\n\nOur weekly review of what is genuinely moving across African art, music and finance, read for what it means for brand strategy. Every item sourced. Read it at zambezistrategy.com', F('instagram/launch/02.png'))}
+  ${liPost('1w', 'Continental Currents, Issue 11: a new door in Mauritius, and Kenya’s music finds its export market.\n\nOur weekly review of what is genuinely moving across African art, music and finance, read for what it means for brand strategy. Every item sourced. Read it at zambezistrategy.com', F('instagram/launch/01.png'))}
  </div>
 </div>`);
 
 const jobs = [
   { file: path.join(OUT, 'youtube', 'channel-banner.png'), w: 2560, h: 1440, html: banner },
   ...episodes.map(e => ({ file: path.join(OUT, 'youtube', 'thumbnails', `episode-${e.n}.png`), w: 1280, h: 720, html: thumb(e) })),
-  { file: path.join(OUT, 'youtube', 'channel-mockup.png'), w: 1440, h: 1160, html: ytChannel },
+  { file: path.join(OUT, 'youtube', 'channel-mockup.png'), w: 1440, h: 960, html: ytChannel },
   { file: path.join(OUT, 'x', 'x-header.png'), w: 1500, h: 500, html: xHeader },
   { file: path.join(OUT, 'x', 'x-profile-mockup.png'), w: 1200, h: 2400, html: xProfile, fullPage: true },
   { file: path.join(OUT, 'linkedin', 'linkedin-cover.png'), w: 1128, h: 191, html: liCover },

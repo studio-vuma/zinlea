@@ -1,6 +1,6 @@
 # ZSG social launch kit
 
-Everything needed to open Zambezi Strategy Group on Instagram, X, YouTube and LinkedIn, in the same calm look as zambezistrategy.com: navy, cream and gold, Newsreader and Albert Sans, and real material photography. The firm is the subject throughout, not any one person.
+Everything needed to open Zambezi Strategy Group on Instagram, X, YouTube and LinkedIn, in a look of its own: the website’s navy, cream and gold and its two typefaces, pushed much further. Two ideas run through everything. **Currents**: fine gold lines that flow like water, used for Fridays, the Positioning Model and all video. **Monograph**: gold foil, oversized numbers and type set like a magazine cover, used for sectors, statements and essays. There are no photographs, and the firm is the subject throughout, not any one person.
 
 ## Start here: look at these four pictures
 
@@ -15,12 +15,13 @@ Everything needed to open Zambezi Strategy Group on Instagram, X, YouTube and Li
 |---|---|
 | `instagram/launch/` | The first nine posts, ready to upload (1080 × 1350). Numbered in **posting order**: `01.png` first, `09-1.png` last. Carousels are numbered slides: `05-1` to `05-7`, `06-1` to `06-6`, `09-1` to `09-4`. |
 | `instagram/highlights/` | Three story highlight covers: Perspectives, Currents, The Model (1080 × 1920). |
+| `directions/` | The three directions you chose from (A Atlas, B Currents, C Monograph). The kit uses B and C. |
 | `instagram/profile-picture.png` | The gold S on navy. Use the same picture on every platform. |
 | `instagram/captions.md` | The caption, hashtags and alt text for each post, plus the bio. |
 | `youtube/` | Channel banner (2560 × 1440), four episode thumbnails (1280 × 720), the channel mockup and `episodes.md` (titles, descriptions, talking points and the filming setup). |
 | `x/` | Header image (1500 × 500), profile mockup and `posts.md` (bio and the first week of posts, including the Friday Currents thread). |
 | `linkedin/` | Cover image (1128 × 191), page mockup and `linkedin.md` (tagline, About text and what to post). |
-| `assets/` | The website photography, wordmark and fonts used to make the images. |
+| `assets/` | The wordmark and fonts used to make the images. |
 | `src/` | The scripts that draw every image. You don’t need to touch these. |
 
 ## The order to do things in
@@ -57,5 +58,6 @@ Everything needed to open Zambezi Strategy Group on Instagram, X, YouTube and Li
 - **No selling yet.** While company registration is finalised (aiming for 31 January 2027), everything stays brand-building: no service offers, no “book a call”, and no claims about current clients or projects.
 - **Instagram shows newest first.** That’s why the introduction is posted last: it lands top-left on the grid.
 - **Continental Currents changes weekly.** Tile 02 shows Issue 11. If a newer issue is out by launch day, ask for the tile to be re-rendered with it. Each Friday’s tile uses the same template.
-- **Photo quality.** The website photos are web-sized, so a few look slightly soft at full Instagram size. If you have the original, larger files, swap them in and the images can be re-rendered sharper.
-- **Changing anything** (a word, a photo, a time) is quick: ask for the change and the images are re-rendered in the same style. For reference, the command is `node src/instagram.js && node src/mockups.js && node src/plan.js`, run inside `zsg-social/`.
+- **The sector series.** Day 1 opens Sectors 01 to 03. One new gold-foil sector card goes out each Monday after that (04 to 09), so the series completes over the following weeks.
+- **Your own photography, later.** If you commission photography of real materials and places, it can be brought in alongside this system. Until then, no photos keeps the feed distinctive.
+- **Changing anything** (a word, a colour, a time) is quick: ask for the change and the images are re-rendered in the same style. For reference, the command is `node src/instagram.js && node src/mockups.js && node src/plan.js`, run inside `zsg-social/`.
