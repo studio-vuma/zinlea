@@ -12,10 +12,11 @@ const {
 const DIR = __dirname;
 const A = (f) => fs.readFileSync(path.join(DIR, 'assets', f));
 const MONO = A('zsg-monogram.png');      // 726 x 288
-const WORD = A('zsg-wordmark-navy.png'); // 1397 x 65
+const WORD = A('zsg-wordmark-black.png'); // 1397 x 65
 
 const FONT = 'Times New Roman';
-const NAVY = '141B2D', GOLD = 'B08D57', INK = '2A2E37', MUTED = '6B7180', LINE = 'D9D4CA', CREAM = 'F6F3EE';
+// Monochrome: black, dark grey and hairline grey only
+const NAVY = '111111', GOLD = '555555', INK = '222222', MUTED = '666666', LINE = 'BFBFBF', CREAM = 'FFFFFF';
 
 // A4, 2.3 cm side margins
 const PAGE = { size: { width: 11906, height: 16838 }, margin: { top: 1640, bottom: 1300, left: 1304, right: 1304, header: 620, footer: 560 } };
@@ -35,8 +36,7 @@ const h1 = (num, text) => new Paragraph({ heading: HeadingLevel.HEADING_1, child
 const h2 = (text) => new Paragraph({ heading: HeadingLevel.HEADING_2, children: [r(text)] });
 const callout = (text) => new Paragraph({
   children: [r(text, { size: 28, color: NAVY })],
-  border: { left: { style: BorderStyle.SINGLE, size: 18, color: GOLD, space: 14 } },
-  shading: { type: ShadingType.CLEAR, color: 'auto', fill: CREAM },
+  border: { left: { style: BorderStyle.SINGLE, size: 6, color: NAVY, space: 14 } },
   indent: { left: 300, right: 300 }, spacing: { before: 240, after: 280, line: 320, lineRule: LineRuleType.AUTO },
 });
 
@@ -89,7 +89,7 @@ const tabRight = (leader) => new PositionalTab({ alignment: PositionalTabAlignme
 function runningHeader(label) {
   return new Header({ children: [new Paragraph({
     style: 'ZSGRunning', tabStops: [{ type: TabStopType.RIGHT, position: CW }],
-    border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: GOLD, space: 8 } },
+    border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: NAVY, space: 8 } },
     children: [
       new ImageRun({ type: 'png', data: WORD, transformation: { width: 186, height: 9 } }),
       r('', { children: [new Tab()] }),
@@ -109,24 +109,15 @@ function runningFooter(left) {
   })] });
 }
 const legalFooter = () => new Footer({ children: [
-  new Paragraph({ border: { top: { style: BorderStyle.SINGLE, size: 4, color: LINE, space: 8 } }, alignment: AlignmentType.CENTER, spacing: { after: 40 },
-    children: [r('zambezistrategy.com', { color: NAVY, size: 16 }), r('\u2003\u00B7\u2003office@zambezistrategy.com\u2003\u00B7\u2003strategy@zambezistrategy.com', { color: MUTED, size: 16 })] }),
-  new Paragraph({ alignment: AlignmentType.CENTER, children: [r(LEGAL, { color: MUTED, size: 14 })] }),
+  new Paragraph({ border: { top: { style: BorderStyle.SINGLE, size: 4, color: LINE, space: 8 } }, alignment: AlignmentType.CENTER, children: [r(LEGAL, { color: MUTED, size: 14 })] }),
 ] });
 
 // Letterhead first-page header: monogram left, address block right
 function letterheadHeader() {
-  const w1 = Math.round(CW * 0.5), w2 = CW - w1;
-  const right = (t, o = {}) => P([r(t, { color: MUTED, size: 16, ...o })], { alignment: AlignmentType.RIGHT, spacing: { after: 0, line: 250, lineRule: LineRuleType.AUTO } });
   return new Header({ children: [
-    new Table({ width: { size: CW, type: WidthType.DXA }, columnWidths: [w1, w2], layout: TableLayoutType.FIXED, borders: noBorders, rows: [new TableRow({ children: [
-      new TableCell({ width: { size: w1, type: WidthType.DXA }, borders: noBorders, verticalAlign: VerticalAlign.BOTTOM, margins: { left: 0, right: 0, top: 0, bottom: 0 },
-        children: [P([new ImageRun({ type: 'png', data: MONO, transformation: { width: 116, height: 46 } })], { spacing: { after: 60, line: 240, lineRule: LineRuleType.AUTO } }),
-                   P([new ImageRun({ type: 'png', data: WORD, transformation: { width: 210, height: 10 } })], { spacing: { after: 0 } })] }),
-      new TableCell({ width: { size: w2, type: WidthType.DXA }, borders: noBorders, verticalAlign: VerticalAlign.BOTTOM, margins: { left: 0, right: 0, top: 0, bottom: 0 },
-        children: [right('124\u2013128 City Road'), right('London EC1V 2NX'), right('United Kingdom'), right('office@zambezistrategy.com'), right('zambezistrategy.com', { color: NAVY })] }),
-    ] })] }),
-    new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 6, color: GOLD, space: 1 } }, spacing: { before: 140, after: 0 } }),
+    P([new ImageRun({ type: 'png', data: WORD, transformation: { width: 300, height: 14 } })], { alignment: AlignmentType.CENTER, spacing: { after: 120, line: 240, lineRule: LineRuleType.AUTO } }),
+    P([r('zambezistrategy.com\u2003\u00B7\u2003office@zambezistrategy.com\u2003\u00B7\u2003strategy@zambezistrategy.com', { color: MUTED, size: 16 })], { alignment: AlignmentType.CENTER, spacing: { after: 0, line: 240, lineRule: LineRuleType.AUTO } }),
+    new Paragraph({ border: { bottom: { style: BorderStyle.SINGLE, size: 4, color: NAVY, space: 1 } }, spacing: { before: 160, after: 0 } }),
   ] });
 }
 
@@ -192,12 +183,12 @@ function letter() {
 // =====================================================================
 function proposal() {
   const cover = [
-    P([new ImageRun({ type: 'png', data: MONO, transformation: { width: 150, height: 60 } })], { spacing: { after: 0, line: 240, lineRule: LineRuleType.AUTO } }),
+    P([new ImageRun({ type: 'png', data: WORD, transformation: { width: 300, height: 14 } })], { spacing: { after: 0, line: 240, lineRule: LineRuleType.AUTO } }),
     spacer(2600),
     kicker('Proposal'),
     new Paragraph({ style: 'Title', children: [r('[Engagement title]')] }),
     P([r('[One line describing the outcome, e.g. Positioning a Zambian safari lodge to compete with the world\u2019s leading luxury properties]', { size: 28, color: MUTED })], { spacing: { after: 360, line: 320, lineRule: LineRuleType.AUTO } }),
-    rule(GOLD, 6, 360),
+    rule(NAVY, 4, 360),
     metaTable([['Prepared for', '[Client organisation]'], ['Attention', '[Name, job title]'], ['Prepared by', 'Zambezi Strategy Group'], ['Date', '[Day Month Year]'], ['Reference', '[ZSG-YYYY-000]']]),
     spacer(2200),
     P([r('CONFIDENTIAL', { color: GOLD, size: 15, characterSpacing: 40 })], { spacing: { after: 60 } }),
@@ -257,9 +248,8 @@ function proposal() {
     P([r('[State whether fees include VAT, how expenses are handled, and the payment schedule. State how long this proposal remains valid.]', { color: MUTED, size: 19 })], { spacing: { before: 160 } }),
 
     h1('07', 'About Zambezi Strategy Group'),
-    P('Zambezi Strategy Group is a London-based strategy consultancy for luxury hotels, premium brands and resource-rich nations, positioning Africa\u2019s assets to be valued like the world\u2019s best.'),
-    P('We work with four groups of clients: luxury hotels and hospitality groups; governments building economies beyond a single resource; premium African brands and producers; and investors and corporations entering Africa. The firm is founder-led by Zinzile Vuma and works with specialist consultants across the continent.'),
-    callout('Africa has always had the assets. The question is who writes the brief.'),
+    P('Zambezi Strategy Group is a pan-African strategy consultancy for luxury hotels, premium brands and resource-rich nations, positioning Africa\u2019s assets to be valued like the world\u2019s best.'),
+    P('We work with four groups of clients: luxury hotels and hospitality groups; governments building economies beyond a single resource; premium African brands and producers; and investors and corporations entering Africa. The firm has no head office: it is founder-led by Zinzile Vuma and built as a constellation of independent consultants who live and work across the African continent, connected by one method.'),
 
     h1('08', 'Next steps'),
     numbered('[Confirm scope and timing]'),
@@ -291,7 +281,7 @@ function brief() {
     children: [
       kicker('Briefing note', { spacing: { before: 120, after: 120 } }),
       new Paragraph({ style: 'Title', children: [r('[Subject of the note]', { size: 52 })] }),
-      rule(GOLD, 6, 200),
+      rule(NAVY, 4, 200),
       metaTable([['To', '[Name, organisation]'], ['From', 'Zinzile Vuma, Zambezi Strategy Group'], ['Date', '[Day Month Year]'], ['Classification', '[Confidential / For discussion]']], 0.22),
       h3('Summary'),
       bullet('[The single most important point]'),

@@ -16,8 +16,9 @@ Three Word templates for everything ZSG sends out. Each one comes with a PDF pre
 
 ## House rules
 - **Font:** Times New Roman throughout. Body text is 11 pt; Heading 1 is 18 pt, in navy.
-- **Colours:** navy `#141B2D` for headings, gold `#B08D57` for numbers, rules and small labels, grey `#6B7180` for secondary text. Use no other colours.
-- **Logo:** the ZSG monogram goes on letter and cover pages; the wordmark goes in running headers. Don't stretch, recolour or move the logo.
+- **Colour:** black and grey only. Headings and rules are black (`#111111`); labels and secondary text are grey (`#666666`). No gold, navy or other colours in documents.
+- **Name:** the full name, ZAMBEZI STRATEGY GROUP, in black at the top of every document. The ZSG monogram is not used on documents.
+- **Address:** ZSG has no head office. The London registered office appears only in the small legal line at the foot, because UK company law requires it. Don't present it as an office.
 - **Page:** A4, with 2.3 cm side margins. Don't change the margins to make text fit; cut words instead.
 - **File names:** `ZSG_<Client>_<Document>_<YYYY-MM-DD>.pdf`, for example `ZSG_Acme-Lodges_Proposal_2027-01-15.pdf`.
 - **Footer:** keep the legal line (trading name, Silobela Group Ltd, registered office) on every letter and cover page.
